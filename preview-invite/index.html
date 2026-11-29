@@ -83,8 +83,6 @@
       }
       .wb-word .boot { color: var(--wb-accent); }
       .wb-arrow { color: var(--wb-accent); font-size: 24px; line-height: 1; margin-left: 8px; }
-      .wb-division { display: block; font-size: 14px; color: var(--wb-ink-2); margin-top: 5px; }
-      .wb-division strong { color: var(--wb-ink); font-weight: 600; }
 
       .gate h1 {
         font-family: "Barlow Condensed", sans-serif; font-weight: 700;
@@ -179,6 +177,9 @@
         background: var(--wb-bg); border: 1.5px dashed var(--wb-accent);
         border-radius: 12px; padding: 10px 10px 10px 22px; color: var(--wb-ink);
         display: inline-flex; align-items: center;
+        /* the PIN itself is copyable: one tap selects all 8 digits so a
+           long-press Copy always works, even where script copy is blocked */
+        -webkit-user-select: all; user-select: all; cursor: pointer;
       }
       .copy-pin-btn, .unlock-btn {
         font: inherit; font-weight: 700; font-size: 16.5px; cursor: pointer;
@@ -995,7 +996,6 @@
         <div class="wb-brand" aria-label="Workboot Digital">
           <span class="wb-word">Work<span class="boot">boot</span> Digital</span>
           <span class="wb-arrow" aria-hidden="true">↗</span>
-          <span class="wb-division">Workboot Digital · Calgary, Alberta</span>
         </div>
 
         <div class="gate-for">
@@ -1058,7 +1058,7 @@
           <p>Your personal 8-digit PIN is below. <strong>Tap &ldquo;Copy PIN&rdquo;</strong>, then paste it into the boxes — or just type the digits in. Your profile opens right on this page: a dashboard in Babock&rsquo;s own colours with your site preview, your free audit report, and the other services that grow the work. <strong>Your PIN does not start any timer</strong> &mdash; the 5-minute preview only starts when you tap the start button inside your profile, after a quick yes/no check.</p>
 
           <div class="pin-display">
-            <span class="pin-value" id="pinValue" aria-label="Your PIN is 6 1 9 5 1 0 5 4">61951054</span>
+            <span class="pin-value" id="pinValue" role="button" tabindex="0" title="Tap to select the PIN, then copy it" aria-label="Your PIN is 6 1 9 5 1 0 5 4. Tap to select it for copying.">61951054</span>
             <button type="button" class="copy-pin-btn" id="copyPinBtn">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></svg>
               Copy PIN
@@ -1265,10 +1265,11 @@
           <input class="wb-qa-input" type="text" id="wbQaContact" autocomplete="name" placeholder="Your name · best phone number" />
 
           <div class="wb-cta-row" style="justify-content:flex-start; margin-top:26px;">
-            <button type="button" class="wb-btn wb-btn-blue" id="wbSendAnswers">Send my answers to Matt</button>
-            <a class="wb-btn wb-btn-outline" href="tel:+14039091262">Rather talk? Call or text 403-909-1262</a>
+            <a class="wb-btn wb-btn-blue" id="wbSendAnswers" href="mailto:hello@workbootdigital.ca?subject=Babock%20%E2%80%94%20my%20answers%20from%20the%20preview%20profile" target="_blank" rel="noopener">Send my answers to Matt</a>
+            <a class="wb-btn wb-btn-outline" href="tel:+14039091262" target="_blank" rel="noopener">Rather talk? Call Matt 403-909-1262</a>
+            <a class="wb-btn wb-btn-outline" href="sms:+14039091262?&amp;body=Hi%20Matt%20%E2%80%94%20I%27m%20looking%20at%20my%20Babock%20preview%20profile%20and%20I%27d%20like%20to%20talk%20about%20it." target="_blank" rel="noopener">Text Matt (SMS)</a>
           </div>
-          <p class="wb-dash-note">Prefer email instead? <a href="mailto:hello@workbootdigital.ca" style="color:var(--wb-accent-strong); font-weight:700;">hello@workbootdigital.ca</a> &middot; <a class="wa-link" id="wbQaWhatsApp" href="https://wa.me/14039091262" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg> WhatsApp — message Matt</a></p>
+          <p class="wb-dash-note">Prefer email instead? <a href="mailto:hello@workbootdigital.ca" target="_blank" rel="noopener" style="color:var(--wb-accent-strong); font-weight:700;">hello@workbootdigital.ca</a> &middot; <a class="wa-link" id="wbQaWhatsApp" href="https://wa.me/14039091262" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg> WhatsApp — message Matt</a></p>
         </section>
 
         <p class="wb-after-foot">Workboot Digital &middot; Calgary, Alberta &middot; <a href="https://workbootdigital.ca" target="_blank" rel="noopener" style="color:var(--wb-accent-strong); font-weight:700;">workbootdigital.ca</a><br />Same job. Better quality. Much lower price.</p>
@@ -1878,7 +1879,7 @@
           </details>
           <details class="wb-faq">
             <summary>Who do I actually talk to?<span class="plus" aria-hidden="true">+</span></summary>
-            <div class="wb-faq-body"><strong>Matt Craats</strong>, owner of Workboot Digital, right here in Calgary. Call or text <a href="tel:+14039091262">403-909-1262</a> any time, or email <a href="mailto:hello@workbootdigital.ca">hello@workbootdigital.ca</a>.</div>
+            <div class="wb-faq-body"><strong>Matt Craats</strong>, owner of Workboot Digital, right here in Calgary. Call <a href="tel:+14039091262" target="_blank" rel="noopener">403-909-1262</a> or text <a href="sms:+14039091262" target="_blank" rel="noopener">the same number</a> any time, or email <a href="mailto:hello@workbootdigital.ca" target="_blank" rel="noopener">hello@workbootdigital.ca</a>.</div>
           </details>
         </section>
 
@@ -1887,9 +1888,10 @@
           <h2 id="ctaHead">Like what you saw?</h2>
           <p id="wbCtaText">One call or text is all it takes to start &mdash; Step 1, Step 2, or just questions about the audit. And if you&rsquo;d like another look first, your PIN opens the preview again &mdash; you have one left.</p>
           <div class="wb-cta-row">
-            <a class="wb-btn wb-btn-orange" href="tel:+14039091262">Call or text Matt &middot; 403-909-1262</a>
+            <a class="wb-btn wb-btn-orange" href="tel:+14039091262" target="_blank" rel="noopener">Call Matt &middot; 403-909-1262</a>
+            <a class="wb-btn wb-btn-outline" href="sms:+14039091262?&amp;body=Hi%20Matt%20%E2%80%94%20I%20just%20looked%20at%20the%20Babock%20preview%20and%20I%27d%20like%20to%20talk%20about%20it." target="_blank" rel="noopener">Text Matt (SMS)</a>
             <a class="wb-btn wb-btn-wa" href="https://wa.me/14039091262" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg> WhatsApp Matt</a>
-            <a class="wb-btn wb-btn-outline" href="mailto:hello@workbootdigital.ca">Email us</a>
+            <a class="wb-btn wb-btn-outline" href="mailto:hello@workbootdigital.ca?subject=Babock%20%E2%80%94%20about%20my%20preview" target="_blank" rel="noopener">Email us</a>
             <button type="button" class="wb-btn wb-btn-outline" id="wbAgainBtn">See the preview again</button>
           </div>
           <p class="wb-again-used" id="wbAgainUsed" hidden>You&rsquo;ve had both of your previews &mdash; thanks again for taking the time to look. Everything on this page stays yours: the audit, the prices and the FAQs.</p>
@@ -1901,9 +1903,10 @@
           <p class="wb-card-sub">Questions about the audit, the prices, or the site itself? Reach Matt any way you like &mdash; or send the short form below and he&rsquo;ll come back to you. <strong style="color:var(--wb-ink);">No pressure, no obligation</strong> &mdash; asking a question doesn&rsquo;t sign you up for anything, and if the answer is &ldquo;not for us&rdquo;, that&rsquo;s completely fine.</p>
 
           <ul class="wb-contact-list">
-            <li><span class="k">Call or text</span><a href="tel:+14039091262">403-909-1262</a><span>&mdash; Matt Craats, Workboot Digital, Calgary. Anytime.</span></li>
+            <li><span class="k">Call</span><a href="tel:+14039091262" target="_blank" rel="noopener">403-909-1262</a><span>&mdash; Matt Craats, Workboot Digital, Calgary. Anytime.</span></li>
+            <li><span class="k">Text (SMS)</span><a href="sms:+14039091262?&amp;body=Hi%20Matt%20%E2%80%94%20I%20just%20looked%20at%20the%20Babock%20preview%20and%20I%27d%20like%20to%20talk%20about%20it." target="_blank" rel="noopener">Text 403-909-1262</a><span>&mdash; opens your texting app with the message started for you.</span></li>
             <li><span class="k">WhatsApp</span><a class="wa-link" href="https://wa.me/14039091262" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg> WhatsApp &mdash; message Matt</a></li>
-            <li><span class="k">Email</span><a href="mailto:hello@workbootdigital.ca">hello@workbootdigital.ca</a></li>
+            <li><span class="k">Email</span><a href="mailto:hello@workbootdigital.ca" target="_blank" rel="noopener">hello@workbootdigital.ca</a></li>
             <li><span class="k">Website</span><a href="https://workbootdigital.ca" target="_blank" rel="noopener">workbootdigital.ca</a></li>
           </ul>
 
@@ -1930,7 +1933,7 @@
           <p class="wb-qa-q"><label for="wbEnqMsg">Anything you&rsquo;d like to say or ask?</label></p>
           <textarea class="wb-qa-text" id="wbEnqMsg" placeholder="e.g. How soon could the new site be live?"></textarea>
           <div class="wb-cta-row" style="justify-content:flex-start; margin-top:22px;">
-            <button type="button" class="wb-btn wb-btn-blue" id="wbEnqSend">Send my enquiry</button>
+            <a class="wb-btn wb-btn-blue" id="wbEnqSend" href="mailto:hello@workbootdigital.ca?subject=Babock%20%E2%80%94%20enquiry%20from%20the%20preview%20page" target="_blank" rel="noopener">Send my enquiry</a>
           </div>
           <p class="wb-dash-note">The button opens your email with everything filled in, addressed to hello@workbootdigital.ca &mdash; nothing sends until you hit send in your own email app.</p>
         </section>
@@ -2124,27 +2127,59 @@
             if (prevFocus && prevFocus.focus) { try { prevFocus.focus(); } catch (err) {} }
             return ok;
           }
+          /* Copy SYNCHRONOUSLY inside the tap, legacy method first.
+             The old order tried the Clipboard API first: inside a framed
+             page that promise is refused (no clipboard permission), and by
+             the time the rejection fell back to execCommand the tap gesture
+             was over — iOS Safari only honours execCommand("copy") during
+             the gesture itself, so "Copy PIN" silently copied nothing and
+             there was nothing to paste. Legacy-first keeps the copy inside
+             the tap; the async Clipboard API is now only a second chance. */
+          if (legacyCopy()) { done(true); return; }
           if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
             navigator.clipboard.writeText(text).then(
               function () { done(true); },
-              /* The Clipboard API is often present but refused inside a
-                 sandboxed frame or in-app browser — fall back instead of
-                 reporting failure when the legacy copy would have worked. */
-              function () { done(legacyCopy()); }
+              function () { done(false); }
             );
             return;
           }
-          done(legacyCopy());
+          done(false);
+        }
+        /* Select the PIN digits in place — the manual escape hatch when a
+           browser blocks script copy entirely: the visitor long-presses the
+           selected digits and taps Copy themselves. */
+        function selectPinText() {
+          var pv = document.getElementById("pinValue");
+          if (!pv) return;
+          try {
+            var range = document.createRange();
+            range.selectNodeContents(pv);
+            var sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+          } catch (err) {}
         }
         copyPinBtn.addEventListener("click", function () {
           copyText(CORRECT_PIN, function (ok) {
-            pinCopyNote.textContent = ok
-              ? "PIN copied — now tap the first box below and paste."
-              : "Copy didn't work here — the PIN is 61951054, just type it into the boxes.";
             pinCopyNote.classList.toggle("ok", ok);
-            if (ok) boxes[0].focus();
+            if (ok) {
+              pinCopyNote.textContent = "PIN copied — now tap the first box below and paste.";
+              boxes[0].focus();
+            } else {
+              /* Script copy was blocked: leave the PIN selected on screen
+                 so a long-press Copy (or just typing it) still gets them in. */
+              selectPinText();
+              pinCopyNote.textContent = "Copy was blocked here — the PIN above is selected: long-press it and tap Copy, or just type 61951054 into the boxes.";
+            }
           });
         });
+        var pinValueEl = document.getElementById("pinValue");
+        if (pinValueEl) {
+          pinValueEl.addEventListener("click", selectPinText);
+          pinValueEl.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") { selectPinText(); e.preventDefault(); }
+          });
+        }
 
         /* ================= preview behaviour ================= */
         var menuBtn = document.getElementById("menuBtn");
@@ -2448,50 +2483,54 @@
           });
         });
 
-        document.getElementById("wbSendAnswers").addEventListener("click", function () {
+        /* "Send my answers" is a real mailto link; this only keeps its href
+           filled in from the answers. The old version clicked a throwaway
+           anchor from script (ignored by mobile browsers / framed pages),
+           and the WhatsApp link below was preventDefault()ed into
+           window.open() (blocked as a popup) — so neither one connected.
+           A real tap on a real target="_blank" link is what hands off to
+           the mail / WhatsApp app; refreshing the href on pointerdown,
+           focus and click (all before the browser follows it) keeps the
+           pre-written message current. */
+        function answersLines() {
           var likes = pickedList("like");
           var nos = pickedList("no");
           var change = document.getElementById("wbQaChange").value.trim();
           var contact = document.getElementById("wbQaContact").value.trim();
           var lines = [];
           lines.push("Hi Matt — here are my answers from my Babock profile page on the Workboot preview invite.");
-          lines.push("");
           lines.push("Liked: " + (likes.length ? likes.join(", ") : "(nothing picked)"));
           lines.push("Not for me: " + (nos.length ? nos.join(", ") : "(nothing picked)"));
           lines.push("What would help Babock most right now: " + (qaAnswers.goal || "(not answered)"));
           lines.push("How customers reach us today: " + (qaAnswers.reach || "(not answered)"));
           lines.push("Changes to the preview: " + (change || "(none written)"));
           lines.push("Best name & number to reach me: " + (contact || "(not given)"));
-          var href = "mailto:hello@workbootdigital.ca"
+          return lines;
+        }
+        var sendAnswers = document.getElementById("wbSendAnswers");
+        function refreshAnswers() {
+          var lines = answersLines();
+          lines.splice(1, 0, "");
+          sendAnswers.href = "mailto:hello@workbootdigital.ca"
             + "?subject=" + encodeURIComponent("Babock — my answers from the preview profile")
             + "&body=" + encodeURIComponent(lines.join("\n"));
-          var a = document.createElement("a");
-          a.href = href;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-        });
+        }
+        sendAnswers.addEventListener("pointerdown", refreshAnswers);
+        sendAnswers.addEventListener("focus", refreshAnswers);
+        sendAnswers.addEventListener("click", refreshAnswers);
+        refreshAnswers();
 
         /* Same answers, pre-filled into WhatsApp instead — whichever way they
            choose to reach out, the message is written for them. */
         var qaWhatsApp = document.getElementById("wbQaWhatsApp");
         if (qaWhatsApp) {
-          qaWhatsApp.addEventListener("click", function (e) {
-            e.preventDefault();
-            var likes = pickedList("like");
-            var nos = pickedList("no");
-            var change = document.getElementById("wbQaChange").value.trim();
-            var contact = document.getElementById("wbQaContact").value.trim();
-            var lines = [];
-            lines.push("Hi Matt — here are my answers from my Babock profile page on the Workboot preview invite.");
-            lines.push("Liked: " + (likes.length ? likes.join(", ") : "(nothing picked)"));
-            lines.push("Not for me: " + (nos.length ? nos.join(", ") : "(nothing picked)"));
-            lines.push("What would help Babock most right now: " + (qaAnswers.goal || "(not answered)"));
-            lines.push("How customers reach us today: " + (qaAnswers.reach || "(not answered)"));
-            lines.push("Changes to the preview: " + (change || "(none written)"));
-            lines.push("Best name & number to reach me: " + (contact || "(not given)"));
-            window.open("https://wa.me/14039091262?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
-          });
+          var refreshQaWa = function () {
+            qaWhatsApp.href = "https://wa.me/14039091262?text=" + encodeURIComponent(answersLines().join("\n"));
+          };
+          qaWhatsApp.addEventListener("pointerdown", refreshQaWa);
+          qaWhatsApp.addEventListener("focus", refreshQaWa);
+          qaWhatsApp.addEventListener("click", refreshQaWa);
+          refreshQaWa();
         }
       })();
     </script>
@@ -2525,28 +2564,46 @@
             + "&body=" + encodeURIComponent(enquiryLines().join("\n"));
         }
 
-        sendBtn.addEventListener("click", function () {
-          var a = document.createElement("a");
-          a.href = mailtoHref();
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
+        /* Every contact control on this page is a REAL link, and the script
+           only keeps its href filled in — it never intercepts the tap.
+           The old code did the opposite, and both tricks are dead inside a
+           framed page / in-app browser: (1) the send button built a
+           throwaway <a> and clicked it from script — a synthetic mailto
+           click, ignored; (2) the WhatsApp link was preventDefault()ed into
+           window.open() — a popup, blocked. A real tap on a real
+           target="_blank" link is what actually hands off to the phone,
+           texting, mail and WhatsApp apps. The href is refreshed on
+           pointerdown/focus/click (handlers run before the browser follows
+           the link), so the pre-written message still reflects the form. */
+        function refreshSend() { sendBtn.href = mailtoHref(); }
+        ["wbEnqName", "wbEnqContact", "wbEnqInterest", "wbEnqMsg"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener("input", refreshSend);
+          el.addEventListener("change", refreshSend);
         });
+        sendBtn.addEventListener("pointerdown", refreshSend);
+        sendBtn.addEventListener("focus", refreshSend);
+        sendBtn.addEventListener("click", refreshSend);
+        refreshSend();
 
         var contactList = document.querySelector(".wb-contact-list");
         if (contactList) {
           var waLink = contactList.querySelector(".wa-link");
           if (waLink) {
-            waLink.addEventListener("click", function (e) {
-              e.preventDefault();
-              window.open("https://wa.me/14039091262?text=" + encodeURIComponent(enquiryLines().join("\n")), "_blank", "noopener");
-            });
+            var refreshWa = function () {
+              waLink.href = "https://wa.me/14039091262?text=" + encodeURIComponent(enquiryLines().join("\n"));
+            };
+            waLink.addEventListener("pointerdown", refreshWa);
+            waLink.addEventListener("focus", refreshWa);
+            waLink.addEventListener("click", refreshWa);
           }
           var mailLink = contactList.querySelector('a[href^="mailto:"]');
           if (mailLink) {
-            mailLink.addEventListener("click", function () {
-              mailLink.href = mailtoHref();
-            });
+            var refreshMail = function () { mailLink.href = mailtoHref(); };
+            mailLink.addEventListener("pointerdown", refreshMail);
+            mailLink.addEventListener("focus", refreshMail);
+            mailLink.addEventListener("click", refreshMail);
           }
         }
       })();
