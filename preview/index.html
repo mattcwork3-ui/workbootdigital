@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Your Preview Invite — Workboot Digital</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+
+      :root {
+        --bg: #eef4f8;
+        --bg-soft: #e2edf4;
+        --surface: #ffffff;
+        --surface-2: #f4f9fc;
+        --ink: #10222e;
+        --ink-soft: #43586a;
+        --line: #c9d9e4;
+        --blue: #0b6bcb;
+        --blue-dark: #085aa9;
+        --blue-tint: #dceefb;
+        --ember: #e85d0c;
+        --ember-dark: #c94e08;
+        --green: #1e7d46;
+        --green-tint: #dff3e6;
+        --red: #b3261e;
+        --red-tint: #fbe7e5;
+        --shadow: 0 18px 44px rgba(16, 34, 46, 0.14);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a1a26;
+          --bg-soft: #0e2434;
+          --surface: #122b3d;
+          --surface-2: #0f2434;
+          --ink: #eef6fb;
+          --ink-soft: #a9bfce;
+          --line: #27465c;
+          --blue: #4da3e8;
+          --blue-dark: #7dbcf2;
+          --blue-tint: #173a55;
+          --ember: #ff7d2e;
+          --ember-dark: #ff9a54;
+          --green: #5cc98a;
+          --green-tint: #173d2a;
+          --red: #ff8a80;
+          --red-tint: #4a2320;
+          --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 { font-family: "Barlow Condensed", "Arial Narrow", "Avenir Next Condensed", sans-serif; letter-spacing: 0.01em; margin: 0; }
+      p { margin: 0; }
+      a { color: var(--blue); }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header {
+        position: sticky; top: 0; z-index: 20;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .header-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; }
+      .wordmark { display: inline-flex; align-items: baseline; gap: 0; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 700; font-size: 1.55rem; letter-spacing: 0.04em; text-decoration: none; color: var(--ink); line-height: 1; }
+      .wordmark .boot { color: var(--blue); }
+      .wordmark .arrow { color: var(--ember); font-size: 1.1rem; transform: translateY(-2px); margin-left: 3px; }
+      .header-loc { font-size: 0.85rem; color: var(--ink-soft); font-weight: 600; }
+      .header-call { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; text-decoration: none; color: var(--ink); padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 0.95rem; white-space: nowrap; flex: none; }
+      .header-call:hover { border-color: var(--blue); color: var(--blue); }
+      @media (max-width: 560px) {
+        .header-loc { display: none; }
+        .wordmark { font-size: 1.18rem; }
+        .header-call { font-size: 0.85rem; padding: 8px 11px; gap: 6px; }
+      }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 56px 0 8px; text-align: center; }
+      .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--blue-tint); color: var(--blue-dark); font-weight: 700; font-size: 0.85rem; padding: 7px 14px; border-radius: 999px; }
+      .hero-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ember); }
+      .hero h1 { font-size: clamp(2.6rem, 6.5vw, 4.2rem); line-height: 1.02; font-weight: 700; margin-top: 18px; text-transform: uppercase; }
+      .hero h1 .accent { color: var(--blue); }
+      .hero .lede { max-width: 620px; margin: 16px auto 0; font-size: 1.13rem; color: var(--ink-soft); }
+      .hero .lede strong { color: var(--ink); }
+
+      /* ---------- PIN card ---------- */
+      .pin-section { padding: 34px 0 10px; }
+      .pin-card {
+        max-width: 560px; margin: 0 auto; background: var(--surface);
+        border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 34px 30px 30px; text-align: center;
+      }
+      .pin-card h2 { font-size: 1.7rem; text-transform: uppercase; font-weight: 700; }
+      .pin-card .sub { color: var(--ink-soft); margin-top: 6px; font-size: 0.98rem; }
+      .pin-boxes { display: flex; justify-content: center; gap: 8px; margin: 24px 0 6px; flex-wrap: nowrap; }
+      .pin-boxes input {
+        width: 46px; height: 58px; text-align: center; font-size: 1.5rem; font-weight: 700;
+        font-family: inherit; color: var(--ink);
+        background: var(--surface-2); border: 2px solid var(--line); border-radius: 12px;
+        caret-color: var(--blue); padding: 0;
+      }
+      .pin-boxes input:focus { outline: none; border-color: var(--blue); background: var(--surface); box-shadow: 0 0 0 3px var(--blue-tint); }
+      .pin-boxes input.filled { border-color: var(--blue); }
+      .pin-boxes .gap { width: 10px; }
+      @media (max-width: 480px) {
+        .pin-boxes { gap: 4px; }
+        .pin-boxes input { width: 34px; height: 48px; font-size: 1.25rem; border-radius: 10px; }
+        .pin-boxes .gap { width: 4px; }
+        .pin-card { padding: 26px 14px 24px; }
+      }
+      .pin-error { display: none; margin-top: 12px; background: var(--red-tint); color: var(--red); font-weight: 600; font-size: 0.92rem; padding: 10px 14px; border-radius: 10px; }
+      .pin-error.show { display: block; }
+      .pin-hint { margin-top: 12px; font-size: 0.88rem; color: var(--ink-soft); }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border: none; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 1.02rem;
+        border-radius: 12px; padding: 13px 26px; text-decoration: none; transition: background 0.15s ease, transform 0.15s ease;
+      }
+      .btn-ember { background: var(--ember); color: #fff; width: 100%; margin-top: 18px; }
+      .btn-ember:hover { background: var(--ember-dark); }
+      .btn-ember:disabled { opacity: 0.55; cursor: not-allowed; }
+      .btn-blue { background: var(--blue); color: #fff; }
+      .btn-blue:hover { background: var(--blue-dark); }
+      .btn-ghost { background: transparent; color: var(--blue); border: 2px solid var(--blue); }
+      .btn-ghost:hover { background: var(--blue-tint); }
+      @media (prefers-color-scheme: dark) { .btn-blue, .btn-ember { color: #0a1a26; } .btn-ember { color: #fff; } }
+
+      /* unlocked state */
+      .unlocked { display: none; text-align: center; }
+      .unlocked.show { display: block; }
+      .unlocked .check {
+        width: 64px; height: 64px; margin: 4px auto 14px; border-radius: 50%;
+        background: var(--green-tint); color: var(--green);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .unlocked h2 { font-size: 1.7rem; text-transform: uppercase; }
+      .unlocked p { color: var(--ink-soft); margin-top: 6px; }
+      .unlocked .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+      .unlocked .actions .btn { width: 100%; }
+      .sample-note { margin-top: 14px; font-size: 0.85rem; color: var(--ink-soft); }
+
+      .trust-row { display: flex; justify-content: center; gap: 10px 26px; flex-wrap: wrap; margin-top: 26px; }
+      .trust-row span { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: 0.92rem; color: var(--ink-soft); }
+      .trust-row svg { color: var(--green); flex: none; }
+
+      /* ---------- Sections ---------- */
+      section.block { padding: 58px 0 6px; }
+      .sec-head { text-align: center; max-width: 640px; margin: 0 auto 30px; }
+      .sec-head h2 { font-size: clamp(1.9rem, 4.5vw, 2.6rem); text-transform: uppercase; font-weight: 700; }
+      .sec-head p { color: var(--ink-soft); margin-top: 8px; font-size: 1.02rem; }
+
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px; }
+      .step .num {
+        width: 46px; height: 46px; border-radius: 12px; background: var(--blue); color: #fff;
+        font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.5rem;
+        display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+      }
+      .step:nth-child(2) .num { background: var(--ember); }
+      .step:nth-child(3) .num { background: var(--green); }
+      @media (prefers-color-scheme: dark) { .step .num { color: #0a1a26; } .step:nth-child(2) .num, .step:nth-child(3) .num { color: #fff; } }
+      .step h3 { font-size: 1.35rem; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
+      .step p { color: var(--ink-soft); font-size: 0.97rem; }
+
+      .expect { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 760px) { .expect { grid-template-columns: 1fr; } }
+      .expect-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px; display: flex; gap: 16px; }
+      .expect-card .ic { flex: none; width: 48px; height: 48px; border-radius: 12px; background: var(--blue-tint); color: var(--blue); display: flex; align-items: center; justify-content: center; }
+      .expect-card h3 { font-size: 1.3rem; text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
+      .expect-card p { color: var(--ink-soft); font-size: 0.96rem; }
+
+      /* loop strip */
+      .loop { margin-top: 58px; background: var(--ink); color: #eef6fb; border-radius: var(--radius); padding: 34px 30px; }
+      @media (prefers-color-scheme: dark) { .loop { background: var(--surface-2); border: 1px solid var(--line); } }
+      .loop h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); text-transform: uppercase; text-align: center; }
+      .loop-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 24px; }
+      @media (max-width: 760px) { .loop-grid { grid-template-columns: repeat(2, 1fr); } }
+      .loop-item { text-align: center; padding: 16px 8px; border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; }
+      @media (prefers-color-scheme: dark) { .loop-item { border-color: var(--line); } }
+      .loop-item .n { font-family: "Barlow Condensed", sans-serif; font-size: 0.85rem; letter-spacing: 0.14em; color: var(--ember); font-weight: 700; text-transform: uppercase; }
+      @media (prefers-color-scheme: light) { .loop-item .n { color: #ff9a54; } }
+      .loop-item .t { font-family: "Barlow Condensed", sans-serif; font-size: 1.45rem; font-weight: 700; text-transform: uppercase; margin-top: 2px; }
+      .loop-item p { font-size: 0.88rem; color: #b9cfdd; margin-top: 4px; }
+      @media (prefers-color-scheme: dark) { .loop-item p { color: var(--ink-soft); } }
+
+      /* FAQ */
+      .faq { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+      .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px 20px; }
+      .faq summary { cursor: pointer; font-weight: 700; padding: 14px 0; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 3rem; }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary .plus { color: var(--blue); font-size: 1.3rem; font-weight: 700; flex: none; }
+      .faq details p { color: var(--ink-soft); padding: 0 0 16px; font-size: 0.97rem; }
+
+      /* help / footer */
+      .help { margin: 58px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px 28px; text-align: center; }
+      .help h2 { font-size: 1.8rem; text-transform: uppercase; }
+      .help p { color: var(--ink-soft); margin-top: 6px; }
+      .help .row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+      footer { padding: 34px 0 44px; text-align: center; color: var(--ink-soft); font-size: 0.9rem; }
+      footer .wordmark { font-size: 1.25rem; }
+      footer p { margin-top: 8px; }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <a class="wordmark" href="https://workbootdigital.ca" aria-label="Workboot Digital home">WORK<span class="boot">BOOT</span>&nbsp;DIGITAL<span class="arrow" aria-hidden="true">▲</span></a>
+        <span class="header-loc">Calgary, Alberta</span>
+        <a class="header-call" href="tel:+14039091262">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          403-909-1262
+        </a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- Hero -->
+      <div class="hero">
+        <span class="hero-badge"><span class="dot"></span> Your personal preview invite</span>
+        <h1>Your new website is<br /><span class="accent">ready to see</span></h1>
+        <p class="lede">We built you a preview of what your business could look like online — <strong>free, with no obligation</strong>. Enter the PIN from your invite to take a look.</p>
+      </div>
+
+      <!-- PIN gate -->
+      <div class="pin-section">
+        <div class="pin-card" id="pinCard">
+          <div id="pinForm">
+            <h2>Enter your PIN</h2>
+            <p class="sub">You'll find your 6-digit PIN in the message, email, or card we sent you.</p>
+            <form id="pinEntryForm" novalidate>
+              <div class="pin-boxes" id="pinBoxes" role="group" aria-label="6-digit preview PIN">
+                <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="PIN digit 1" />
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="PIN digit 2" />
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="PIN digit 3" />
+                <span class="gap" aria-hidden="true"></span>
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="PIN digit 4" />
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="PIN digit 5" />
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="PIN digit 6" />
+              </div>
+              <p class="pin-error" id="pinError" role="alert"></p>
+              <button type="submit" class="btn btn-ember" id="unlockBtn">Unlock my preview</button>
+              <p class="pin-hint">No PIN yet? Call or text us at <a href="tel:+14039091262">403-909-1262</a> and we'll set you up with a free preview.</p>
+            </form>
+          </div>
+
+          <div class="unlocked" id="unlockedState" aria-live="polite">
+            <div class="check">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <h2 id="unlockedHeading">You're in</h2>
+            <p id="unlockedText">Your preview is unlocked. Take your time looking it over — there's no timer and no pressure.</p>
+            <div class="actions">
+              <a class="btn btn-blue" id="viewPreviewBtn" href="https://workbootdigital.ca/preview-invite/" target="_blank" rel="noopener">View my preview</a>
+              <button type="button" class="btn btn-ghost" id="lockAgainBtn">Use a different PIN</button>
+            </div>
+            <p class="sample-note" id="sampleNote"></p>
+          </div>
+        </div>
+
+        <div class="trust-row" aria-label="Preview terms">
+          <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> $0 to look — always</span>
+          <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> No obligation to buy</span>
+          <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Like it? You buy it. Don't? You walk away.</span>
+        </div>
+      </div>
+
+      <!-- How it works -->
+      <section class="block" aria-labelledby="howHeading">
+        <div class="sec-head">
+          <h2 id="howHeading">How it works</h2>
+          <p>Three simple steps — the whole thing takes about five minutes.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <h3>We build your preview</h3>
+            <p>We take your current website and Google listing and build a fresh, modern version of your homepage — before you pay a cent.</p>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <h3>You enter your PIN</h3>
+            <p>Your invite comes with a private 6-digit PIN. Enter it above and your preview opens — it's yours alone, not posted anywhere public.</p>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <h3>You decide</h3>
+            <p>Look it over, read our audit findings, and check the price. If you love it, we launch it. If not, no hard feelings and no bill.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- What to expect -->
+      <section class="block" aria-labelledby="expectHeading">
+        <div class="sec-head">
+          <h2 id="expectHeading">What to expect inside</h2>
+          <p>Your preview is more than a pretty picture. Here's what's waiting behind the PIN.</p>
+        </div>
+        <div class="expect">
+          <div class="expect-card">
+            <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div>
+            <div>
+              <h3>Your site, rebuilt</h3>
+              <p>A working preview of your new homepage — your name, your services, your photos — designed to look sharp on phones, where most customers find you.</p>
+            </div>
+          </div>
+          <div class="expect-card">
+            <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+            <div>
+              <h3>A free online presence audit</h3>
+              <p>We check how your business shows up on Google today — your listing, reviews, and search results — and show you what's helping and what's costing you calls.</p>
+            </div>
+          </div>
+          <div class="expect-card">
+            <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div>
+              <h3>Your Google profile, upgraded</h3>
+              <p>A mock-up of your improved Google Business Profile — the listing customers see first when they search for a business like yours nearby.</p>
+            </div>
+          </div>
+          <div class="expect-card">
+            <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <div>
+              <h3>Straightforward pricing</h3>
+              <p>One clear price to launch, shown up front — no half-upfront deposits, no surprises. Buying includes 3 rounds of changes to make it yours.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="loop" aria-label="The four things that make the phone keep ringing">
+          <h2>The 4 things that make the phone keep ringing</h2>
+          <div class="loop-grid">
+            <div class="loop-item">
+              <div class="n">Step 1</div>
+              <div class="t">Be seen</div>
+              <p>Show up on Google when nearby customers search.</p>
+            </div>
+            <div class="loop-item">
+              <div class="n">Step 2</div>
+              <div class="t">Be chosen</div>
+              <p>A sharp site and strong reviews win the click.</p>
+            </div>
+            <div class="loop-item">
+              <div class="n">Step 3</div>
+              <div class="t">Be booked</div>
+              <p>Make it effortless to call, text, or request a quote.</p>
+            </div>
+            <div class="loop-item">
+              <div class="n">Step 4</div>
+              <div class="t">Be reviewed</div>
+              <p>Happy customers bring the next customers.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="block" aria-labelledby="faqHeading">
+        <div class="sec-head">
+          <h2 id="faqHeading">Quick questions</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Does the preview cost anything? <span class="plus" aria-hidden="true">+</span></summary>
+            <p>No. The preview and the online presence audit are $0. You only pay if you decide to launch what we've built.</p>
+          </details>
+          <details>
+            <summary>Where do I get a PIN? <span class="plus" aria-hidden="true">+</span></summary>
+            <p>Your PIN comes with your invite — by text, email, or on a card we hand you. Lost it? Call or text <a href="tel:+14039091262">403-909-1262</a> and we'll resend it.</p>
+          </details>
+          <details>
+            <summary>What if I don't like the preview? <span class="plus" aria-hidden="true">+</span></summary>
+            <p>Then you walk away — no charge, no obligation, no pressure. And if you mostly like it, every purchase includes 3 rounds of changes.</p>
+          </details>
+          <details>
+            <summary>How long does my preview stay available? <span class="plus" aria-hidden="true">+</span></summary>
+            <p>Your PIN stays active while you're deciding. Take the time you need — and if it ever stops working, just reach out and we'll sort it out.</p>
+          </details>
+          <details>
+            <summary>What happens if I say yes? <span class="plus" aria-hidden="true">+</span></summary>
+            <p>We apply your changes, launch the site, and set up your Google profile. From there we can add quote tools, automations, and ongoing care whenever you're ready.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Help -->
+      <div class="help">
+        <h2>Need a hand?</h2>
+        <p>We're a small Calgary team — call or text anytime, or send us an email.</p>
+        <div class="row">
+          <a class="btn btn-blue" href="tel:+14039091262">Call or text 403-909-1262</a>
+          <a class="btn btn-ghost" href="https://wa.me/14039091262" target="_blank" rel="noopener">WhatsApp us</a>
+          <a class="btn btn-ghost" href="mailto:hello@workbootdigital.ca?subject=My%20preview%20invite">hello@workbootdigital.ca</a>
+          <a class="btn btn-ghost" href="https://workbootdigital.ca">Visit workbootdigital.ca</a>
+        </div>
+      </div>
+
+      <footer>
+        <span class="wordmark">WORK<span class="boot">BOOT</span>&nbsp;DIGITAL<span class="arrow" aria-hidden="true">▲</span></span>
+        <p>Growing your online footprint one step at a time, until it's the perfect fit for your business.</p>
+        <p><a href="https://workbootdigital.ca" style="font-weight:700;">← Back to Workboot Digital</a></p>
+        <p>© 2026 Workboot Digital · Calgary, Alberta · <a href="https://workbootdigital.ca">workbootdigital.ca</a></p>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var boxes = Array.prototype.slice.call(document.querySelectorAll('#pinBoxes input'));
+        var form = document.getElementById('pinEntryForm');
+        var errorEl = document.getElementById('pinError');
+        var pinForm = document.getElementById('pinForm');
+        var unlocked = document.getElementById('unlockedState');
+        var sampleNote = document.getElementById('sampleNote');
+        var unlockedHeading = document.getElementById('unlockedHeading');
+        var unlockedText = document.getElementById('unlockedText');
+        var viewPreviewBtn = document.getElementById('viewPreviewBtn');
+
+        // PIN -> client preview lookup. Each PIN opens that client's own preview page.
+        var CLIENT_PINS = {
+          '619510': {
+            name: 'Babock Painting & Cleaning',
+            url: 'https://workbootdigital.ca/preview-invite/'
+          }
+        };
+
+        function pinValue() {
+          return boxes.map(function (b) { return b.value; }).join('');
+        }
+        function showError(msg) {
+          errorEl.textContent = msg;
+          errorEl.classList.add('show');
+        }
+        function clearError() {
+          errorEl.textContent = '';
+          errorEl.classList.remove('show');
+        }
+        function refreshFilled() {
+          boxes.forEach(function (b) { b.classList.toggle('filled', b.value !== ''); });
+        }
+
+        boxes.forEach(function (box, i) {
+          box.addEventListener('input', function () {
+            var v = box.value.replace(/\D/g, '');
+            if (v.length > 1) {
+              // typed or pasted multiple digits into one box: spread them forward
+              var chars = v.split('');
+              chars.forEach(function (ch, k) {
+                if (boxes[i + k]) boxes[i + k].value = ch;
+              });
+              var next = Math.min(i + chars.length, boxes.length - 1);
+              boxes[next].focus();
+            } else {
+              box.value = v;
+              if (v && i < boxes.length - 1) boxes[i + 1].focus();
+            }
+            clearError();
+            refreshFilled();
+          });
+          box.addEventListener('keydown', function (e) {
+            if (e.key === 'Backspace' && !box.value && i > 0) {
+              boxes[i - 1].focus();
+              boxes[i - 1].value = '';
+              refreshFilled();
+            }
+            if (e.key === 'ArrowLeft' && i > 0) boxes[i - 1].focus();
+            if (e.key === 'ArrowRight' && i < boxes.length - 1) boxes[i + 1].focus();
+          });
+          box.addEventListener('paste', function (e) {
+            e.preventDefault();
+            var text = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+            if (!text) return;
+            boxes.forEach(function (b, k) { b.value = text[k] || ''; });
+            var focusIdx = Math.min(text.length, boxes.length - 1);
+            boxes[focusIdx].focus();
+            clearError();
+            refreshFilled();
+          });
+          box.addEventListener('focus', function () { box.select(); });
+        });
+
+        function clearBoxes() {
+          boxes.forEach(function (b) { b.value = ''; });
+          refreshFilled();
+        }
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var pin = pinValue();
+          if (pin.length < 6) {
+            showError('That PIN looks incomplete — it should be 6 digits. Check your invite and try again.');
+            var firstEmpty = boxes.filter(function (b) { return !b.value; })[0];
+            if (firstEmpty) firstEmpty.focus();
+            return;
+          }
+          var client = CLIENT_PINS[pin];
+          if (!client) {
+            showError("That PIN doesn't match a preview. Double-check the 6 digits on your invite and try again — or call or text us and we'll sort it out.");
+            clearBoxes();
+            boxes[0].focus();
+            return;
+          }
+          clearError();
+          pinForm.style.display = 'none';
+          unlockedHeading.textContent = "You're in, " + client.name;
+          unlockedText.textContent = 'We matched your PIN to the ' + client.name + ' preview. Tap the button below to open your preview site — take your time looking it over, there\'s no timer and no pressure.';
+          viewPreviewBtn.textContent = 'Open the ' + client.name + ' preview';
+          viewPreviewBtn.href = client.url;
+          sampleNote.textContent = 'Taking you to your preview…';
+          unlocked.classList.add('show');
+          viewPreviewBtn.focus();
+          // Land the visitor on their preview page; the button above is the fallback if this tab can't navigate.
+          setTimeout(function () { window.location.href = client.url; }, 1600);
+        });
+
+        document.getElementById('lockAgainBtn').addEventListener('click', function () {
+          unlocked.classList.remove('show');
+          pinForm.style.display = '';
+          clearBoxes();
+          boxes[0].focus();
+        });
+
+        boxes[0].focus();
+      })();
+    </script>
+  </body>
+</html>
