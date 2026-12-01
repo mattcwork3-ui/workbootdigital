@@ -1,0 +1,37 @@
+name: Preview checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'preview-mdl/index.html'
+      - 'preview/index.html'
+      - '.github/workflows/preview-checks.yml'
+jobs:
+  check-previews:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check MDL preview invite and gate
+        run: |
+          node -e "
+          const fs = require('fs');
+          const fail = (m) => { console.error('FAIL: ' + m); process.exit(1); };
+          const mdl = fs.readFileSync('preview-mdl/index.html', 'utf8');
+          const gate = fs.readFileSync('preview/index.html', 'utf8');
+          if (!mdl.includes('381726')) fail('mobile PIN 381726 missing from invite');
+          if (!mdl.includes('870057')) fail('desktop PIN 870057 missing from invite');
+          if (!mdl.includes('Mobile version')) fail('Mobile version label missing from invite');
+          if (!mdl.includes('Desktop version')) fail('Desktop version label missing from invite');
+          if (!/VIEW_MS\s*=\s*3\s*\*\s*60\s*\*\s*1000/.test(mdl)) fail('3-minute timer missing from invite');
+          if (/5-minute|5 min/.test(mdl)) fail('stale 5-minute reference in invite');
+          if (!mdl.includes('Switching devices')) fail('switching-devices note missing from invite');
+          if (!gate.includes('381726')) fail('mobile PIN 381726 missing from gate');
+          if (!gate.includes('870057')) fail('desktop PIN 870057 missing from gate');
+          if (!gate.includes('/preview-mdl/')) fail('gate does not route to /preview-mdl/');
+          if (!gate.includes('619510')) fail('Babock PIN 619510 missing from gate');
+          if (gate.includes('472918')) fail('Allweather PIN 472918 must not be in gate');
+          console.log('All preview checks passed');
+          "
