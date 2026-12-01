@@ -1708,8 +1708,8 @@
            script in localStorage under a key named for that PIN, so
            using one PIN never consumes the other. */
         var PIN_INFO = {
-          "381726": { version: "Mobile version", storageKey: "wb_mdl_preview_381726" },
-          "870057": { version: "Desktop version", storageKey: "wb_mdl_preview_870057" }
+          "381726": { version: "Mobile version", storageKey: "wb_mdl_preview_v2_381726" },
+          "870057": { version: "Desktop version", storageKey: "wb_mdl_preview_v2_870057" }
         };
         var activePin = null;
         function pinInfo(pin) { return PIN_INFO[pin] || null; }
@@ -2061,7 +2061,7 @@
            versa. Once a PIN's preview is used, that PIN stays locked. */
         var VIEW_MS = 3 * 60 * 1000;
         var MAX_PER_PIN = 1;
-        var PIN_KEYS = { "381726": "wb_mdl_preview_381726", "870057": "wb_mdl_preview_870057" };
+        var PIN_KEYS = { "381726": "wb_mdl_preview_v2_381726", "870057": "wb_mdl_preview_v2_870057" };
         var PIN_LABELS = { "381726": "Mobile version", "870057": "Desktop version" };
         function activePin() { return window.wbActivePin || null; }
         function loadUsedFor(pin) {
