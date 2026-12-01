@@ -224,6 +224,7 @@
       .unlock-btn:hover { background: var(--wb-accent-strong); }
       @media (prefers-color-scheme: dark) { .unlock-btn { color: #0b2413; } .unlock-btn:hover { color: #0b2413; } }
       .pin-hint { font-size: 14.5px; color: var(--wb-ink-2); }
+      .switch-note { font-weight: 700; color: #ff0000; font-size: 16.5px; line-height: 1.55; margin: 20px 0 0; }
       @keyframes pinShake {
         0%, 100% { transform: translateX(0); }
         20% { transform: translateX(-8px); } 40% { transform: translateX(8px); }
@@ -599,6 +600,13 @@
         --pshadow:0 10px 30px rgba(13,42,28,.12);
         background:var(--pbg); color:var(--pink);
         font-family:"Barlow",system-ui,sans-serif; line-height:1.55; font-size:17px;
+        /* Nothing inside the preview may ever widen the page past the
+           screen: clip any horizontal spill (the header row was 64px
+           wider than a phone, which dragged the whole page off centre
+           and brought up a sideways scrollbar). overflow-x:clip is
+           used, not hidden, so the sticky header inside keeps working;
+           hidden is the fallback for browsers without clip. */
+        max-width:100%; overflow-x:hidden; overflow-x:clip;
       }
       #preview img{max-width:100%;display:block}
       #preview a{color:var(--blue)}
@@ -655,6 +663,21 @@
       #preview header .btn-red{color:#fff}
       #preview header .btn-red:hover{color:#fff}
       @media(max-width:760px){#preview .logo-link img{height:44px}}
+      /* Small phones: at its desktop sizes the header row — logo,
+         Get a Quote button and Menu button, all flex:none on one
+         no-wrap line — measures about 454px, wider than the phone.
+         That one row stretched the whole preview past the screen, so
+         the page sat off centre with a sideways scroll. Shrink the
+         row to fit the screen, and let it wrap onto two lines as a
+         last resort on the narrowest phones rather than overflow. */
+      @media(max-width:760px){
+        #preview header.site .wrap{gap:10px;padding-left:14px;padding-right:14px;flex-wrap:wrap}
+        #preview .logo-link{padding:4px 6px}
+        #preview .logo-link img{height:34px}
+        #preview .header-actions{gap:8px}
+        #preview header .btn{padding:10px 12px;font-size:.95rem}
+        #preview .menu-btn{padding:10px 12px;font-size:.95rem}
+      }
 
       /* Hero */
       #preview .hero{position:relative;color:#fff;isolation:isolate}
@@ -900,6 +923,7 @@
             <button type="button" class="unlock-btn" id="unlockBtn">See my profile</button>
             <span class="pin-hint">Tip: after copying, tap the first box and paste — all 6 digits fill in at once.</span>
           </div>
+          <p class="switch-note"><strong>Switching devices? Visit workbootdigital.ca and click the button on the bottom left that says View your Preview</strong></p>
         </section>
 
         <p class="gate-foot">Built by <a href="https://workbootdigital.ca" target="_blank" rel="noopener">Workboot Digital</a> &mdash; website makeovers, Google Business Profiles and automated lead follow-up for Calgary-area trades and contractors. Like what you see? The preview is free, and making it your live website starts with one call to Matt.</p>
