@@ -576,7 +576,13 @@
       /* ================= revealed preview (the MDL Landscaping site) =================
          The MDL landing page's own design, scoped under #preview so it can't
          leak into the invite chrome. MDL navy/green/red on white. */
+      /* The site preview is locked to light mode: it always renders with
+         this light palette, whatever the visitor's browser or device is
+         set to. color-scheme: light keeps its form controls and
+         scrollbars light too. There are deliberately no dark-scheme
+         overrides anywhere in the #preview styles below. */
       #preview {
+        color-scheme: light;
         --navy:#0d3a5f; --navy-deep:#082a47; --blue:#14507e; --red:#d8232a;
         --green:#2e7d43; --green-dark:#1f5c2f;
         --pbg:#ffffff; --pbg-soft:#f2f6f1; --pcard:#ffffff;
@@ -586,16 +592,8 @@
         background:var(--pbg); color:var(--pink);
         font-family:"Barlow",system-ui,sans-serif; line-height:1.55; font-size:17px;
       }
-      @media (prefers-color-scheme: dark){
-        #preview {
-          --pbg:#0e1712; --pbg-soft:#14211a; --pcard:#17251d;
-          --pink:#eef4ee; --pink-soft:#b9c8bc; --pline:#2a3d31;
-          --header-bg:#101c15; --pshadow:0 10px 30px rgba(0,0,0,.45);
-        }
-      }
       #preview img{max-width:100%;display:block}
       #preview a{color:var(--blue)}
-      @media (prefers-color-scheme: dark){#preview a{color:#8fc3ec}}
       #preview h1,#preview h2,#preview h3{font-family:"Barlow Condensed",sans-serif;line-height:1.05;margin:0;text-transform:uppercase;letter-spacing:.01em}
       #preview .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
       #preview button,#preview input,#preview select,#preview textarea{font:inherit}
@@ -681,7 +679,6 @@
       #preview section.topsoil-sec{padding-top:0;background:var(--pbg)}
       #preview .sec-head{max-width:720px;margin-bottom:36px}
       #preview .sec-head .eyebrow{color:var(--green);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
-      @media (prefers-color-scheme: dark){#preview .sec-head .eyebrow{color:#8fd79f}}
       #preview .sec-head h2{font-size:clamp(2rem,4.5vw,3rem);margin-top:8px}
       #preview .sec-head p{color:var(--pink-soft);margin:12px 0 0;font-size:1.05rem}
 
@@ -692,7 +689,6 @@
       #preview .svc img{height:210px;width:100%;object-fit:cover}
       #preview .svc .body{padding:24px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
       #preview .svc .tag{align-self:flex-start;background:var(--pbg-soft);border:1px solid var(--pline);color:var(--green-dark);font-weight:700;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
-      @media (prefers-color-scheme: dark){#preview .svc .tag{color:#a5dcb0}}
       #preview .svc h3{font-size:1.7rem}
       #preview .svc p{color:var(--pink-soft);margin:0}
       #preview .svc ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:7px}
@@ -767,6 +763,29 @@
         #preview .sticky-call{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;gap:10px;transform:translateY(140%);transition:transform .25s ease}
         #preview .sticky-call.show{transform:translateY(0)}
         #preview .sticky-call a{flex:1;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+      }
+    </style>
+    <style>
+      /* Hide the vertical scrollbar only while the 5-minute site preview
+         is on screen. Scrolling itself keeps working (touch, wheel,
+         keyboard) — just no visible bar on the right. The :has() rule
+         scopes this strictly to when #preview is visible; the
+         .wb-preview-viewing class (toggled by the viewing timer script)
+         is the fallback for the same state. Everywhere else on the
+         page — gate, dashboard, audit/pricing — the scrollbar is
+         untouched. */
+      html:has(#preview:not([hidden])),
+      html.wb-preview-viewing,
+      body:has(#preview:not([hidden])) {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      html:has(#preview:not([hidden]))::-webkit-scrollbar,
+      html.wb-preview-viewing::-webkit-scrollbar,
+      body:has(#preview:not([hidden]))::-webkit-scrollbar {
+        display: none;
+        width: 0;
+        height: 0;
       }
     </style>
   </head>
@@ -1637,6 +1656,29 @@
 
         /* ================= PIN gate ================= */
         var CORRECT_PIN = "381726";
+        /* Preview lock, persisted by the viewing-timer script in
+           localStorage under this PIN-keyed entry. Read it directly here
+           too, so a locked invite can never open the start confirm or
+           show the site preview again — however the PIN is re-entered. */
+        var PREVIEW_STORAGE_KEY = "wb_mdl_preview_381726";
+        function storedPreviewsUsed() {
+          try {
+            var raw = window.localStorage.getItem(PREVIEW_STORAGE_KEY);
+            if (!raw) return 0;
+            var n = NaN;
+            try {
+              var parsed = JSON.parse(raw);
+              if (parsed && typeof parsed.count === "number") n = parsed.count;
+            } catch (e) { /* not JSON — fall through */ }
+            if (isNaN(n)) n = parseInt(raw, 10);
+            if (isNaN(n) || n < 0) return 0;
+            return Math.min(Math.floor(n), 2);
+          } catch (e) { return 0; }
+        }
+        function previewsLocked() {
+          if (window.wbIsPreviewLocked) return window.wbIsPreviewLocked();
+          return storedPreviewsUsed() >= 2;
+        }
         var GATE_TITLE = "Your Website Preview — MDL Landscaping · Workboot Digital";
         var gate = document.getElementById("gate");
         var preview = document.getElementById("preview");
@@ -1764,6 +1806,11 @@
         var confirmYes = document.getElementById("wbConfirmYes");
         var confirmNo = document.getElementById("wbConfirmNo");
         function openConfirm() {
+          /* Locked after 2 previews: the confirm never opens again. */
+          if (previewsLocked()) {
+            if (window.wbSyncPreviewUI) window.wbSyncPreviewUI();
+            return;
+          }
           confirmModal.hidden = false;
           confirmYes.focus();
         }
@@ -1781,6 +1828,13 @@
         });
         confirmYes.addEventListener("click", function () {
           confirmModal.hidden = true;
+          /* Locked after 2 previews: no third viewing — go straight to
+             the final thank-you page instead of the site preview. */
+          if (previewsLocked()) {
+            dash.hidden = true;
+            if (window.wbShowFinalPage) window.wbShowFinalPage();
+            return;
+          }
           dash.hidden = true;
           preview.hidden = false;
           document.title = "MDL Landscaping — Website Preview";
@@ -1918,10 +1972,37 @@
     <script>
       (function () {
         "use strict";
-        /* ===== 5-minute viewing, 2 previews max: ends on the audit/pricing page ===== */
+        /* ===== 5-minute viewing, 2 previews max: ends on the audit/pricing page =====
+           The count is persisted in localStorage, keyed to PIN 381726, so it
+           survives navigating back, reloading the page and re-entering the
+           PIN. Once 2 previews are used the invite stays locked for good. */
         var VIEW_MS = 5 * 60 * 1000;
         var MAX_ROUNDS = 2;
-        var roundsUsed = 0;
+        var STORAGE_KEY = "wb_mdl_preview_381726";
+        function loadRoundsUsed() {
+          try {
+            var raw = window.localStorage.getItem(STORAGE_KEY);
+            if (!raw) return 0;
+            var n = NaN;
+            try {
+              var parsed = JSON.parse(raw);
+              if (parsed && typeof parsed.count === "number") n = parsed.count;
+              else if (parsed && typeof parsed === "number") n = parsed;
+            } catch (e) { /* not JSON — fall through to plain number */ }
+            if (isNaN(n)) n = parseInt(raw, 10);
+            if (isNaN(n) || n < 0) return 0;
+            return Math.min(Math.floor(n), MAX_ROUNDS);
+          } catch (e) { return 0; }
+        }
+        function saveRoundsUsed() {
+          try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+              count: roundsUsed,
+              locked: roundsUsed >= MAX_ROUNDS
+            }));
+          } catch (e) { /* storage unavailable — in-memory count still applies this visit */ }
+        }
+        var roundsUsed = loadRoundsUsed();
         var bar = document.getElementById("wbTimer");
         var clockEl = document.getElementById("wbTimerClock");
         var fillEl = document.getElementById("wbTimerFill");
@@ -1954,7 +2035,7 @@
               countEl.textContent = "Previews left: 1 of 2 — the next one is your last look at the site";
               countEl.classList.remove("used");
             } else {
-              countEl.textContent = "Both previews used — your audit, prices, FAQs and our contact info stay on the page after the preview";
+              countEl.textContent = "Previews left: 0 of 2";
               countEl.classList.add("used");
             }
           }
@@ -1985,6 +2066,7 @@
           stopClock();
           bar.hidden = true;
           preview.classList.remove("wb-pad");
+          document.documentElement.classList.remove("wb-preview-viewing");
           preview.hidden = true;
           after.hidden = false;
           syncUI();
@@ -2000,20 +2082,75 @@
           clockEl.classList.toggle("low", remSec <= 30);
         }
         window.wbStartViewing = function () {
+          /* Re-read the stored count first: if both previews are already
+             used, no further preview can start — land on the final
+             thank-you page instead of the site preview. */
+          roundsUsed = loadRoundsUsed();
+          if (roundsUsed >= MAX_ROUNDS) {
+            stopClock();
+            bar.hidden = true;
+            preview.classList.remove("wb-pad");
+            document.documentElement.classList.remove("wb-preview-viewing");
+            preview.hidden = true;
+            after.hidden = false;
+            syncUI();
+            document.title = "Your Audit, Pricing & FAQs — MDL Landscaping · Workboot Digital";
+            window.scrollTo(0, 0);
+            return false;
+          }
           roundsUsed++;
+          saveRoundsUsed();
           after.hidden = true;
           endAt = Date.now() + VIEW_MS;
           bar.hidden = false;
           preview.classList.add("wb-pad");
+          document.documentElement.classList.add("wb-preview-viewing");
           stopClock();
           render();
           tickId = setInterval(render, 250);
           syncUI();
+          return true;
         };
+        /* Let the PIN-gate script ask whether previews are locked, refresh
+           the locked UI from storage, and jump to the final page. */
+        window.wbIsPreviewLocked = function () {
+          roundsUsed = loadRoundsUsed();
+          return roundsUsed >= MAX_ROUNDS;
+        };
+        window.wbSyncPreviewUI = function () {
+          roundsUsed = loadRoundsUsed();
+          syncUI();
+        };
+        window.wbShowFinalPage = function () {
+          roundsUsed = loadRoundsUsed();
+          stopClock();
+          bar.hidden = true;
+          preview.classList.remove("wb-pad");
+          document.documentElement.classList.remove("wb-preview-viewing");
+          preview.hidden = true;
+          after.hidden = false;
+          syncUI();
+          document.title = "Your Audit, Pricing & FAQs — MDL Landscaping · Workboot Digital";
+          window.scrollTo(0, 0);
+        };
+        /* Navigating back can restore the page from the back/forward cache
+           without re-running this script — re-read the stored count then,
+           so a used-up preview can never come back to life. */
+        window.addEventListener("pageshow", function () {
+          roundsUsed = loadRoundsUsed();
+          syncUI();
+          if (roundsUsed >= MAX_ROUNDS && !preview.hidden && !tickId) {
+            preview.classList.remove("wb-pad");
+            document.documentElement.classList.remove("wb-preview-viewing");
+            preview.hidden = true;
+            after.hidden = false;
+          }
+        });
         window.wbStopViewing = function () {
           stopClock();
           bar.hidden = true;
           preview.classList.remove("wb-pad");
+          document.documentElement.classList.remove("wb-preview-viewing");
           after.hidden = true;
         };
         var again = document.getElementById("wbAgainBtn");
