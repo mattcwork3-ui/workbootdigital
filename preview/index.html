@@ -5,6 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
+<link rel="canonical" href="https://workbootdigital.ca/" />
+<meta property="og:title" content="Workboot Digital — Websites & Google Listings for Calgary Trades" />
+<meta property="og:description" content="Workboot Digital — Google listings, websites and automated lead follow-up for Calgary-area contractors. Every $0 preview includes a free online presence audit, no pressure: we build first, you approve it, only then does it go live." />
+<meta property="og:image" content="https://workbootdigital.ca/og-image.png" />
+<meta property="og:url" content="https://workbootdigital.ca/" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Workboot Digital",
+  "url": "https://workbootdigital.ca/",
+  "areaServed": "Calgary, AB",
+  "description": "Workboot Digital — Google listings, websites and automated lead follow-up for Calgary-area contractors. Every $0 preview includes a free online presence audit, no pressure: we build first, you approve it, only then does it go live.",
+  "priceRange": "$0 preview"
+}
+</script>
     <title>Your Preview Invite — Workboot Digital</title>
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
@@ -268,7 +286,7 @@
             <h2 id="unlockedHeading">You're in</h2>
             <p id="unlockedText">Your preview is unlocked. Take your time looking it over — there's no timer and no pressure.</p>
             <div class="actions">
-              <a class="btn btn-blue" id="viewPreviewBtn" href="https://workbootdigital.ca/preview-invite/" target="_blank" rel="noopener">View my preview</a>
+              <a class="btn btn-blue" id="viewPreviewBtn" href="https://workbootdigital.ca/preview-mdl/" target="_blank" rel="noopener">View my preview</a>
               <button type="button" class="btn btn-ghost" id="lockAgainBtn">Use a different PIN</button>
             </div>
             <p class="sample-note" id="sampleNote"></p>
@@ -433,19 +451,31 @@
         var viewPreviewBtn = document.getElementById('viewPreviewBtn');
 
         // PIN -> client preview lookup. Each PIN opens that client's own preview page.
+        // MDL Landscaping has two PIN sets (one per message sent): Set 1 — 047392
+        // Mobile, 094572 Desktop; Set 2 — 150153 Mobile, 330260 Desktop.
         var CLIENT_PINS = {
-          '619510': {
-            name: 'Babock Painting & Cleaning',
-            url: 'https://workbootdigital.ca/preview-invite/'
-          },
-          '381726': {
-            name: 'MDL Landscaping',
-            url: 'https://workbootdigital.ca/preview-mdl/'
-          },
-          '870057': {
-            name: 'MDL Landscaping',
-            url: 'https://workbootdigital.ca/preview-mdl/'
-          }
+          '047392': { name: 'MDL Landscaping', set: 'Set 1', device: 'Mobile version', url: 'https://workbootdigital.ca/preview-mdl/' },
+          '094572': { name: 'MDL Landscaping', set: 'Set 1', device: 'Desktop version', url: 'https://workbootdigital.ca/preview-mdl/' },
+          '150153': { name: 'MDL Landscaping', set: 'Set 2', device: 'Mobile version', url: 'https://workbootdigital.ca/preview-mdl/' },
+          '330260': { name: 'MDL Landscaping', set: 'Set 2', device: 'Desktop version', url: 'https://workbootdigital.ca/preview-mdl/' }
+        };
+
+        /* ---- Preview reporting: event pings to the Workboot preview log ----
+           A tiny Cloudflare Worker receives one fire-and-forget ping per event
+           (PIN entered here, then preview started/finished on the invite page)
+           so Matt can see when a preview was viewed and what followed. It never
+           blocks or changes the visitor experience; failures are silent, and no
+           secrets live in this page. Until the Worker is deployed the pings
+           simply go nowhere. */
+        var REPORT_URL = "https://preview-log.workbootdigital.ca/event";
+        window.wbReport = function (eventName, extra) {
+          try {
+            var payload = { event: eventName, page: "gate", ts: new Date().toISOString() };
+            if (extra) { for (var k in extra) { if (Object.prototype.hasOwnProperty.call(extra, k)) payload[k] = extra[k]; } }
+            var body = JSON.stringify(payload);
+            if (navigator.sendBeacon) { navigator.sendBeacon(REPORT_URL, body); }
+            else if (window.fetch) { fetch(REPORT_URL, { method: "POST", body: body, keepalive: true, mode: "no-cors" }).catch(function () {}); }
+          } catch (e) { /* reporting must never break the gate */ }
         };
 
         function pinValue() {
@@ -525,6 +555,7 @@
             return;
           }
           clearError();
+          window.wbReport("pin_entered", { pin: pin });
           pinForm.style.display = 'none';
           unlockedHeading.textContent = "You're in, " + client.name;
           unlockedText.textContent = 'We matched your PIN to the ' + client.name + ' preview. Tap the button below to open your preview site — take your time looking it over, there\'s no timer and no pressure.';
