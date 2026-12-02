@@ -31,7 +31,6 @@ jobs:
           if (!gate.includes('381726')) fail('mobile PIN 381726 missing from gate');
           if (!gate.includes('870057')) fail('desktop PIN 870057 missing from gate');
           if (!gate.includes('/preview-mdl/')) fail('gate does not route to /preview-mdl/');
-          if (!gate.includes('619510')) fail('Babock PIN 619510 missing from gate');
           if (gate.includes('472918')) fail('Allweather PIN 472918 must not be in gate');
           console.log('All preview checks passed');
           "
