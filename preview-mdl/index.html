@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <meta name="description" content="A private website preview built for MDL Landscaping by Workboot Digital. Enter the 6-digit PIN from your message to see the full preview." />
     <meta name="robots" content="noindex,nofollow" />
     <link rel="icon" href="data:," />
@@ -17,6 +17,7 @@
          glacier blue (#0B6BCB) for the Workboot wordmark, ember (#E85D0C) sparingly.
          Follows the system light/dark setting. */
       :root {
+        color-scheme: light;
         --wb-bg: #eef4f8;
         --wb-surface: #ffffff;
         --wb-surface-2: #e2ecf1;
@@ -39,31 +40,6 @@
         --wb-warn-line: #f0c9a3;
         --wb-shadow: 0 10px 30px rgba(16, 34, 46, 0.10);
         --wb-radius: 14px;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --wb-bg: #0b141b;
-          --wb-surface: #14222c;
-          --wb-surface-2: #1d2f3c;
-          --wb-ink: #eef4f8;
-          --wb-ink-2: #a9bfca;
-          --wb-line: #2a3d4a;
-          --wb-accent: #57b06e;
-          --wb-accent-strong: #7cc78d;
-          --wb-accent-soft: #17301f;
-          --wb-accent-line: #2c5238;
-          --wb-blue: #5aa9e6;
-          --wb-ember: #ff8a4d;
-          --wb-dark: #05090d;
-          --wb-dark-text: #e8eef2;
-          --wb-on-dark-2: #93a9b6;
-          --wb-on-dark-accent: #8fd79f;
-          --wb-good: #7ddba3;
-          --wb-warn-bg: #3a2410;
-          --wb-warn-ink: #ffb27a;
-          --wb-warn-line: #6b4423;
-          --wb-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-        }
       }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
@@ -224,7 +200,6 @@
       .pin-actions { margin-top: 14px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
       .unlock-btn { background: var(--wb-accent); color: #ffffff; }
       .unlock-btn:hover { background: var(--wb-accent-strong); }
-      @media (prefers-color-scheme: dark) { .unlock-btn { color: #0b2413; } .unlock-btn:hover { color: #0b2413; } }
       .pin-hint { font-size: 14.5px; color: var(--wb-ink-2); }
       .switch-note { font-weight: 700; color: #ff0000; font-size: 16.5px; line-height: 1.55; margin: 20px 0 0; }
       @keyframes pinShake {
@@ -279,7 +254,6 @@
         width: 30px; height: 30px; border-radius: 50%; background: var(--wb-accent); color: #fff;
         font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 19px; margin-bottom: 10px;
       }
-      @media (prefers-color-scheme: dark) { .wb-steps li::before { color: #0b2413; } }
       .wb-mock {
         margin-top: 14px; border: 1.5px dashed var(--wb-accent); border-radius: var(--wb-radius);
         padding: 18px 20px; background: var(--wb-accent-soft);
@@ -355,7 +329,6 @@
         background: var(--wb-accent); color: #fff; display: flex; align-items: center; justify-content: center;
         font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 19px;
       }
-      @media (prefers-color-scheme: dark) { .wb-next li::before { color: #0b2413; } }
       .wb-next strong { display: block; font-size: 17.5px; color: var(--wb-ink); margin-bottom: 3px; }
       .wb-next span { color: var(--wb-ink-2); font-size: 15.5px; line-height: 1.5; }
       .wb-btn {
@@ -366,7 +339,6 @@
       }
       .wb-btn-blue { background: var(--wb-accent); color: #fff; }
       .wb-btn-blue:hover { background: var(--wb-accent-strong); }
-      @media (prefers-color-scheme: dark) { .wb-btn-blue { color: #0b2413; } .wb-btn-blue:hover { color: #0b2413; } }
       .wb-btn-ember { background: var(--wb-ember); color: #fff; }
       .wb-btn-ember:hover { opacity: 0.88; }
       .wb-btn-outline { background: transparent; color: var(--wb-accent-strong); border-color: var(--wb-accent); }
@@ -517,7 +489,6 @@
       .wb-like-btn:hover { border-color: var(--wb-ink-2); }
       .wb-like-btn[data-val="like"][aria-pressed="true"] { background: var(--wb-accent); border-color: var(--wb-accent); color: #fff; }
       .wb-like-btn[data-val="no"][aria-pressed="true"] { background: var(--wb-ink); border-color: var(--wb-ink); color: var(--wb-bg); }
-      @media (prefers-color-scheme: dark) { .wb-like-btn[data-val="like"][aria-pressed="true"] { color: #0b2413; } }
       .wb-like-summary { margin: 16px 0 0; font-size: 15.5px; color: var(--wb-ink-2); line-height: 1.55; }
       .wb-like-summary strong { color: var(--wb-ink); }
 
@@ -532,7 +503,6 @@
       }
       .wb-qa-chip:hover { border-color: var(--wb-ink-2); }
       .wb-qa-chip[aria-pressed="true"] { background: var(--wb-accent); border-color: var(--wb-accent); color: #fff; }
-      @media (prefers-color-scheme: dark) { .wb-qa-chip[aria-pressed="true"] { color: #0b2413; } }
       .wb-qa-text, .wb-qa-input {
         font: inherit; font-size: 16.5px; color: var(--wb-ink); width: 100%;
         background: var(--wb-surface); border: 1.5px solid var(--wb-line);
@@ -843,7 +813,6 @@
         padding: 11px 20px; min-height: 48px; white-space: nowrap;
       }
       .wb-toggle-btn.is-active { background: var(--wb-accent); color: #fff; }
-      @media (prefers-color-scheme: dark) { .wb-toggle-btn.is-active { color: #0b2413; } }
       .wb-toggle-btn:focus-visible { outline: 3px solid var(--wb-accent); outline-offset: 2px; }
       .wb-toggle-panel { margin-top: 18px; }
       .wb-toggle-panel[hidden] { display: none; }
@@ -984,27 +953,6 @@
         </div>
 
         <h1>We built MDL a <span class="hl">new website.</span><br />Here&rsquo;s your first look.</h1>
-        <p class="lede">I am <strong>Matt Craats</strong>, the founder and owner of Workboot Digital here in Calgary. Your website loads &mdash; but there isn&rsquo;t much on it: one headline, the Free Topsoil offer and links to your three services. And your <span class="google-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a7.2 7.2 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>Google profile</span> is unclaimed at 3.3 stars, with four different addresses for MDL floating around online. I built you a <strong>free preview of a new MDL Landscaping website</strong>: no cost, no obligation. Take a look at the top of it below &mdash; then enter your PIN to see your profile with us: your preview, your audit report and everything else, all in one place.</p>
-
-        <!-- How this invite works -->
-        <section class="wb-how" aria-labelledby="howHead">
-          <h2 id="howHead">How this works</h2>
-          <ol class="wb-steps">
-            <li><strong>Enter one of your PINs below.</strong> Two sets are printed right on this page &mdash; use the set from your message: each set has a Mobile version and a Desktop version &mdash; copy one, paste it, done. It opens <strong>your profile with us</strong>: one dashboard with your site preview, your audit report and the services that keep the phone ringing. No account, no sign-up.</li>
-            <li><strong>Start the preview when you&rsquo;re ready.</strong> Inside your profile, tap <strong>&ldquo;Start 3 min preview&rdquo;</strong> &mdash; we&rsquo;ll check you&rsquo;re ready first, because once it starts you have 3 minutes to look around before it closes. You get <strong>one preview per PIN &mdash; two PINs per set</strong>: use the <strong>Mobile version PIN on your mobile phone</strong> and the <strong>Desktop version PIN on a laptop or desktop computer</strong>, so you can see how the new site looks on both &mdash; and the <strong>Desktop version PIN</strong> also opens your <strong>Workboot Dashboard</strong>, so one button switches between the site and the dashboard. Each PIN works once.</li>
-            <li><strong>When time&rsquo;s up, pricing appears.</strong> The preview moves on to your free audit, what things cost, and the questions everybody asks. No sales call, no pressure &mdash; it&rsquo;s all written down.</li>
-          </ol>
-          <div class="wb-mock">
-            <h3>One thing to know: it&rsquo;s a mock-up</h3>
-            <p>What you&rsquo;re about to see is a <strong>preview example</strong> of your new site &mdash; not the finished thing. The big photos are design imagery, there on purpose as stand-ins, and they&rsquo;re labelled as such. Before anything goes live, you can:</p>
-            <ul>
-              <li><strong>Swap in your own photos</strong> &mdash; your yard, your equipment, your finished work (a few photos from your current site are already in there).</li>
-              <li><strong>Add tools</strong> &mdash; the quote form is already in there; a quote builder, online booking, review requests and follow-up automations can be added too.</li>
-              <li><strong>Add other Workboot features</strong> &mdash; a Google Profile rebuild, monthly updates and posts &mdash; plus the <strong>bonus MDL Owner Dashboard</strong>, where you edit the site&rsquo;s content live in plain language and see the updated site right away.</li>
-              <li><strong>Change anything</strong> &mdash; colours, wording, services, layout. Nothing is final until you approve it.</li>
-            </ul>
-          </div>
-        </section>
 
         <!-- Screenshot-style teaser of the preview's landing page -->
         <figure class="shot" style="margin:0;" aria-label="Preview of the top of the new MDL Landscaping website">
@@ -1031,6 +979,29 @@
             </span>
           </div>
         </figure>
+
+        <p class="lede">I am <strong>Matt Craats</strong>, the founder and owner of Workboot Digital here in Calgary. Your website loads &mdash; but there isn&rsquo;t much on it: one headline, the Free Topsoil offer and links to your three services. And your <span class="google-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a7.2 7.2 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>Google profile</span> is unclaimed at 3.3 stars, with four different addresses for MDL floating around online. I built you a <strong>free preview of a new MDL Landscaping website</strong>: no cost, no obligation. Take a look at the top of it below &mdash; then enter your PIN to see your profile with us: your preview, your audit report and everything else, all in one place.</p>
+
+        <!-- How this invite works -->
+        <section class="wb-how" aria-labelledby="howHead">
+          <h2 id="howHead">How this works</h2>
+          <ol class="wb-steps">
+            <li><strong>Enter one of your PINs below.</strong> Two sets are printed right on this page &mdash; use the set from your message: each set has a Mobile version and a Desktop version &mdash; copy one, paste it, done. It opens <strong>your profile with us</strong>: one dashboard with your site preview, your audit report and the services that keep the phone ringing. No account, no sign-up.</li>
+            <li><strong>Start the preview when you&rsquo;re ready.</strong> Inside your profile, tap <strong>&ldquo;Start 3 min preview&rdquo;</strong> &mdash; we&rsquo;ll check you&rsquo;re ready first, because once it starts you have 3 minutes to look around before it closes. You get <strong>one preview per PIN &mdash; two PINs per set</strong>: use the <strong>Mobile version PIN on your mobile phone</strong> and the <strong>Desktop version PIN on a laptop or desktop computer</strong>, so you can see how the new site looks on both &mdash; and the <strong>Desktop version PIN</strong> also opens your <strong>Workboot Dashboard</strong>, so one button switches between the site and the dashboard. Each PIN works once.</li>
+            <li><strong>When time&rsquo;s up, pricing appears.</strong> The preview moves on to your free audit, what things cost, and the questions everybody asks. No sales call, no pressure &mdash; it&rsquo;s all written down.</li>
+          </ol>
+          <div class="wb-mock">
+            <h3>One thing to know: it&rsquo;s a mock-up</h3>
+            <p>What you&rsquo;re about to see is a <strong>preview example</strong> of your new site &mdash; not the finished thing. The big photos are design imagery, there on purpose as stand-ins, and they&rsquo;re labelled as such. Before anything goes live, you can:</p>
+            <ul>
+              <li><strong>Swap in your own photos</strong> &mdash; your yard, your equipment, your finished work (a few photos from your current site are already in there).</li>
+              <li><strong>Add tools</strong> &mdash; the quote form is already in there; a quote builder, online booking, review requests and follow-up automations can be added too.</li>
+              <li><strong>Add other Workboot features</strong> &mdash; a Google Profile rebuild, monthly updates and posts &mdash; plus the <strong>bonus MDL Owner Dashboard</strong>, where you edit the site&rsquo;s content live in plain language and see the updated site right away.</li>
+              <li><strong>Change anything</strong> &mdash; colours, wording, services, layout. Nothing is final until you approve it.</li>
+            </ul>
+          </div>
+        </section>
+
 
         <!-- PIN -->
         <section class="pin-card" aria-labelledby="pinHead">
