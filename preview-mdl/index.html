@@ -821,6 +821,152 @@
         height: 0;
       }
     </style>
+    <style>
+      /* ================= PIN-kind descriptions ================= */
+      .pin-row-desc {
+        font-size: 14.5px; color: var(--wb-ink-2); line-height: 1.5;
+        margin: -2px 0 12px; max-width: 44em;
+      }
+      .pin-row-desc:last-child { margin-bottom: 10px; }
+
+      /* ================= site / dashboard toggle =================
+         One panel area, one button pair. Default view is the site.
+         Used in the Owner Dashboard section and above the timed
+         preview (desktop PIN only). No two-column layout anywhere. */
+      .wb-toggle {
+        display: inline-flex; border: 1.5px solid var(--wb-accent); border-radius: 999px;
+        overflow: hidden; background: var(--wb-surface);
+      }
+      .wb-toggle-btn {
+        font: inherit; font-weight: 700; font-size: 15.5px; cursor: pointer;
+        border: none; background: transparent; color: var(--wb-accent-strong);
+        padding: 11px 20px; min-height: 48px; white-space: nowrap;
+      }
+      .wb-toggle-btn.is-active { background: var(--wb-accent); color: #fff; }
+      @media (prefers-color-scheme: dark) { .wb-toggle-btn.is-active { color: #0b2413; } }
+      .wb-toggle-btn:focus-visible { outline: 3px solid var(--wb-accent); outline-offset: 2px; }
+      .wb-toggle-panel { margin-top: 18px; }
+      .wb-toggle-panel[hidden] { display: none; }
+      .wb-toggle-panel .wb-dash-shot { margin: 0; }
+
+      /* ================= dashboard mock (five edit panels) =================
+         A faithful look at MDL's real Owner Dashboard: the same five
+         panels, seeded with the landing page's exact current wording.
+         Fields are real inputs so it looks editable; Save/Undo are
+         handled by script and clearly labelled preview-only. */
+      .wb-mdash {
+        background: var(--wb-bg); border: 1px solid var(--wb-line);
+        border-radius: 12px; padding: 18px;
+      }
+      @media (min-width: 760px) { .wb-mdash { padding: 22px 24px; } }
+      .wb-mdash-head {
+        display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      .wb-mdash-head-txt { flex: 1 1 260px; min-width: 220px; }
+      .wb-mdash-kicker {
+        margin: 0 0 3px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em;
+        text-transform: uppercase; color: var(--wb-accent-strong);
+      }
+      .wb-mdash-head-txt h3 {
+        font-family: "Barlow Condensed", sans-serif; font-weight: 700; text-transform: uppercase;
+        font-size: 28px; line-height: 1.05; margin: 0 0 6px;
+      }
+      .wb-mdash-sub { margin: 0; font-size: 15.5px; color: var(--wb-ink-2); line-height: 1.55; max-width: 44em; }
+      .wb-mdash-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+      .wb-mdash-actions .wb-btn { min-height: 48px; padding: 11px 18px; font-size: 15px; }
+      .wb-mdash-note {
+        font-size: 14.5px; color: var(--wb-ink-2); line-height: 1.55;
+        background: var(--wb-accent-soft); border: 1px solid var(--wb-accent-line);
+        border-radius: 10px; padding: 10px 14px; margin: 0 0 16px;
+      }
+      .wb-mdash-note[hidden] { display: none; }
+      .wb-mdash-panel {
+        background: var(--wb-surface); border: 1px solid var(--wb-line);
+        border-radius: 12px; padding: 18px 18px 20px; margin-bottom: 14px;
+      }
+      .wb-mdash-panel:last-child { margin-bottom: 0; }
+      .wb-mdash-panel h4 {
+        font-family: "Barlow Condensed", sans-serif; font-weight: 700; text-transform: uppercase;
+        font-size: 23px; line-height: 1.05; margin: 0 0 4px;
+      }
+      .wb-mdash-help { margin: 0 0 14px; font-size: 14.5px; color: var(--wb-ink-2); line-height: 1.5; }
+      .wb-mdash-field { display: block; margin-bottom: 13px; }
+      .wb-mdash-field:last-child { margin-bottom: 0; }
+      .wb-mdash-field > span {
+        display: block; font-weight: 700; font-size: 15.5px; color: var(--wb-ink); margin-bottom: 6px;
+      }
+      .wb-mdash-field > span small { font-weight: 600; color: var(--wb-ink-2); }
+      .wb-mdash-field input[type="text"], .wb-mdash-field textarea {
+        font: inherit; font-size: 16px; color: var(--wb-ink); width: 100%;
+        background: var(--wb-surface); border: 1.5px solid var(--wb-line);
+        border-radius: 10px; padding: 10px 13px; min-height: 48px;
+      }
+      .wb-mdash-field textarea { min-height: 76px; resize: vertical; line-height: 1.5; }
+      .wb-mdash-field input:focus, .wb-mdash-field textarea:focus {
+        outline: 3px solid var(--wb-accent); outline-offset: 1px; border-color: var(--wb-accent);
+      }
+      .wb-mdash-svc { border-top: 1px solid var(--wb-line); padding-top: 13px; margin-top: 13px; }
+      .wb-mdash-svc:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+      .wb-mdash-svc-tag {
+        display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+        text-transform: uppercase; color: var(--wb-accent-strong);
+        background: var(--wb-accent-soft); border: 1px solid var(--wb-accent-line);
+        border-radius: 999px; padding: 3px 10px; margin-bottom: 8px;
+      }
+      .wb-mdash-check {
+        display: flex; align-items: center; gap: 10px; min-height: 44px;
+        font-weight: 600; font-size: 16px; color: var(--wb-ink); cursor: pointer;
+      }
+      .wb-mdash-check input { width: 20px; height: 20px; accent-color: var(--wb-accent); flex: none; }
+      .wb-mdash-check .on {
+        margin-left: auto; font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em;
+        text-transform: uppercase; color: var(--wb-good);
+      }
+      .wb-mdash-town {
+        display: flex; justify-content: space-between; gap: 12px; align-items: baseline;
+        padding: 10px 0; border-top: 1px solid var(--wb-line); font-size: 16px;
+      }
+      .wb-mdash-town:first-of-type { border-top: none; }
+      .wb-mdash-town strong { color: var(--wb-ink); }
+      .wb-mdash-town span { color: var(--wb-ink-2); font-size: 14.5px; text-align: right; }
+
+      /* ================= timed-preview view toggle (desktop PIN only) =================
+         Fixed bar under the 3-minute timer while a desktop preview is
+         running. The dashboard pane below it is the same dashboard
+         mock, cloned by script. */
+      .wb-preview-toggle {
+        position: fixed; top: 57px; left: 0; right: 0; z-index: 190;
+        background: var(--wb-bg); color: var(--wb-ink);
+        font-family: "Barlow", system-ui, sans-serif;
+        border-bottom: 1px solid var(--wb-line);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      }
+      .wb-preview-toggle[hidden] { display: none; }
+      .wb-preview-toggle-in {
+        max-width: 1160px; margin: 0 auto; padding: 10px 20px;
+        display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      }
+      .wb-preview-toggle-label { font-size: 14.5px; font-weight: 700; color: var(--wb-ink-2); white-space: nowrap; }
+      .wb-preview-toggle-note { font-size: 14.5px; color: var(--wb-ink-2); line-height: 1.45; }
+      @media (max-width: 900px) { .wb-preview-toggle-note { display: none; } }
+      #preview.wb-pad-dash { padding-top: 135px; }
+      #preview.wb-pad-dash header.site { top: 135px; }
+      .wb-preview-dashpane {
+        background: var(--wb-bg); color: var(--wb-ink);
+        font-family: "Barlow", system-ui, sans-serif;
+        padding: 145px 20px 60px;
+      }
+      /* Narrow screens: the toggle bar wraps to two rows (~105px tall,
+         bottom edge ~162px), so both panes need the taller offset. */
+      @media (max-width: 560px) {
+        #preview.wb-pad-dash { padding-top: 175px; }
+        #preview.wb-pad-dash header.site { top: 175px; }
+        .wb-preview-dashpane { padding: 175px 20px 60px; }
+      }
+      .wb-preview-dashpane[hidden] { display: none; }
+      .wb-preview-dashpane-in { max-width: 880px; margin: 0 auto; }
+    </style>
   </head>
   <body>
 
@@ -845,7 +991,7 @@
           <h2 id="howHead">How this works</h2>
           <ol class="wb-steps">
             <li><strong>Enter one of your PINs below.</strong> Two sets are printed right on this page &mdash; use the set from your message: each set has a Mobile version and a Desktop version &mdash; copy one, paste it, done. It opens <strong>your profile with us</strong>: one dashboard with your site preview, your audit report and the services that keep the phone ringing. No account, no sign-up.</li>
-            <li><strong>Start the preview when you&rsquo;re ready.</strong> Inside your profile, tap <strong>&ldquo;Start 3 min preview&rdquo;</strong> &mdash; we&rsquo;ll check you&rsquo;re ready first, because once it starts you have 3 minutes to look around before it closes. You get <strong>one preview per PIN &mdash; two PINs per set</strong>: use the <strong>Mobile version PIN on your mobile phone</strong> and the <strong>Desktop version PIN on a laptop or desktop computer</strong>, so you can see how the new site looks on both. Each PIN works once.</li>
+            <li><strong>Start the preview when you&rsquo;re ready.</strong> Inside your profile, tap <strong>&ldquo;Start 3 min preview&rdquo;</strong> &mdash; we&rsquo;ll check you&rsquo;re ready first, because once it starts you have 3 minutes to look around before it closes. You get <strong>one preview per PIN &mdash; two PINs per set</strong>: use the <strong>Mobile version PIN on your mobile phone</strong> and the <strong>Desktop version PIN on a laptop or desktop computer</strong>, so you can see how the new site looks on both &mdash; and the <strong>Desktop version PIN</strong> also opens your <strong>Workboot Dashboard</strong>, so one button switches between the site and the dashboard. Each PIN works once.</li>
             <li><strong>When time&rsquo;s up, pricing appears.</strong> The preview moves on to your free audit, what things cost, and the questions everybody asks. No sales call, no pressure &mdash; it&rsquo;s all written down.</li>
           </ol>
           <div class="wb-mock">
@@ -889,7 +1035,7 @@
         <!-- PIN -->
         <section class="pin-card" aria-labelledby="pinHead">
           <h2 id="pinHead">See your profile with us</h2>
-          <p>You have <strong>two sets of personal 6-digit PINs</strong> below &mdash; <strong>Set 1</strong> and <strong>Set 2</strong>, one set per message we sent &mdash; and each set has a <strong>Mobile version</strong> and a <strong>Desktop version</strong>. Each PIN gives you <strong>one 3-minute preview</strong> on that device. <strong>Tap &ldquo;Copy PIN&rdquo;</strong> beside the version you need, then paste it into the boxes &mdash; or just type the digits in. Your profile opens right on this page: a dashboard in MDL&rsquo;s own colours with your site preview, your free audit report, and the other services that grow the work. <strong>Entering a PIN does not start any timer</strong> &mdash; the 3-minute preview only starts when you tap the start button inside your profile, after a quick yes/no check.</p>
+          <p>You have <strong>two sets of personal 6-digit PINs</strong> below &mdash; <strong>Set 1</strong> and <strong>Set 2</strong>, one set per message we sent &mdash; and each set has a <strong>Mobile version</strong> and a <strong>Desktop version</strong>. Each PIN gives you <strong>one 3-minute preview</strong> on that device. <strong>The Desktop version PIN gives you complete control of the build:</strong> it also opens your <strong>Workboot Dashboard</strong> &mdash; one button switches between your new site and the dashboard, where you edit the site&rsquo;s wording, photos, offers and hours on the fly and see the changes live. The <strong>Mobile version PIN</strong> is the phone view of your new site. <strong>Tap &ldquo;Copy PIN&rdquo;</strong> beside the version you need, then paste it into the boxes &mdash; or just type the digits in. Your profile opens right on this page: a dashboard in MDL&rsquo;s own colours with your site preview, your free audit report, and the other services that grow the work. <strong>Entering a PIN does not start any timer</strong> &mdash; the 3-minute preview only starts when you tap the start button inside your profile, after a quick yes/no check.</p>
 
           <div class="pin-list">
             <div class="pin-set">
@@ -902,6 +1048,7 @@
                 Copy PIN
               </button>
             </div>
+            <p class="pin-row-desc">The phone view of your new site.</p>
             <div class="pin-row">
               <span class="pin-row-label">Desktop version &mdash;</span>
               <span class="pin-value" id="pinValueDesktop1" data-pin="094572" role="button" tabindex="0" title="Tap to select the Set 1 Desktop version PIN, then copy it" aria-label="Set 1 Desktop version PIN is 0 9 4 5 7 2. Tap to select it for copying.">094572</span>
@@ -910,6 +1057,7 @@
                 Copy PIN
               </button>
             </div>
+            <p class="pin-row-desc">Switch between your new site and your Workboot Dashboard with one button &mdash; edit wording, photos, offers and hours and see the changes live.</p>
             </div>
             <div class="pin-set">
               <p class="pin-set-label">Set 2</p>
@@ -921,6 +1069,7 @@
                 Copy PIN
               </button>
             </div>
+            <p class="pin-row-desc">The phone view of your new site.</p>
             <div class="pin-row">
               <span class="pin-row-label">Desktop version &mdash;</span>
               <span class="pin-value" id="pinValueDesktop2" data-pin="330260" role="button" tabindex="0" title="Tap to select the Set 2 Desktop version PIN, then copy it" aria-label="Set 2 Desktop version PIN is 3 3 0 2 6 0. Tap to select it for copying.">330260</span>
@@ -929,6 +1078,7 @@
                 Copy PIN
               </button>
             </div>
+            <p class="pin-row-desc">Switch between your new site and your Workboot Dashboard with one button &mdash; edit wording, photos, offers and hours and see the changes live.</p>
             </div>
           </div>
           <p class="copy-note" id="pinCopyNote" role="status" aria-live="polite"></p>
@@ -981,17 +1131,101 @@
             <button type="button" class="wb-btn wb-btn-blue" id="wbStartPreviewBtn">Start 3 min preview</button>
           </div>
           <p class="wb-preview-count" id="wbPreviewCount">Previews left: 1 of 1</p>
+          <p class="wb-dash-note" id="wbDesktopNote" hidden><strong style="color:var(--wb-ink);">Desktop version PIN:</strong> your 3-minute preview also opens your <strong style="color:var(--wb-ink);">Workboot Dashboard</strong> &mdash; one button above the preview switches between your new site and the dashboard, where you edit wording, photos, offers and hours and see the changes live.</p>
           <p class="wb-dash-note">Heads-up first: tapping start asks you to confirm, because <strong style="color:var(--wb-ink);">the preview closes after 3 minutes</strong> and lands on your audit, pricing and FAQs. Nothing starts until you say yes.</p>
         </section>
 
-        <!-- BONUS: MDL OWNER DASHBOARD -->
+        <!-- YOUR SITE AND YOUR DASHBOARD — one toggle, two views -->
         <section class="wb-card" aria-labelledby="dashOwnerHead">
           <span class="wb-step-tag">Bonus · Comes with your site</span>
-          <h2 id="dashOwnerHead">The MDL Owner Dashboard</h2>
-          <p class="wb-card-sub">One more thing, and it&rsquo;s a bonus: your site comes with the <strong style="color:var(--wb-ink);">MDL Owner Dashboard</strong> &mdash; a simple page where you run the site yourself, no code and no waiting on a developer for everyday changes.</p>
-          <ul class="wb-findings">
+          <h2 id="dashOwnerHead">Your site and your dashboard &mdash; one button apart</h2>
+          <p class="wb-card-sub">Your new site comes with the <strong style="color:var(--wb-ink);">MDL Owner Dashboard</strong> &mdash; a simple page where you run the site yourself, no code and no waiting on a developer for everyday changes. <strong style="color:var(--wb-ink);">Use the button below to switch</strong> between your new site and your dashboard: change a headline, your hours, a service description or the Free Topsoil promo &mdash; you type it the way you&rsquo;d say it, and <strong style="color:var(--wb-ink);">your edits show live on the site</strong>.</p>
+          <div class="wb-toggle" role="group" aria-label="Switch between your new site and your dashboard">
+            <button type="button" class="wb-toggle-btn is-active" data-sbs-view="site" aria-pressed="true">Your new site</button>
+            <button type="button" class="wb-toggle-btn" data-sbs-view="dash" aria-pressed="false">Your dashboard</button>
+          </div>
+          <div class="wb-toggle-panel" id="wbSbsSitePanel">
+            <div class="wb-dash-shot" id="wbSbsSiteShot"><!-- the landing-page screenshot is copied here by script --></div>
+            <p class="wb-dash-note">The top of your new MDL Landscaping site &mdash; the full page is in your 3-minute preview. The big photos are design imagery, labelled as such, and your own photos and final wording go in before anything goes live.</p>
+          </div>
+          <div class="wb-toggle-panel" id="wbSbsDashPanel" hidden>
+            <div class="wb-mdash" data-mdash>
+              <div class="wb-mdash-head">
+                <div class="wb-mdash-head-txt">
+                  <p class="wb-mdash-kicker">MDL Owner Dashboard &middot; a look at the real thing</p>
+                  <h3>Run your site yourself</h3>
+                  <p class="wb-mdash-sub">Five plain-language panels, filled in with your site&rsquo;s exact current wording. In the real dashboard you type it the way you&rsquo;d say it and the site updates live &mdash; nothing you type in this look is saved or published.</p>
+                </div>
+                <div class="wb-mdash-actions">
+                  <button type="button" class="wb-btn wb-btn-outline wb-mdash-undo">Undo</button>
+                  <button type="button" class="wb-btn wb-btn-blue wb-mdash-save">Save changes</button>
+                </div>
+              </div>
+              <p class="wb-mdash-note" data-mdash-note hidden></p>
+              <section class="wb-mdash-panel">
+                <h4>Top of your page</h4>
+                <p class="wb-mdash-help">The first thing visitors see &mdash; the big headline over the photo, and the line about your goal.</p>
+                <label class="wb-mdash-field"><span>Big headline</span><input type="text" value="Built right. Kept beautiful. All year." /></label>
+                <label class="wb-mdash-field"><span>Words under the headline</span><textarea rows="2">MDL Landscaping is a full-service landscaping contractor — we build it in the construction phase, maintain it through the seasons, and keep it safe and clear all winter.</textarea></label>
+                <label class="wb-mdash-field"><span>Your goal, in your words</span><textarea rows="2">Our goal is to provide the most professional, and reliable construction landscaping experience.</textarea></label>
+                <label class="wb-mdash-field"><span>Towns shown on the red label</span><input type="text" value="Cochrane · Calgary · Airdrie" /></label>
+              </section>
+              <section class="wb-mdash-panel">
+                <h4>Your services</h4>
+                <p class="wb-mdash-help">The three services, in the order they appear on the page.</p>
+                <label class="wb-mdash-field"><span>Services heading</span><input type="text" value="One contractor, every season" /></label>
+                <div class="wb-mdash-svc">
+                  <span class="wb-mdash-svc-tag">Build</span>
+                  <label class="wb-mdash-field"><span>Service name</span><input type="text" value="Landscape Construction" /></label>
+                  <label class="wb-mdash-field"><span>What you tell customers</span><textarea rows="2">Professional commercial landscape construction for developers, property managers, and businesses throughout the Airdrie, Calgary, and Cochrane area — functional, visually appealing outdoor spaces built for durability, on efficient timelines with professional site management.</textarea></label>
+                </div>
+                <div class="wb-mdash-svc">
+                  <span class="wb-mdash-svc-tag">Maintain</span>
+                  <label class="wb-mdash-field"><span>Service name</span><input type="text" value="Landscape Maintenance" /></label>
+                  <label class="wb-mdash-field"><span>What you tell customers</span><textarea rows="2">Reliable maintenance that keeps commercial and residential properties clean, healthy, and professionally maintained throughout the year — consistent service, attention to detail, and proactive property care tailored to each site.</textarea></label>
+                </div>
+                <div class="wb-mdash-svc">
+                  <span class="wb-mdash-svc-tag">Winter</span>
+                  <label class="wb-mdash-field"><span>Service name</span><input type="text" value="Snow Removal" /></label>
+                  <label class="wb-mdash-field"><span>What you tell customers</span><textarea rows="2">Dependable snow and ice management so commercial and residential properties stay safe, accessible, and operational all winter — fast response times, reliable scheduling, and proactive winter maintenance.</textarea></label>
+                </div>
+              </section>
+              <section class="wb-mdash-panel">
+                <h4>Free Topsoil offer</h4>
+                <p class="wb-mdash-help">The topsoil deal: the scrolling banner across the top of the page, the offer box, and which pickup spots are screening right now.</p>
+                <label class="wb-mdash-field"><span>Offer heading</span><input type="text" value="Free screened topsoil — load it yourself" /></label>
+                <label class="wb-mdash-field"><span>How the offer works</span><textarea rows="2">Topsoil is free if you load it yourself. Need MDL to load your vehicle? A $60 cash loading fee applies per box/truck, at locations where we're actively screening.</textarea></label>
+                <span class="wb-mdash-field"><span>Pickup spots</span></span>
+                <label class="wb-mdash-check"><input type="checkbox" checked /> Sunset, Cochrane <span class="on">Screening now</span></label>
+                <label class="wb-mdash-check"><input type="checkbox" /> Cobblestone</label>
+                <label class="wb-mdash-check"><input type="checkbox" /> Lanark</label>
+                <label class="wb-mdash-check"><input type="checkbox" /> Goldwyn</label>
+                <label class="wb-mdash-field" style="margin-top:13px;"><span>Bulk topsoil button wording</span><input type="text" value="Email Brennen for Bulk Topsoil" /></label>
+              </section>
+              <section class="wb-mdash-panel">
+                <h4>Phone, email &amp; hours</h4>
+                <p class="wb-mdash-help">How customers reach you. This shows at the very top of the page, in the contact part, and at the bottom.</p>
+                <label class="wb-mdash-field"><span>Phone number</span><input type="text" value="403-932-6438" /></label>
+                <label class="wb-mdash-field"><span>Email address</span><input type="text" value="Info@mdllandscaping.com" /></label>
+                <label class="wb-mdash-field"><span>Bulk topsoil email <small>&mdash; where the bulk topsoil button sends people</small></span><input type="text" value="Brennen@mdllandscaping.com" /></label>
+                <label class="wb-mdash-field"><span>Address</span><input type="text" value="41061 Cook Rd #201, Rocky View County" /></label>
+                <label class="wb-mdash-field"><span>Opening hours</span><input type="text" value="Mon–Fri · 9:00 AM – 5:00 PM" /></label>
+              </section>
+              <section class="wb-mdash-panel">
+                <h4>Towns you serve</h4>
+                <p class="wb-mdash-help">The towns on your service-area list, with the note shown beside each one.</p>
+                <label class="wb-mdash-field"><span>Heading</span><input type="text" value="Serving Cochrane, Calgary &amp; Airdrie" /></label>
+                <label class="wb-mdash-field"><span>Line under the heading</span><textarea rows="2">Commercial landscape construction, maintenance, and snow removal throughout the Airdrie, Calgary, and Cochrane area, from our base in Rocky View County.</textarea></label>
+                <div class="wb-mdash-town"><strong>Cochrane</strong><span>Home base area &middot; topsoil screening at Sunset</span></div>
+                <div class="wb-mdash-town"><strong>Calgary</strong><span>Commercial construction &amp; maintenance</span></div>
+                <div class="wb-mdash-town"><strong>Airdrie</strong><span>Commercial construction &amp; maintenance</span></div>
+                <div class="wb-mdash-town"><strong>Rocky View County</strong><span>41061 Cook Rd #201</span></div>
+              </section>
+            </div>
+          </div>
+          <ul class="wb-findings" style="margin-top:18px;">
             <li><strong>Edit in plain language.</strong> Change a headline, your hours, a service description or the Free Topsoil promo &mdash; you type it the way you&rsquo;d say it.</li>
-            <li><strong>See the updated site right away.</strong> The live site preview sits beside your edits and updates as you make them, so you can check exactly how it looks before it counts.</li>
+            <li><strong>See the updated site right away.</strong> In the real dashboard, the site updates as you type, so you can switch back with one button and check exactly how it looks before it counts.</li>
             <li><strong>Day-to-day updates stay in your hands.</strong> Snow season starts early, a phone number changes, a new service launches &mdash; you fix it in minutes instead of booking it in.</li>
           </ul>
           <p class="wb-dash-note">We&rsquo;re finishing the Owner Dashboard now, and it comes with your website as a bonus. Bigger changes &mdash; new pages, new tools, a redesign &mdash; are still ours to build for you.</p>
@@ -1184,6 +1418,22 @@
       <span class="wb-timer-track" aria-hidden="true"><span class="wb-timer-fill" id="wbTimerFill"></span></span>
       <span class="wb-timer-hint">When it runs out: your audit, pricing &amp; FAQs &mdash; no pressure.</span>
     </div>
+
+    <!-- ================= PREVIEW VIEW TOGGLE (desktop PIN only) =================
+         Fixed bar under the timer while a desktop preview runs: one button
+         switches the pane between the site and the dashboard. Mobile PINs
+         never see it — the pane stays the site. -->
+    <div class="wb-preview-toggle" id="wbPreviewToggle" hidden>
+      <div class="wb-preview-toggle-in">
+        <span class="wb-preview-toggle-label">You&rsquo;re viewing:</span>
+        <div class="wb-toggle" role="group" aria-label="Switch between your site and your dashboard">
+          <button type="button" class="wb-toggle-btn is-active" data-preview-view="site" aria-pressed="true">View your site</button>
+          <button type="button" class="wb-toggle-btn" data-preview-view="dash" aria-pressed="false">View your dashboard</button>
+        </div>
+        <span class="wb-preview-toggle-note">Your dashboard edits the site live &mdash; wording, photos, offers, hours.</span>
+      </div>
+    </div>
+    <div class="wb-preview-dashpane" id="wbPreviewDashPane" hidden><div class="wb-preview-dashpane-in" id="wbPreviewDashPaneIn"><!-- the dashboard mock is cloned here by script --></div></div>
 
     <!-- ================= FULL PREVIEW (the MDL landing page) ================= -->
     <div id="preview" hidden>
@@ -1814,6 +2064,10 @@
           wbReport("pin_entered", { pin: pin });
           var info = pinInfo(pin);
           window.wbActiveVersion = info ? info.version : "";
+          /* Desktop version PIN: the preview section gains its dashboard
+             note — the timed preview gets the site/dashboard toggle. */
+          var deskNote = document.getElementById("wbDesktopNote");
+          if (deskNote) deskNote.hidden = !(info && info.version === "Desktop version");
           gate.hidden = true;
           dash.hidden = false;
           document.title = "Your Profile — MDL Landscaping · Workboot Digital";
@@ -2237,6 +2491,7 @@
           stopClock();
           bar.hidden = true;
           preview.classList.remove("wb-pad");
+          if (window.wbHidePreviewToggle) window.wbHidePreviewToggle();
           document.documentElement.classList.remove("wb-preview-viewing");
           preview.hidden = true;
           after.hidden = false;
@@ -2262,6 +2517,7 @@
             stopClock();
             bar.hidden = true;
             preview.classList.remove("wb-pad");
+            if (window.wbHidePreviewToggle) window.wbHidePreviewToggle();
             document.documentElement.classList.remove("wb-preview-viewing");
             preview.hidden = true;
             after.hidden = false;
@@ -2276,7 +2532,14 @@
           after.hidden = true;
           endAt = Date.now() + VIEW_MS;
           bar.hidden = false;
-          preview.classList.add("wb-pad");
+          /* Desktop version PIN: the site/dashboard toggle bar appears
+             above the preview (extra top offset); mobile PINs keep the
+             plain single-column preview. */
+          if (window.wbShowPreviewToggle && window.wbShowPreviewToggle()) {
+            preview.classList.add("wb-pad-dash");
+          } else {
+            preview.classList.add("wb-pad");
+          }
           document.documentElement.classList.add("wb-preview-viewing");
           stopClock();
           render();
@@ -2303,6 +2566,7 @@
           stopClock();
           bar.hidden = true;
           preview.classList.remove("wb-pad");
+          if (window.wbHidePreviewToggle) window.wbHidePreviewToggle();
           document.documentElement.classList.remove("wb-preview-viewing");
           preview.hidden = true;
           after.hidden = false;
@@ -2317,6 +2581,7 @@
           syncUI();
           if (activePin() && loadRoundsUsed() >= MAX_PER_PIN && !preview.hidden && !tickId) {
             preview.classList.remove("wb-pad");
+            if (window.wbHidePreviewToggle) window.wbHidePreviewToggle();
             document.documentElement.classList.remove("wb-preview-viewing");
             preview.hidden = true;
             after.hidden = false;
@@ -2327,6 +2592,7 @@
           stopClock();
           bar.hidden = true;
           preview.classList.remove("wb-pad");
+          if (window.wbHidePreviewToggle) window.wbHidePreviewToggle();
           document.documentElement.classList.remove("wb-preview-viewing");
           after.hidden = true;
           if (wasViewing && window.wbReport) window.wbReport("preview_closed_early", { pin: activePin() });
@@ -2538,6 +2804,146 @@
         });
         document.addEventListener("keydown", function (e) {
           if (e.key === "Escape" && !menu.hidden) { closeMenu(); btn.focus(); }
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        "use strict";
+        /* ===== site / dashboard toggle (no side-by-side anywhere) =====
+           - In the Owner Dashboard section: "Your new site" / "Your dashboard"
+             switch the single panel area. Default view is the site; the site
+             panel shows the landing-page screenshot copied from the preview
+             section, the dashboard panel is the five-panel mock.
+           - During a timed preview with a Desktop version PIN: the fixed bar
+             above the preview ("View your site" / "View your dashboard")
+             switches the pane between the site and a clone of the same
+             dashboard mock. Mobile PINs never see the bar.
+           The 3-minute timer and the one-preview-per-PIN cap are untouched:
+           this script only shows/hides panels and never touches storage. */
+
+        /* ---- copy the landing-page screenshot into the section's site panel ---- */
+        var shotImg = document.querySelector("#dashPreviewSection .wb-dash-shot img");
+        var shotHost = document.getElementById("wbSbsSiteShot");
+        if (shotImg && shotHost) {
+          var shotClone = shotImg.cloneNode(false);
+          shotClone.removeAttribute("id");
+          shotClone.alt = "Preview of the top of the new MDL Landscaping website";
+          shotHost.appendChild(shotClone);
+        }
+
+        /* ---- section toggle: Your new site / Your dashboard ---- */
+        var sbsSite = document.getElementById("wbSbsSitePanel");
+        var sbsDash = document.getElementById("wbSbsDashPanel");
+        document.querySelectorAll("[data-sbs-view]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var view = btn.getAttribute("data-sbs-view");
+            document.querySelectorAll("[data-sbs-view]").forEach(function (b) {
+              var on = b.getAttribute("data-sbs-view") === view;
+              b.classList.toggle("is-active", on);
+              b.setAttribute("aria-pressed", on ? "true" : "false");
+            });
+            if (sbsSite) sbsSite.hidden = view !== "site";
+            if (sbsDash) sbsDash.hidden = view !== "dash";
+          });
+        });
+
+        /* ---- timed-preview view switch ---- */
+        var previewEl = document.getElementById("preview");
+        var timerBar = document.getElementById("wbTimer");
+        var toggleBar = document.getElementById("wbPreviewToggle");
+        var dashPane = document.getElementById("wbPreviewDashPane");
+        var dashPaneIn = document.getElementById("wbPreviewDashPaneIn");
+
+        function syncMockValues(srcRoot, cloneRoot) {
+          var s = srcRoot.querySelectorAll("input, textarea");
+          var c = cloneRoot.querySelectorAll("input, textarea");
+          for (var i = 0; i < s.length && i < c.length; i++) {
+            if (s[i].type === "checkbox") c[i].checked = s[i].checked;
+            else c[i].value = s[i].value;
+          }
+        }
+        function ensureDashClone() {
+          var src = document.querySelector("#wbSbsDashPanel .wb-mdash");
+          if (!dashPaneIn || !src) return;
+          if (dashPaneIn.firstElementChild) { syncMockValues(src, dashPaneIn.firstElementChild); return; }
+          var clone = src.cloneNode(true);
+          syncMockValues(src, clone);
+          dashPaneIn.appendChild(clone);
+        }
+        function setPreviewView(view) {
+          /* Only touch visibility while a timed preview is actually
+             running. The signal is the fixed timer bar: it is only
+             visible while a preview runs — not the preview's own
+             visibility, since the preview is hidden while the
+             dashboard view is showing. */
+          var viewing = timerBar && !timerBar.hidden;
+          document.querySelectorAll("[data-preview-view]").forEach(function (b) {
+            var on = b.getAttribute("data-preview-view") === view;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          if (!viewing) {
+            if (dashPane) dashPane.hidden = true;
+            return;
+          }
+          if (view === "dash") {
+            ensureDashClone();
+            if (dashPane) dashPane.hidden = false;
+            if (previewEl) previewEl.hidden = true;
+            window.scrollTo(0, 0);
+          } else {
+            if (dashPane) dashPane.hidden = true;
+            if (previewEl) previewEl.hidden = false;
+            window.scrollTo(0, 0);
+          }
+        }
+        document.querySelectorAll("[data-preview-view]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setPreviewView(btn.getAttribute("data-preview-view"));
+          });
+        });
+
+        /* Shown by the viewing timer when a Desktop version PIN starts
+           its preview; hidden again by every path that ends a preview. */
+        window.wbShowPreviewToggle = function () {
+          if (window.wbActiveVersion !== "Desktop version") return false;
+          if (toggleBar) toggleBar.hidden = false;
+          setPreviewView("site");
+          return true;
+        };
+        window.wbHidePreviewToggle = function () {
+          if (toggleBar) toggleBar.hidden = true;
+          if (dashPane) dashPane.hidden = true;
+          if (dashPaneIn) dashPaneIn.innerHTML = "";
+          if (previewEl) previewEl.classList.remove("wb-pad-dash");
+          setPreviewView("site");
+        };
+
+        /* ---- dashboard mock: Save / Undo (preview-only, clearly labelled) ---- */
+        document.addEventListener("click", function (e) {
+          if (!e.target || !e.target.closest) return;
+          var saveBtn = e.target.closest(".wb-mdash-save");
+          var undoBtn = e.target.closest(".wb-mdash-undo");
+          if (!saveBtn && !undoBtn) return;
+          var root = (saveBtn || undoBtn).closest(".wb-mdash");
+          if (!root) return;
+          var note = root.querySelector("[data-mdash-note]");
+          if (saveBtn) {
+            if (note) {
+              note.textContent = "Preview only — in your real dashboard, Save stores your edits and your site updates live.";
+              note.hidden = false;
+            }
+            return;
+          }
+          root.querySelectorAll("input, textarea").forEach(function (el) {
+            if (el.type === "checkbox") el.checked = el.defaultChecked;
+            else el.value = el.defaultValue;
+          });
+          if (note) {
+            note.textContent = "Changed back to the original wording.";
+            note.hidden = false;
+          }
         });
       })();
     </script>
