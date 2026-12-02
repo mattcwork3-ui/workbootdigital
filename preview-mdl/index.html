@@ -188,6 +188,8 @@
       }
       .pin-list { display: grid; gap: 14px; margin-bottom: 26px; }
       .pin-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .pin-set { border: 1px solid var(--wb-line); border-radius: var(--wb-radius); padding: 16px 16px 4px; margin-bottom: 14px; }
+      .pin-set-label { font-weight: 700; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 10px; }
       .pin-row-label { font-weight: 700; font-size: 16px; color: var(--wb-ink); }
       .wb-active-version {
         display: inline-block; margin: 0 0 12px; font-size: 14px; font-weight: 700;
@@ -842,8 +844,8 @@
         <section class="wb-how" aria-labelledby="howHead">
           <h2 id="howHead">How this works</h2>
           <ol class="wb-steps">
-            <li><strong>Enter one of your PINs below.</strong> Both are printed right on this page &mdash; a Mobile version and a Desktop version &mdash; copy one, paste it, done. It opens <strong>your profile with us</strong>: one dashboard with your site preview, your audit report and the services that keep the phone ringing. No account, no sign-up.</li>
-            <li><strong>Start the preview when you&rsquo;re ready.</strong> Inside your profile, tap <strong>&ldquo;Start 3 min preview&rdquo;</strong> &mdash; we&rsquo;ll check you&rsquo;re ready first, because once it starts you have 3 minutes to look around before it closes. You get <strong>one preview per PIN &mdash; two PINs in total</strong>: use the <strong>Mobile version PIN on your mobile phone</strong> and the <strong>Desktop version PIN on a laptop or desktop computer</strong>, so you can see how the new site looks on both. Each PIN works once.</li>
+            <li><strong>Enter one of your PINs below.</strong> Two sets are printed right on this page &mdash; use the set from your message: each set has a Mobile version and a Desktop version &mdash; copy one, paste it, done. It opens <strong>your profile with us</strong>: one dashboard with your site preview, your audit report and the services that keep the phone ringing. No account, no sign-up.</li>
+            <li><strong>Start the preview when you&rsquo;re ready.</strong> Inside your profile, tap <strong>&ldquo;Start 3 min preview&rdquo;</strong> &mdash; we&rsquo;ll check you&rsquo;re ready first, because once it starts you have 3 minutes to look around before it closes. You get <strong>one preview per PIN &mdash; two PINs per set</strong>: use the <strong>Mobile version PIN on your mobile phone</strong> and the <strong>Desktop version PIN on a laptop or desktop computer</strong>, so you can see how the new site looks on both. Each PIN works once.</li>
             <li><strong>When time&rsquo;s up, pricing appears.</strong> The preview moves on to your free audit, what things cost, and the questions everybody asks. No sales call, no pressure &mdash; it&rsquo;s all written down.</li>
           </ol>
           <div class="wb-mock">
@@ -887,24 +889,46 @@
         <!-- PIN -->
         <section class="pin-card" aria-labelledby="pinHead">
           <h2 id="pinHead">See your profile with us</h2>
-          <p>You have <strong>two personal 6-digit PINs</strong> below &mdash; a <strong>Mobile version</strong> and a <strong>Desktop version</strong> &mdash; and each one gives you <strong>one 3-minute preview</strong> on that device. <strong>Tap &ldquo;Copy PIN&rdquo;</strong> beside the version you need, then paste it into the boxes &mdash; or just type the digits in. Your profile opens right on this page: a dashboard in MDL&rsquo;s own colours with your site preview, your free audit report, and the other services that grow the work. <strong>Entering a PIN does not start any timer</strong> &mdash; the 3-minute preview only starts when you tap the start button inside your profile, after a quick yes/no check.</p>
+          <p>You have <strong>two sets of personal 6-digit PINs</strong> below &mdash; <strong>Set 1</strong> and <strong>Set 2</strong>, one set per message we sent &mdash; and each set has a <strong>Mobile version</strong> and a <strong>Desktop version</strong>. Each PIN gives you <strong>one 3-minute preview</strong> on that device. <strong>Tap &ldquo;Copy PIN&rdquo;</strong> beside the version you need, then paste it into the boxes &mdash; or just type the digits in. Your profile opens right on this page: a dashboard in MDL&rsquo;s own colours with your site preview, your free audit report, and the other services that grow the work. <strong>Entering a PIN does not start any timer</strong> &mdash; the 3-minute preview only starts when you tap the start button inside your profile, after a quick yes/no check.</p>
 
           <div class="pin-list">
+            <div class="pin-set">
+              <p class="pin-set-label">Set 1</p>
             <div class="pin-row">
               <span class="pin-row-label">Mobile version &mdash;</span>
-              <span class="pin-value" id="pinValueMobile" data-pin="381726" role="button" tabindex="0" title="Tap to select the Mobile version PIN, then copy it" aria-label="Mobile version PIN is 3 8 1 7 2 6. Tap to select it for copying.">381726</span>
-              <button type="button" class="copy-pin-btn" id="copyPinBtnMobile" data-copy-pin="381726">
+              <span class="pin-value" id="pinValueMobile1" data-pin="047392" role="button" tabindex="0" title="Tap to select the Set 1 Mobile version PIN, then copy it" aria-label="Set 1 Mobile version PIN is 0 4 7 3 9 2. Tap to select it for copying.">047392</span>
+              <button type="button" class="copy-pin-btn" id="copyPinBtnMobile1" data-copy-pin="047392">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></svg>
                 Copy PIN
               </button>
             </div>
             <div class="pin-row">
               <span class="pin-row-label">Desktop version &mdash;</span>
-              <span class="pin-value" id="pinValueDesktop" data-pin="870057" role="button" tabindex="0" title="Tap to select the Desktop version PIN, then copy it" aria-label="Desktop version PIN is 8 7 0 0 5 7. Tap to select it for copying.">870057</span>
-              <button type="button" class="copy-pin-btn" id="copyPinBtnDesktop" data-copy-pin="870057">
+              <span class="pin-value" id="pinValueDesktop1" data-pin="094572" role="button" tabindex="0" title="Tap to select the Set 1 Desktop version PIN, then copy it" aria-label="Set 1 Desktop version PIN is 0 9 4 5 7 2. Tap to select it for copying.">094572</span>
+              <button type="button" class="copy-pin-btn" id="copyPinBtnDesktop1" data-copy-pin="094572">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></svg>
                 Copy PIN
               </button>
+            </div>
+            </div>
+            <div class="pin-set">
+              <p class="pin-set-label">Set 2</p>
+            <div class="pin-row">
+              <span class="pin-row-label">Mobile version &mdash;</span>
+              <span class="pin-value" id="pinValueMobile2" data-pin="150153" role="button" tabindex="0" title="Tap to select the Set 2 Mobile version PIN, then copy it" aria-label="Set 2 Mobile version PIN is 1 5 0 1 5 3. Tap to select it for copying.">150153</span>
+              <button type="button" class="copy-pin-btn" id="copyPinBtnMobile2" data-copy-pin="150153">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></svg>
+                Copy PIN
+              </button>
+            </div>
+            <div class="pin-row">
+              <span class="pin-row-label">Desktop version &mdash;</span>
+              <span class="pin-value" id="pinValueDesktop2" data-pin="330260" role="button" tabindex="0" title="Tap to select the Set 2 Desktop version PIN, then copy it" aria-label="Set 2 Desktop version PIN is 3 3 0 2 6 0. Tap to select it for copying.">330260</span>
+              <button type="button" class="copy-pin-btn" id="copyPinBtnDesktop2" data-copy-pin="330260">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></svg>
+                Copy PIN
+              </button>
+            </div>
             </div>
           </div>
           <p class="copy-note" id="pinCopyNote" role="status" aria-live="polite"></p>
@@ -1144,7 +1168,7 @@
       <div class="wb-modal-card">
         <h2 id="wbConfirmHead">Ready? Your preview runs for 3 minutes</h2>
         <p>Once you start, a <strong>3-minute countdown</strong> runs at the top of the screen. When it reaches zero, <strong>the preview closes on its own</strong> and you&rsquo;ll land on your audit, pricing and FAQs.</p>
-        <p><strong>Tip for your two PINs:</strong> use the <strong>Mobile version PIN</strong> for your one preview on your mobile phone and the <strong>Desktop version PIN</strong> for your one preview on a laptop or desktop computer, so you can see how the new site looks on both &mdash; each PIN gives you one 3-minute preview.</p>
+        <p><strong>Tip for your PINs:</strong> use the <strong>Mobile version PIN from your set</strong> for your one preview on your mobile phone and the <strong>Desktop version PIN from your set</strong> for your one preview on a laptop or desktop computer, so you can see how the new site looks on both &mdash; each PIN gives you one 3-minute preview.</p>
         <p>Nothing is lost when it ends. <span id="wbConfirmCount">This is your one preview for this version &mdash; when it ends you&rsquo;ll land on your audit, pricing and FAQs.</span> Start your 3 minutes now?</p>
         <div class="wb-modal-row">
           <button type="button" class="wb-btn wb-btn-blue" id="wbConfirmYes">Yes, start my 3 minutes</button>
@@ -1602,7 +1626,7 @@
           </details>
           <details class="wb-faq">
             <summary>Why only 3 minutes?<span class="plus" aria-hidden="true">+</span></summary>
-            <div class="wb-faq-body">Long enough to look properly &mdash; short enough to respect your time. And nothing is gone: you get <strong>one preview per PIN &mdash; two PINs in total</strong> &mdash; the Mobile version PIN on your phone and the Desktop version PIN on a laptop or desktop, each with a fresh 3 minutes. After that, this page stays right here: your audit, our prices, the FAQs, our contact info and an enquiry form, whenever you want them. <strong>No pressure either way.</strong></div>
+            <div class="wb-faq-body">Long enough to look properly &mdash; short enough to respect your time. And nothing is gone: you get <strong>one preview per PIN &mdash; two PINs per set</strong> &mdash; the Mobile version PIN from your set on your phone and the Desktop version PIN from your set on a laptop or desktop, each with a fresh 3 minutes. After that, this page stays right here: your audit, our prices, the FAQs, our contact info and an enquiry form, whenever you want them. <strong>No pressure either way.</strong></div>
           </details>
           <details class="wb-faq">
             <summary>Is the preview really free?<span class="plus" aria-hidden="true">+</span></summary>
@@ -1702,14 +1726,37 @@
         "use strict";
 
         /* ================= PIN gate ================= */
-        /* Two PINs — one per device. 381726 is the Mobile version and
-           870057 is the Desktop version. Each PIN allows exactly ONE
-           3-minute preview. Usage is persisted by the viewing-timer
-           script in localStorage under a key named for that PIN, so
-           using one PIN never consumes the other. */
+        /* Four PINs in two sets — one set per message sent. Set 1: 047392 is the
+           Mobile version and 094572 is the Desktop version. Set 2: 150153 is the
+           Mobile version and 330260 is the Desktop version. Each PIN allows
+           exactly ONE 3-minute preview. Usage is persisted by the viewing-timer
+           script in localStorage under a key named for that PIN, so using one PIN
+           never consumes another. Storage keys are versioned v3, so the new PINs
+           start fresh — any usage burned during testing under the old keys is ignored. */
         var PIN_INFO = {
-          "381726": { version: "Mobile version", storageKey: "wb_mdl_preview_v2_381726" },
-          "870057": { version: "Desktop version", storageKey: "wb_mdl_preview_v2_870057" }
+          "047392": { version: "Mobile version", set: "Set 1", storageKey: "wb_mdl_preview_v3_047392" },
+          "094572": { version: "Desktop version", set: "Set 1", storageKey: "wb_mdl_preview_v3_094572" },
+          "150153": { version: "Mobile version", set: "Set 2", storageKey: "wb_mdl_preview_v3_150153" },
+          "330260": { version: "Desktop version", set: "Set 2", storageKey: "wb_mdl_preview_v3_330260" }
+        };
+        /* ---- Preview reporting: event pings to the Workboot preview log ----
+           A tiny Cloudflare Worker receives one fire-and-forget ping per event
+           (PIN entered, preview started/finished/closed early, Like / Not for me,
+           Q&A submitted) so Matt can see when a preview was viewed and what
+           followed. It never blocks or changes the visitor experience: the ping
+           is sent with sendBeacon (or a no-cors fetch fallback) and any failure
+           is swallowed silently. No secrets live in this page — the Worker holds
+           the Resend key server-side. Until the Worker is deployed the pings
+           simply go nowhere. */
+        var REPORT_URL = "https://preview-log.workbootdigital.ca/event";
+        window.wbReport = function (eventName, extra) {
+          try {
+            var payload = { event: eventName, page: "invite", ts: new Date().toISOString() };
+            if (extra) { for (var k in extra) { if (Object.prototype.hasOwnProperty.call(extra, k)) payload[k] = extra[k]; } }
+            var body = JSON.stringify(payload);
+            if (navigator.sendBeacon) { navigator.sendBeacon(REPORT_URL, body); }
+            else if (window.fetch) { fetch(REPORT_URL, { method: "POST", body: body, keepalive: true, mode: "no-cors" }).catch(function () {}); }
+          } catch (e) { /* reporting must never break the preview */ }
         };
         var activePin = null;
         function pinInfo(pin) { return PIN_INFO[pin] || null; }
@@ -1764,6 +1811,7 @@
           unlocked = true;
           activePin = pin;
           window.wbActivePin = pin;
+          wbReport("pin_entered", { pin: pin });
           var info = pinInfo(pin);
           window.wbActiveVersion = info ? info.version : "";
           gate.hidden = true;
@@ -2053,16 +2101,18 @@
       (function () {
         "use strict";
         /* ===== 3-minute viewing, ONE preview per PIN: ends on the audit/pricing page =====
-           Each PIN gets exactly one 3-minute preview: 381726 is the
-           Mobile version, 870057 is the Desktop version. Counts are
+           Each PIN gets exactly one 3-minute preview. Four PINs in two sets:
+           Set 1 — 047392 Mobile version, 094572 Desktop version; Set 2 —
+           150153 Mobile version, 330260 Desktop version. Counts are
            persisted in localStorage under a key named for the PIN that
-           was entered, so the two PINs are tracked separately — using
-           the Mobile PIN never consumes the Desktop one, and vice
-           versa. Once a PIN's preview is used, that PIN stays locked. */
+           was entered, so the four PINs are tracked separately — using
+           one PIN never consumes another. Once a PIN's preview is used,
+           that PIN stays locked. Storage keys are versioned v3. */
         var VIEW_MS = 3 * 60 * 1000;
         var MAX_PER_PIN = 1;
-        var PIN_KEYS = { "381726": "wb_mdl_preview_v2_381726", "870057": "wb_mdl_preview_v2_870057" };
-        var PIN_LABELS = { "381726": "Mobile version", "870057": "Desktop version" };
+        var PIN_KEYS = { "047392": "wb_mdl_preview_v3_047392", "094572": "wb_mdl_preview_v3_094572", "150153": "wb_mdl_preview_v3_150153", "330260": "wb_mdl_preview_v3_330260" };
+        var PIN_LABELS = { "047392": "Mobile version", "094572": "Desktop version", "150153": "Mobile version", "330260": "Desktop version" };
+        var PIN_SETS = { "047392": "Set 1", "094572": "Set 1", "150153": "Set 2", "330260": "Set 2" };
         function activePin() { return window.wbActivePin || null; }
         function loadUsedFor(pin) {
           var key = PIN_KEYS[pin];
@@ -2086,7 +2136,13 @@
           return p ? loadUsedFor(p) : 0;
         }
         function totalUsed() {
-          return loadUsedFor("381726") + loadUsedFor("870057");
+          return Object.keys(PIN_KEYS).reduce(function (n, p) { return n + loadUsedFor(p); }, 0);
+        }
+        function setOf(pin) { return PIN_SETS[pin] || ""; }
+        function setUsed(setId) {
+          var n = 0;
+          Object.keys(PIN_KEYS).forEach(function (p) { if (PIN_SETS[p] === setId) n += loadUsedFor(p); });
+          return n;
         }
         var roundsUsed = 0;
         function saveRoundsUsed() {
@@ -2118,14 +2174,14 @@
         }
         /* Keep every "previews left" surface honest for the PIN that is
            active: the dashboard shows the active version and its own
-           1-of-1 count. Only once BOTH PINs are used does the after page
-           switch to its final thank-you state. */
+           1-of-1 count. Only once BOTH PINs of the active PIN's set are used
+           does the after page switch to its final thank-you state. */
         function syncUI() {
           roundsUsed = loadRoundsUsed();
           var p = activePin();
           var label = p ? PIN_LABELS[p] : "";
           var left = p ? (MAX_PER_PIN - roundsUsed) : MAX_PER_PIN;
-          var bothUsed = totalUsed() >= 2;
+          var bothUsed = p ? setUsed(setOf(p)) >= 2 : false;
           var startBtn = document.getElementById("wbStartPreviewBtn");
           var countEl = document.getElementById("wbPreviewCount");
           var confirmCount = document.getElementById("wbConfirmCount");
@@ -2177,6 +2233,7 @@
           }
         }
         function expire() {
+          var wasViewing = !!tickId;
           stopClock();
           bar.hidden = true;
           preview.classList.remove("wb-pad");
@@ -2186,6 +2243,7 @@
           syncUI();
           document.title = "Your Audit, Pricing & FAQs — MDL Landscaping · Workboot Digital";
           window.scrollTo(0, 0);
+          if (wasViewing && window.wbReport) window.wbReport("preview_finished", { pin: activePin() });
         }
         function render() {
           var remMs = endAt - Date.now();
@@ -2214,6 +2272,7 @@
           }
           roundsUsed++;
           saveRoundsUsed();
+          if (window.wbReport) window.wbReport("preview_started", { pin: activePin() });
           after.hidden = true;
           endAt = Date.now() + VIEW_MS;
           bar.hidden = false;
@@ -2233,7 +2292,7 @@
         };
         window.wbIsPreviewLocked = function () {
           var p = activePin();
-          return p ? loadUsedFor(p) >= MAX_PER_PIN : totalUsed() >= 2;
+          return p ? loadUsedFor(p) >= MAX_PER_PIN : totalUsed() >= 4;
         };
         window.wbSyncPreviewUI = function () {
           roundsUsed = loadRoundsUsed();
@@ -2264,11 +2323,13 @@
           }
         });
         window.wbStopViewing = function () {
+          var wasViewing = !!tickId;
           stopClock();
           bar.hidden = true;
           preview.classList.remove("wb-pad");
           document.documentElement.classList.remove("wb-preview-viewing");
           after.hidden = true;
+          if (wasViewing && window.wbReport) window.wbReport("preview_closed_early", { pin: activePin() });
         };
         var again = document.getElementById("wbAgainBtn");
         if (again) {
@@ -2322,6 +2383,7 @@
           } else {
             btn.setAttribute("aria-pressed", "true");
             picks[item] = val;
+            if (window.wbReport) window.wbReport(val === "like" ? "like" : "not_for_me", { pin: window.wbActivePin || "", item: item });
           }
           renderSummary();
         });
@@ -2370,6 +2432,7 @@
         sendAnswers.addEventListener("pointerdown", refreshAnswers);
         sendAnswers.addEventListener("focus", refreshAnswers);
         sendAnswers.addEventListener("click", refreshAnswers);
+        sendAnswers.addEventListener("click", function () { if (window.wbReport) window.wbReport("qa_submitted", { pin: window.wbActivePin || "" }); });
         refreshAnswers();
 
         /* Same answers, pre-filled into WhatsApp instead — whichever way they
