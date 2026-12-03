@@ -1953,12 +1953,17 @@
            exactly ONE 3-minute preview. Usage is persisted by the viewing-timer
            script in localStorage under a key named for that PIN, so using one PIN
            never consumes another. Storage keys are versioned v3, so the new PINs
-           start fresh — any usage burned during testing under the old keys is ignored. */
+           start fresh — any usage burned during testing under the old keys is ignored.
+           Plus two hidden test PINs for Matt's own testing — unlimited viewings,
+           never shown on the page (no listing, no copy button, no Set label), and
+           they take no part in the per-set completion logic. */
         var PIN_INFO = {
           "047392": { version: "Mobile version", set: "Set 1", storageKey: "wb_mdl_preview_v3_047392" },
           "094572": { version: "Desktop version", set: "Set 1", storageKey: "wb_mdl_preview_v3_094572" },
           "150153": { version: "Mobile version", set: "Set 2", storageKey: "wb_mdl_preview_v3_150153" },
-          "330260": { version: "Desktop version", set: "Set 2", storageKey: "wb_mdl_preview_v3_330260" }
+          "330260": { version: "Desktop version", set: "Set 2", storageKey: "wb_mdl_preview_v3_330260" },
+          "503523": { version: "Mobile version", set: "Test", storageKey: "wb_mdl_preview_v3_test_503523", test: true },
+          "887543": { version: "Desktop version", set: "Test", storageKey: "wb_mdl_preview_v3_test_887543", test: true }
         };
         /* ---- Preview reporting: event pings to the Workboot preview log ----
            A tiny Cloudflare Worker receives one fire-and-forget ping per event
@@ -1984,6 +1989,7 @@
         function storedPreviewsUsed(pin) {
           var info = pinInfo(pin || activePin);
           if (!info) return 0;
+          if (info.test) return 0; /* test PINs: unlimited viewings */
           try {
             var raw = window.localStorage.getItem(info.storageKey);
             if (!raw) return 0;
@@ -2332,11 +2338,19 @@
            persisted in localStorage under a key named for the PIN that
            was entered, so the four PINs are tracked separately — using
            one PIN never consumes another. Once a PIN's preview is used,
-           that PIN stays locked. Storage keys are versioned v3. */
+           that PIN stays locked. Storage keys are versioned v3.
+           Two hidden test PINs (TEST_PINS below) are exempt from the cap:
+           unlimited viewings, never counted here. */
         var VIEW_MS = 3 * 60 * 1000;
         var MAX_PER_PIN = 1;
         var PIN_KEYS = { "047392": "wb_mdl_preview_v3_047392", "094572": "wb_mdl_preview_v3_094572", "150153": "wb_mdl_preview_v3_150153", "330260": "wb_mdl_preview_v3_330260" };
-        var PIN_LABELS = { "047392": "Mobile version", "094572": "Desktop version", "150153": "Mobile version", "330260": "Desktop version" };
+        var PIN_LABELS = { "047392": "Mobile version", "094572": "Desktop version", "150153": "Mobile version", "330260": "Desktop version", "503523": "Mobile version", "887543": "Desktop version" };
+        /* Hidden test PINs (Matt's own testing only): they open the preview
+           exactly like a real PIN but are never capped and never shown with
+           their digits on the page. They are intentionally absent from
+           PIN_KEYS / PIN_SETS, so they take no part in the per-set
+           completion logic and the stored one-viewing counts. */
+        var TEST_PINS = { "503523": true, "887543": true };
         var PIN_SETS = { "047392": "Set 1", "094572": "Set 1", "150153": "Set 2", "330260": "Set 2" };
         function activePin() { return window.wbActivePin || null; }
         function loadUsedFor(pin) {
@@ -2412,7 +2426,7 @@
           var confirmCount = document.getElementById("wbConfirmCount");
           var versionEl = document.getElementById("wbActiveVersion");
           if (versionEl) {
-            versionEl.textContent = p ? (label + " active — PIN " + p) : "Your version appears here once your PIN opens your profile";
+            versionEl.textContent = p ? (label + " active" + (TEST_PINS[p] ? " — test preview" : " — PIN " + p)) : "Your version appears here once your PIN opens your profile";
           }
           if (countEl) {
             if (!p) {
