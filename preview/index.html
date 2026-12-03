@@ -428,11 +428,15 @@
         // PIN -> client preview lookup. Each PIN opens that client's own preview page.
         // MDL Landscaping has two PIN sets (one per message sent): Set 1 — 047392
         // Mobile, 094572 Desktop; Set 2 — 150153 Mobile, 330260 Desktop.
+        // Plus two hidden test PINs for Matt's own testing — they route to the
+        // same MDL preview and are never listed anywhere on the page.
         var CLIENT_PINS = {
           '047392': { name: 'MDL Landscaping', set: 'Set 1', device: 'Mobile version', url: 'https://workbootdigital.ca/preview-mdl/' },
           '094572': { name: 'MDL Landscaping', set: 'Set 1', device: 'Desktop version', url: 'https://workbootdigital.ca/preview-mdl/' },
           '150153': { name: 'MDL Landscaping', set: 'Set 2', device: 'Mobile version', url: 'https://workbootdigital.ca/preview-mdl/' },
-          '330260': { name: 'MDL Landscaping', set: 'Set 2', device: 'Desktop version', url: 'https://workbootdigital.ca/preview-mdl/' }
+          '330260': { name: 'MDL Landscaping', set: 'Set 2', device: 'Desktop version', url: 'https://workbootdigital.ca/preview-mdl/' },
+          '503523': { name: 'MDL Landscaping', set: 'Test', device: 'Mobile version', url: 'https://workbootdigital.ca/preview-mdl/' },
+          '887543': { name: 'MDL Landscaping', set: 'Test', device: 'Desktop version', url: 'https://workbootdigital.ca/preview-mdl/' }
         };
 
         /* ---- Preview reporting: event pings to the Workboot preview log ----
