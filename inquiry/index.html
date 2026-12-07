@@ -58,6 +58,17 @@
     <label class="q" for="f-contact">Best phone or email to reach you</label>
     <input type="text" id="f-contact" autocomplete="tel" placeholder="Phone or email">
 
+    <label class="q">Best way and time to reach you</label>
+    <div class="radios">
+      <label><input type="radio" name="reach" value="Call me"> Call me</label>
+      <label><input type="radio" name="reach" value="Text me"> Text me</label>
+      <label><input type="radio" name="reach" value="Email me"> Email me</label>
+    </div>
+    <input type="text" id="f-reachtime" placeholder="Best time — e.g. weekday mornings">
+
+    <label class="q" for="f-site">Your current website (if you have one)</label>
+    <input type="text" id="f-site" placeholder="e.g. markjewellers.ca — or 'none'">
+
     <label class="q">What are you interested in?</label>
     <div class="checks">
       <label><input type="checkbox" class="f-int" value="New website ($799.99)"> New website — $799.99</label>
@@ -74,8 +85,19 @@
       <label><input type="radio" name="when" value="Just looking for now"> Just looking for now</label>
     </div>
 
+    <label class="q" for="f-pain">What's not working right now?</label>
+    <textarea id="f-pain" placeholder="e.g. Customers can't find us on Google, our site looks dated…"></textarea>
+
     <label class="q" for="f-notes">Anything else we should know?</label>
-    <textarea id="f-notes" placeholder="Your current website, what you'd like changed, questions…"></textarea>
+    <textarea id="f-notes" placeholder="Questions, ideas, deadlines…"></textarea>
+
+    <label class="q">How did you find us?</label>
+    <div class="radios">
+      <label><input type="radio" name="found" value="The printed sheet / QR code"> The printed sheet / QR code</label>
+      <label><input type="radio" name="found" value="Google search"> Google search</label>
+      <label><input type="radio" name="found" value="Someone told me"> Someone told me</label>
+      <label><input type="radio" name="found" value="Other"> Other</label>
+    </div>
 
     <button type="submit" class="send">Send my request</button>
     <p class="fine">Sending opens your email app with everything filled in — just press send there. No account, no password.</p>
@@ -104,6 +126,13 @@
     var ints = Array.prototype.map.call(document.querySelectorAll('.f-int:checked'), function (c) { return c.value; });
     var whenEl = document.querySelector('input[name="when"]:checked');
     var when = whenEl ? whenEl.value : '';
+    var reachEl = document.querySelector('input[name="reach"]:checked');
+    var reach = reachEl ? reachEl.value : '';
+    var reachTime = document.getElementById('f-reachtime').value.trim();
+    var site = document.getElementById('f-site').value.trim();
+    var pain = document.getElementById('f-pain').value.trim();
+    var foundEl = document.querySelector('input[name="found"]:checked');
+    var found = foundEl ? foundEl.value : '';
     var notes = document.getElementById('f-notes').value.trim();
 
     var lines = [
@@ -112,9 +141,13 @@
       'Name: ' + (name || '—'),
       'Business: ' + (biz || '—'),
       'Best contact: ' + (contact || '—'),
+      'Reach me by: ' + (reach || '—') + (reachTime ? ' — best time: ' + reachTime : ''),
+      'Current website: ' + (site || '—'),
       'Interested in: ' + (ints.length ? ints.join('; ') : '—'),
       'Timing: ' + (when || '—'),
-      'Notes: ' + (notes || '—')
+      "What's not working: " + (pain || '—'),
+      'Notes: ' + (notes || '—'),
+      'How they found us: ' + (found || '—')
     ];
     var subject = 'Website inquiry' + (biz ? ' — ' + biz : '');
     location.href = 'mailto:hello@workbootdigital.ca?subject=' + encodeURIComponent(subject) +
