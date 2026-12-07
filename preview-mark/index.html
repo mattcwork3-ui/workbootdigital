@@ -1373,11 +1373,11 @@
           </div>
           <p class="wb-active-version" id="wbActiveVersion">Your version appears here once your PIN opens your profile</p>
           <div>
-            <button type="button" class="wb-btn wb-btn-blue" id="wbStartPreviewBtn">Start 3 min preview</button>
+            <button type="button" class="wb-btn wb-btn-blue" id="wbStartPreviewBtn">Start preview</button>
           </div>
           <p class="wb-preview-count" id="wbPreviewCount">Previews left: 1 of 1</p>
-          <p class="wb-dash-note" id="wbDesktopNote" hidden><strong style="color:var(--wb-ink);">Desktop version PIN:</strong> your 3-minute preview also opens your <strong style="color:var(--wb-ink);">Workboot Dashboard</strong> &mdash; one button above the preview switches between your new site and the dashboard, where you edit wording, photos, offers and hours and see the changes live.</p>
-          <p class="wb-dash-note">Heads-up first: tapping start asks you to confirm, because <strong style="color:var(--wb-ink);">the preview closes after 3 minutes</strong> and lands on your audit, pricing and FAQs. Nothing starts until you say yes.</p>
+          <p class="wb-dash-note" id="wbDesktopNote" hidden><strong style="color:var(--wb-ink);">Desktop version PIN:</strong> your 5-minute preview also opens your <strong style="color:var(--wb-ink);">Workboot Dashboard</strong> &mdash; one button above the preview switches between your new site and the dashboard, where you edit wording, photos, offers and hours and see the changes live.</p>
+          <p class="wb-dash-note">Heads-up first: tapping start asks you to confirm, because <strong style="color:var(--wb-ink);">the preview closes when the timer runs out &mdash; 3 minutes on the Mobile version, 5 minutes on the Desktop version</strong> and lands on your audit, pricing and FAQs. Nothing starts until you say yes.</p>
         </section>
 
         <!-- YOUR SITE AND YOUR DASHBOARD — one toggle, two views -->
@@ -1391,7 +1391,7 @@
           </div>
           <div class="wb-toggle-panel" id="wbSbsSitePanel">
             <div class="wb-dash-shot" id="wbSbsSiteShot"><!-- the landing-page screenshot is copied here by script --></div>
-            <p class="wb-dash-note">The top of your new Mark Jewellers site &mdash; the full page is in your 3-minute preview. The photos are finished-piece photos, the December offers and customer quotes are sample copy to confirm, and your own photos and final wording go in before anything goes live.</p>
+            <p class="wb-dash-note">The top of your new Mark Jewellers site &mdash; the full page is in your timed preview. The photos are finished-piece photos, the December offers and customer quotes are sample copy to confirm, and your own photos and final wording go in before anything goes live.</p>
           </div>
           <div class="wb-toggle-panel" id="wbSbsDashPanel" hidden>
             <div class="wb-mdash" data-mdash>
@@ -1616,12 +1616,12 @@
     <!-- ============ START-PREVIEW CONFIRM ============ -->
     <div class="wb-modal" id="wbConfirm" hidden role="dialog" aria-modal="true" aria-labelledby="wbConfirmHead">
       <div class="wb-modal-card">
-        <h2 id="wbConfirmHead">Ready? Your preview runs for 3 minutes</h2>
-        <p>Once you start, a <strong>3-minute countdown</strong> runs at the top of the screen. When it reaches zero, <strong>the preview closes on its own</strong> and you&rsquo;ll land on your audit, pricing and FAQs.</p>
-        <p><strong>Tip for your PINs:</strong> use the <strong>Mobile version PIN from your set</strong> for your one preview on your mobile phone and the <strong>Desktop version PIN from your set</strong> for your one preview on a laptop or desktop computer, so you can see how the new site looks on both &mdash; each PIN gives you one 3-minute preview.</p>
-        <p>Nothing is lost when it ends. <span id="wbConfirmCount">This is your one preview for this version &mdash; when it ends you&rsquo;ll land on your audit, pricing and FAQs.</span> Start your 3 minutes now?</p>
+        <h2 id="wbConfirmHead">Ready? Your preview is timed</h2>
+        <p>Once you start, a <strong>countdown</strong> runs at the top of the screen. When it reaches zero, <strong>the preview closes on its own</strong> and you&rsquo;ll land on your audit, pricing and FAQs.</p>
+        <p><strong>Tip for your PINs:</strong> use the <strong>Mobile version PIN from your set</strong> for your one preview on your mobile phone and the <strong>Desktop version PIN from your set</strong> for your one preview on a laptop or desktop computer, so you can see how the new site looks on both &mdash; the Mobile PIN gives you one 3-minute preview and the Desktop PIN gives you one 5-minute preview.</p>
+        <p>Nothing is lost when it ends. <span id="wbConfirmCount">This is your one preview for this version &mdash; when it ends you&rsquo;ll land on your audit, pricing and FAQs.</span> Start your preview now?</p>
         <div class="wb-modal-row">
-          <button type="button" class="wb-btn wb-btn-blue" id="wbConfirmYes">Yes, start my 3 minutes</button>
+          <button type="button" class="wb-btn wb-btn-blue" id="wbConfirmYes">Yes, start my preview</button>
           <button type="button" class="wb-btn wb-btn-outline" id="wbConfirmNo">Not yet</button>
         </div>
       </div>
@@ -2267,7 +2267,7 @@
           <span class="wb-arrow" aria-hidden="true">&#8599;</span>
         </div>
 
-        <p class="wb-after-kicker" id="wbAfterKicker" style="margin-top:26px;">Your 3 minutes are up</p>
+        <p class="wb-after-kicker" id="wbAfterKicker" style="margin-top:26px;">Your preview time is up</p>
         <h1 id="wbAfterTitle">Thanks for looking. <span class="hl">Here&rsquo;s the rest &mdash; in the open.</span></h1>
         <p class="wb-after-lede" id="wbAfterLede">No sales call follows this page. Below is your <strong>free online presence audit</strong>, exactly what Workboot charges and how that compares to the usual way of buying a website, and the questions every customer asks us. Read it in your own time &mdash; and if you want another look on the other device, <strong>your other PIN still works: you have one preview left there</strong>.</p>
 
@@ -2391,8 +2391,8 @@
             <div class="wb-faq-body">It was a <strong>preview mock-up</strong> built for Mark Jewellers &mdash; the layout, services, December offers and repair-quote form are real, but the photos are <strong>finished-piece photos</strong> standing in for your own showroom and bench photos, and the two December offers and the customer quotes are <strong>sample copy</strong> to replace with the real ones before launch. Your own photos and final wording go in before launch, and <strong>nothing goes live until you approve it</strong>.</div>
           </details>
           <details class="wb-faq">
-            <summary>Why only 3 minutes?<span class="plus" aria-hidden="true">+</span></summary>
-            <div class="wb-faq-body">Long enough to look properly &mdash; short enough to respect your time. And nothing is gone: you get <strong>one preview per PIN &mdash; two PINs per set</strong> &mdash; the Mobile version PIN from your set on your phone and the Desktop version PIN from your set on a laptop or desktop, each with a fresh 3 minutes. After that, this page stays right here: your audit, our prices, the FAQs, our contact info and an enquiry form, whenever you want them. <strong>No pressure either way.</strong></div>
+            <summary>Why is the preview timed?<span class="plus" aria-hidden="true">+</span></summary>
+            <div class="wb-faq-body">Long enough to look properly &mdash; short enough to respect your time. And nothing is gone: you get <strong>one preview per PIN &mdash; two PINs per set</strong> &mdash; the Mobile version PIN from your set on your phone and the Desktop version PIN from your set on a laptop or desktop, &mdash; 3 minutes on the Mobile version, 5 minutes on the Desktop version. After that, this page stays right here: your audit, our prices, the FAQs, our contact info and an enquiry form, whenever you want them. <strong>No pressure either way.</strong></div>
           </details>
           <details class="wb-faq">
             <summary>Is the preview really free?<span class="plus" aria-hidden="true">+</span></summary>
@@ -2891,6 +2891,9 @@
            Two hidden test PINs (TEST_PINS below) are exempt from the cap:
            unlimited viewings, never counted here. */
         var VIEW_MS = 3 * 60 * 1000;
+        var VIEW_MS_DESKTOP = 5 * 60 * 1000;
+        var DESKTOP_PINS = { "318146": true, "885234": true, "952353": true };
+        function viewMsFor(pin) { return DESKTOP_PINS[pin] ? VIEW_MS_DESKTOP : VIEW_MS; }
         var MAX_PER_PIN = 1;
         var PIN_KEYS = { "243777": "wb_mark_preview_v1_243777", "318146": "wb_mark_preview_v1_318146", "366157": "wb_mark_preview_v1_366157", "885234": "wb_mark_preview_v1_885234" };
         var PIN_LABELS = { "243777": "Mobile version", "318146": "Desktop version", "366157": "Mobile version", "885234": "Desktop version", "904182": "Mobile version", "952353": "Desktop version" };
@@ -2995,7 +2998,7 @@
               startBtn.textContent = "Preview used for this version";
             } else {
               startBtn.disabled = false;
-              startBtn.textContent = "Start 3 min preview";
+              startBtn.textContent = "Start " + (p && DESKTOP_PINS[p] ? "5" : "3") + " min preview";
             }
           }
           if (confirmCount) {
@@ -3064,6 +3067,7 @@
           saveRoundsUsed();
           if (window.wbReport) window.wbReport("preview_started", { pin: activePin() });
           after.hidden = true;
+          VIEW_MS = viewMsFor(activePin());
           endAt = Date.now() + VIEW_MS;
           bar.hidden = false;
           /* Desktop version PIN: the site/dashboard toggle bar appears
