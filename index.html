@@ -404,6 +404,18 @@ section[id],article[id]{scroll-margin-top:96px}
 header.site{position:fixed;top:0;left:0;right:0;z-index:500}
 body{padding-top:76px}
 @media (max-width:640px){body{padding-top:68px}}
+
+/* layout corrections Dec 11: mobile header two rows, pill clearance */
+img{max-width:100%}
+body{padding-bottom:170px}
+@media (max-width:640px){
+  .site-in{flex-wrap:wrap;row-gap:8px}
+  .logo{order:1}
+  .menu-toggle{order:2;margin-left:auto}
+  .header-cta{order:3;flex:1 1 0;margin-left:0}
+  .header-access{order:4;flex:1 1 0;margin-left:0}
+  section[id],article[id]{scroll-margin-top:150px}
+}
 </style>
 </head>
 <body>
@@ -619,7 +631,7 @@ body{padding-top:76px}
     </div>
   </section>
 
-  <section class="ex-sec" id="examples" id="ex-showcase" aria-labelledby="ex-h">
+  <section class="ex-sec" id="examples" aria-labelledby="ex-h">
     <div class="wrap">
       <span class="ex-tag">Services &amp; examples</span>
       <h2 id="ex-h">See the system working</h2>
