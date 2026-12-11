@@ -1,0 +1,14 @@
+name: Homepage checks
+on:
+  pull_request:
+    paths: ["index.html", "how-workboot-delivers/**", ".github/workflows/homepage-checks.yml", ".github/scripts/homepage_checks.py"]
+  push:
+    branches: ["five-step-homepage-launch"]
+    paths: ["index.html", "how-workboot-delivers/**", ".github/workflows/homepage-checks.yml", ".github/scripts/homepage_checks.py"]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run homepage checks
+        run: python3 .github/scripts/homepage_checks.py

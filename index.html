@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":["LocalBusiness","ProfessionalService"],"name":"Workboot Digital","url":"https://workbootdigital.ca/","image":"https://workbootdigital.ca/og-image.png","telephone":"+1-403-909-1262","email":"hello@workbootdigital.ca","priceRange":"$0–$799","areaServed":{"@type":"City","name":"Calgary","containedInPlace":{"@type":"AdministrativeArea","name":"Alberta"}},"description":"Workboot Digital — Google listings, websites and automated lead follow-up for Calgary-area contractors.","hasOfferCatalog":{"@type":"OfferCatalog","name":"Website and Google listing services","itemListElement":[{"@type":"Offer","name":"$0 Website Preview","price":"0","priceCurrency":"CAD"},{"@type":"Offer","name":"Website Makeover","price":"399","priceCurrency":"CAD"},{"@type":"Offer","name":"New Website","price":"799","priceCurrency":"CAD"},{"@type":"Offer","name":"Google Business Profile","price":"99","priceCurrency":"CAD"},{"@type":"Offer","name":"Automations","price":"99.99","priceCurrency":"CAD"}]}}
+{"@context":"https://schema.org","@type":["LocalBusiness","ProfessionalService"],"name":"Workboot Digital","url":"https://workbootdigital.ca/","image":"https://workbootdigital.ca/og-image.png","telephone":"+1-403-909-1262","email":"hello@workbootdigital.ca","priceRange":"$0–$799","areaServed":{"@type":"City","name":"Calgary","containedInPlace":{"@type":"AdministrativeArea","name":"Alberta"}},"description":"Workboot Digital — Google listings, websites and automated lead follow-up for Calgary-area contractors.","hasOfferCatalog":{"@type":"OfferCatalog","name":"Website and Google listing services","itemListElement":[{"@type":"Offer","name":"$0 Website Preview","price":"0","priceCurrency":"CAD"},{"@type":"Offer","name":"Website Makeover","price":"399","priceCurrency":"CAD"},{"@type":"Offer","name":"New Website","price":"799","priceCurrency":"CAD"},{"@type":"Offer","name":"Google Business Profile","price":"99","priceCurrency":"CAD"},{"@type":"Offer","name":"Automations","price":"99.99","priceCurrency":"CAD"},{"@type":"Offer","name":"Custom Workflows","price":"149.99","priceCurrency":"CAD"},{"@type":"Offer","name":"Monthly Care","price":"79.99","priceCurrency":"CAD"}]}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the $0 preview really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. We build a real preview of your new site before you pay anything. If you don't like it, you owe nothing and nothing goes live."}},{"@type":"Question","name":"What do you need from me to start?","acceptedAnswer":{"@type":"Answer","text":"Your business name, the services you offer, your service area, and any photos or logo you already have. We handle the rest."}},{"@type":"Question","name":"How long does it take?","acceptedAnswer":{"@type":"Answer","text":"Most previews are ready within 3–5 business days. Once approved, live sites launch within a week."}},{"@type":"Question","name":"Do I own the website?","acceptedAnswer":{"@type":"Answer","text":"Yes. Once paid, the site and domain are yours. No lock-in contracts."}},{"@type":"Question","name":"What if I need changes after launch?","acceptedAnswer":{"@type":"Answer","text":"Three rounds of modifications are included when you buy. After that, small edits are billed hourly or you can manage them yourself."}}]}
@@ -217,6 +217,205 @@
   }
   @media (max-width:640px){.site-in{gap:8px}header.site .wrap{padding-left:12px;padding-right:12px}.logo{font-size:1.05rem;min-width:0;flex:0 1 auto}.logo small{display:none}.logo .arrow{font-size:.95rem}.logo img{height:40px}.header-cta{font-size:.78rem;padding:8px 10px;flex:0 0 auto}.menu-toggle{flex:0 0 auto}}
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+
+/* five stat cards (preview replacement for loop section) */
+.wb5-sec{padding:64px 0;background:#EEF4F8}
+.wb5-tag{display:inline-block;background:#E3EFFA;color:#0A4F96;font-weight:700;font-size:13px;letter-spacing:.04em;border:1px solid #C4D9E6;padding:4px 12px;border-radius:999px;text-transform:uppercase}
+.wb5-sec h2{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:clamp(38px,6vw,60px);font-weight:800;text-transform:uppercase;line-height:1.02;margin:12px 0 8px;color:#10222E}
+.wb5-lede{color:#3D5A6E;font-size:18px;margin-bottom:28px;max-width:42rem}
+.wb5-cards{display:grid;gap:16px;max-width:860px}
+.wb5-card{background:linear-gradient(160deg,#fff,#E3EFF7);border:2px solid #C4D9E6;border-radius:18px;padding:26px 28px;box-shadow:0 12px 30px rgba(16,34,46,.10)}
+.wb5-kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#E85D0C}
+.wb5-card h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:clamp(34px,5vw,46px);font-weight:800;text-transform:uppercase;line-height:1;margin:4px 0 8px;color:#10222E}
+.wb5-punch{font-size:19px;font-weight:700;margin-bottom:16px;color:#10222E}
+.wb5-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wb5-fact{background:#EAF3FA;border:1px solid #C4D9E6;border-radius:12px;padding:12px 14px;color:#3D5A6E;font-weight:600}
+.wb5-fact b{display:block;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:34px;line-height:1;color:#0B6BCB}
+.wb5-why{background:#FFF3E8;border:1px solid #F3D3B8;border-radius:12px;padding:12px 14px;color:#3D5A6E;font-weight:600}
+.wb5-why b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#E85D0C;margin-bottom:4px}
+.wb5-source{margin-top:12px;font-size:12px;color:#3D5A6E;letter-spacing:.03em}
+.wb5-loop{margin-top:26px;max-width:860px;background:#10222E;color:#F5F0E1;border-radius:18px;padding:24px 28px;font-size:19px;font-weight:700}
+.wb5-loop em{color:#FF8A1E;font-style:normal}
+
+/* combined: how services deliver the five steps + route map */
+.wb5-delivers{max-width:860px;margin-top:26px}
+.wb5-delivers h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:clamp(28px,4vw,38px);font-weight:800;text-transform:uppercase;line-height:1.05;margin:0 0 8px;color:#10222E}
+.wb5-delivers .wb5-intro{color:#3D5A6E;font-size:18px;margin-bottom:18px}
+.wb5-svc-row{background:#fff;border:2px solid #C4D9E6;border-radius:14px;padding:16px 20px;margin-bottom:10px}
+.wb5-svc-row strong{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:22px;text-transform:uppercase;color:#10222E}
+.wb5-svc-row strong span{color:#E85D0C}
+.wb5-svc-row p{margin:4px 0 0;color:#3D5A6E}
+.wb5-map-panel{max-width:960px;margin-top:26px;background:linear-gradient(160deg,#fff,#E3EFF7);border:2px solid #C4D9E6;border-radius:20px;padding:26px;box-shadow:0 12px 30px rgba(16,34,46,.10)}
+.wb5-map-panel h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:30px;font-weight:800;text-transform:uppercase;margin-bottom:6px;color:#10222E}
+.wb5-map-panel .sub{color:#3D5A6E;margin-bottom:16px}
+.wb5-map-panel svg{width:100%;height:auto;display:block}
+.node{fill:#fff;stroke:#0B6BCB;stroke-width:3}
+.node-num{font:800 15px Barlow;fill:#E85D0C;text-anchor:middle}
+.node-name{font:800 25px 'Barlow Condensed','Arial Narrow',sans-serif;fill:#10222E;text-anchor:middle;text-transform:uppercase}
+.node-sub{font:600 13px Barlow;fill:#3D5A6E;text-anchor:middle}
+.centre{font:800 30px 'Barlow Condensed','Arial Narrow',sans-serif;fill:#10222E;text-anchor:middle;text-transform:uppercase}
+.centre-sub{font:600 14px Barlow;fill:#3D5A6E;text-anchor:middle}
+.arc{fill:none;stroke:#E85D0C;stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round}
+.arrow{fill:#E85D0C}
+.map{display:grid;grid-template-columns:230px repeat(5,1fr);align-items:center}
+.map>div{padding:11px 8px;border-bottom:1px solid #C4D9E6;text-align:center;position:relative}
+.map .head{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:19px;text-transform:uppercase;border-bottom:2px solid #10222E}
+.map .svc{text-align:left;font-weight:800}
+.map .svc small{display:block;font-weight:600;color:#3D5A6E}
+.dot{display:inline-block;width:20px;height:20px;border-radius:50%;background:#0B6BCB;border:3px solid #fff;box-shadow:0 0 0 2px #0B6BCB;vertical-align:middle;position:relative;z-index:1}
+.dot.all{background:#E85D0C;box-shadow:0 0 0 2px #E85D0C}
+.route::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:#C4D9E6;transform:translateY(-50%)}
+.route.first::before{left:50%}
+.route.last::before{right:50%}
+.legend{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px;color:#3D5A6E;font-weight:600;font-size:14px}
+.legend .dot{width:14px;height:14px;margin-right:6px}
+.wb5-note{margin-top:18px;background:#10222E;color:#F5F0E1;border-radius:16px;padding:20px 24px;font-size:18px;font-weight:700}
+.wb5-note em{color:#FF8A1E;font-style:normal}
+@media (max-width:680px){.map{grid-template-columns:110px repeat(5,1fr)}.map .head{font-size:13px}.map .svc{font-size:13px}.wb5-map-panel{padding:18px 12px}}
+@media (max-width:640px){.wb5-facts{grid-template-columns:1fr}.wb5-card{padding:22px}}
+.wb5-deliver-link{display:inline-block;margin-top:16px;font-weight:800;color:#0B6BCB;text-decoration:none;border-bottom:3px solid #E85D0C;padding-bottom:2px}
+.wb5-deliver-link:hover{color:#E85D0C}
+.svc-steps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.svc-steps span{background:#E3EFFA;border:1px solid #C4D9E6;color:#0A4F96;font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
+.svc-steps span.all{background:#FFF3E8;border-color:#F3D3B8;color:#B44A06}
+
+/* ===== Services & examples showcase (ex-) ===== */
+.ex-sec{padding:64px 0;background:#EEF4F8}
+.ex-tag{display:inline-block;background:#E3EFFA;color:#0A4F96;font-weight:700;font-size:13px;letter-spacing:.04em;border:1px solid #C4D9E6;padding:4px 12px;border-radius:999px;text-transform:uppercase}
+.ex-sec h2{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:clamp(36px,5.5vw,54px);font-weight:800;text-transform:uppercase;line-height:1.02;margin:12px 0 8px;color:#10222E}
+.ex-sec h3.ex-h{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:clamp(28px,4vw,38px);font-weight:800;text-transform:uppercase;line-height:1.05;margin:44px 0 6px;color:#10222E}
+.ex-lede{color:#3D5A6E;font-size:18px;max-width:44rem;margin-bottom:22px}
+.ex-sub{color:#3D5A6E;max-width:44rem;margin-bottom:18px}
+.ex-badge{display:inline-block;background:#FFF3E8;border:1px solid #F3D3B8;color:#B44A06;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:2px 10px;border-radius:999px;vertical-align:middle}
+.ex-panel{background:linear-gradient(160deg,#fff,#E3EFF7);border:2px solid #C4D9E6;border-radius:18px;padding:24px;box-shadow:0 12px 30px rgba(16,34,46,.10)}
+.ex-grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ex-search{background:#fff;border:1px solid #C4D9E6;border-radius:14px;padding:18px}
+.ex-searchbar{border:2px solid #C4D9E6;border-radius:999px;padding:10px 16px;font-weight:700;color:#10222E;margin-bottom:14px;background:#F7FBFD}
+.ex-result{border:1px solid #E1EDF5;border-radius:12px;padding:12px 14px;margin-bottom:10px;color:#3D5A6E}
+.ex-result b{color:#10222E}
+.ex-result.ex-top{border:2px solid #0B6BCB;background:#EAF3FA;box-shadow:0 8px 20px rgba(11,107,203,.15)}
+.ex-stars{color:#E85D0C;letter-spacing:2px}
+.ex-listing{background:#10222E;color:#F5F0E1;border-radius:14px;padding:20px}
+.ex-listing h4{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:30px;text-transform:uppercase;margin:0 0 4px}
+.ex-listing p{color:#C4D9E6;margin:0 0 12px}
+.ex-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.ex-chips span{background:#E3EFFA;border:1px solid #C4D9E6;color:#0A4F96;font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
+.ex-chips span.ex-all{background:#FFF3E8;border-color:#F3D3B8;color:#B44A06}
+.ex-btn{display:inline-block;background:#E85D0C;color:#fff;font-weight:800;border:0;padding:12px 22px;border-radius:999px;cursor:pointer;font-family:inherit;font-size:16px;text-decoration:none}
+.ex-btn:hover{background:#C94E08}
+.ex-btn.ex-ghost{background:#fff;color:#0B6BCB;border:2px solid #0B6BCB}
+.ex-auto{margin-bottom:18px}
+.ex-auto-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ex-auto-head h4{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:26px;text-transform:uppercase;color:#10222E;margin:0}
+.ex-phones{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ex-phone{background:#fff;border:2px solid #C4D9E6;border-radius:20px;padding:16px;min-height:230px}
+.ex-phone.ex-owner{background:#10222E;border-color:#10222E;color:#F5F0E1}
+.ex-phone h5{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px;color:#E85D0C}
+.ex-msg{background:#EAF3FA;border:1px solid #C4D9E6;color:#10222E;border-radius:14px;padding:10px 12px;margin-bottom:10px;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.ex-msg.ex-in{opacity:1;transform:none}
+.ex-msg small{display:block;color:#3D5A6E;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.ex-owner .ex-msg{background:#1B3444;border-color:#2A4A5E;color:#F5F0E1}
+.ex-owner .ex-msg small{color:#FF8A1E}
+.ex-progress{height:8px;background:#E1EDF5;border-radius:999px;overflow:hidden;margin-top:14px}
+.ex-progress i{display:block;height:100%;width:0;background:#E85D0C;border-radius:999px;transition:width .4s}
+.ex-book label{display:block;font-weight:700;color:#10222E;margin-bottom:12px}
+.ex-book select,.ex-book input{width:100%;padding:12px;border:2px solid #C4D9E6;border-radius:10px;font-family:inherit;font-size:16px;margin-top:4px;background:#fff;color:#10222E}
+.ex-slots{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.ex-slot{border:2px solid #C4D9E6;background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;font-family:inherit;color:#10222E}
+.ex-slot[aria-pressed="true"]{background:#0B6BCB;border-color:#0B6BCB;color:#fff}
+.ex-result-panels{display:none;margin-top:18px}
+.ex-result-panels.ex-show{display:grid}
+.ex-dash{background:#fff;border:2px solid #C4D9E6;border-radius:18px;padding:24px;box-shadow:0 12px 30px rgba(16,34,46,.10)}
+.ex-dash-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.ex-dash-head h4{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:30px;text-transform:uppercase;color:#10222E;margin:0}
+.ex-dash-head p{color:#3D5A6E;margin:0;font-weight:600}
+.ex-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.ex-stat{background:#EAF3FA;border:1px solid #C4D9E6;border-radius:14px;padding:16px}
+.ex-stat b{display:block;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:40px;line-height:1;color:#0B6BCB}
+.ex-stat span{font-weight:800;color:#10222E}
+.ex-stat small{display:block;color:#3D5A6E;font-weight:600;margin-top:2px}
+.ex-job{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #E1EDF5;padding:12px 0;color:#3D5A6E}
+.ex-job b{color:#10222E}
+.ex-pill{font-weight:800;font-size:12px;letter-spacing:.05em;text-transform:uppercase;padding:4px 12px;border-radius:999px;background:#E3EFFA;color:#0A4F96;white-space:nowrap}
+.ex-pill.ex-hot{background:#FFF3E8;color:#B44A06}
+.ex-bars{display:flex;align-items:flex-end;gap:10px;height:90px;margin:14px 0 6px}
+.ex-bars div{flex:1;background:linear-gradient(180deg,#0B6BCB,#7FB6E4);border-radius:8px 8px 0 0;position:relative}
+.ex-bars div:last-child{background:linear-gradient(180deg,#E85D0C,#FF8A1E)}
+.ex-barlabels{display:flex;gap:10px;color:#3D5A6E;font-weight:700;font-size:13px}
+.ex-barlabels span{flex:1;text-align:center}
+.ex-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ex-compare ul{list-style:none;margin:0;padding:0}
+.ex-compare li{padding:10px 0 10px 30px;position:relative;color:#3D5A6E;font-weight:600;border-bottom:1px solid #E1EDF5}
+.ex-compare li::before{position:absolute;left:0;font-weight:800}
+.ex-old li::before{content:"✕";color:#B3261E}
+.ex-new li::before{content:"✓";color:#1E7A34}
+.ex-compare h4{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:28px;text-transform:uppercase;margin:0 0 8px;color:#10222E}
+.ex-svcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.ex-svc{background:#fff;border:2px solid #C4D9E6;border-radius:16px;padding:18px}
+.ex-svc h4{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:24px;text-transform:uppercase;color:#10222E;margin:0 0 2px}
+.ex-svc p{color:#3D5A6E;margin:0;font-weight:600}
+.ex-faq details{background:#fff;border:2px solid #C4D9E6;border-radius:14px;padding:16px 20px;margin-bottom:10px}
+.ex-faq summary{font-weight:800;color:#10222E;cursor:pointer;font-size:17px}
+.ex-faq p{color:#3D5A6E;margin:10px 0 0}
+.ex-cta{background:#10222E;color:#F5F0E1;border-radius:20px;padding:32px;margin-top:44px}
+.ex-cta h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:clamp(30px,4.5vw,44px);text-transform:uppercase;margin:0 0 8px}
+.ex-cta p{color:#C4D9E6;max-width:44rem}
+.ex-cta .ex-grid2{margin-top:20px}
+.ex-path{background:#1B3444;border:1px solid #2A4A5E;border-radius:16px;padding:20px}
+.ex-path h4{margin:0 0 6px;font-size:19px}
+.ex-disclaimer{font-size:13px;color:#8FA9BA;margin-top:20px}
+@media (max-width:760px){.ex-grid2,.ex-phones,.ex-compare{grid-template-columns:1fr}.ex-stats{grid-template-columns:1fr 1fr}}
+.ex-play{animation:ex-press-flash 1s ease-in-out infinite alternate;text-transform:uppercase;letter-spacing:.04em}
+.ex-play .ex-press{display:inline-block;animation:ex-press-blink 1s steps(2,start) infinite}
+.ex-auto:nth-child(2) .ex-play,.ex-auto:nth-child(2) .ex-play .ex-press{animation-delay:.15s}
+.ex-auto:nth-child(3) .ex-play,.ex-auto:nth-child(3) .ex-play .ex-press{animation-delay:.3s}
+.ex-auto:nth-child(4) .ex-play,.ex-auto:nth-child(4) .ex-play .ex-press{animation-delay:.45s}
+.ex-auto:nth-child(5) .ex-play,.ex-auto:nth-child(5) .ex-play .ex-press{animation-delay:.6s}
+@keyframes ex-press-flash{from{transform:scale(1);box-shadow:0 0 0 0 rgba(232,93,12,.55)}to{transform:scale(1.07);box-shadow:0 0 0 12px rgba(232,93,12,0);background:#FF7A1A}}
+@keyframes ex-press-blink{0%,55%{opacity:1}56%,100%{opacity:.35}}
+.ex-play:disabled{animation:none;opacity:.75;cursor:wait}
+@media (prefers-reduced-motion:reduce){.ex-play,.ex-play .ex-press{animation:none}}
+
+/* sticky top banner + far-right site-map drop menu + floating pill */
+header.site{position:sticky;top:0;z-index:80;box-shadow:0 6px 24px rgba(16,34,46,.12)}
+.site-in{position:relative}
+.header-cta{display:inline-flex;margin-left:auto}
+.menu-toggle{display:inline-flex;margin-left:8px;flex:0 0 auto}
+nav.main{display:none;position:absolute;top:calc(100% + 10px);right:0;left:auto;width:min(340px,92vw);max-height:calc(100vh - 110px);overflow:auto;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;flex-direction:column;align-items:stretch;gap:2px;box-shadow:0 24px 50px rgba(16,34,46,.28);z-index:90}
+nav.main.open{display:flex}
+nav.main .sitemap-h{font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--orange);font-size:1.05rem;padding:4px 12px 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+nav.main a,nav.main .header-phone{padding:11px 12px;border-radius:8px}
+nav.main .btn{margin:6px 0 0;justify-content:center}
+.audit-pill{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:95;display:inline-flex;align-items:center;gap:9px;max-width:calc(100vw - 24px);background:var(--orange);color:#fff;text-decoration:none;font-weight:800;font-size:1rem;line-height:1.2;padding:15px 22px;border-radius:999px;border:2px solid #fff;box-shadow:0 16px 36px rgba(232,93,12,.45)}
+.audit-pill:hover{background:var(--orange-dark)}
+.audit-pill .pill-dot{width:10px;height:10px;border-radius:50%;background:#fff;flex:0 0 auto;animation:ex-press-blink 1s steps(2,start) infinite}
+.preview-pill{bottom:calc(84px + env(safe-area-inset-bottom))}
+@media (max-width:640px){.audit-pill{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));font-size:.92rem;padding:13px 18px}.preview-pill{bottom:calc(76px + env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:reduce){.audit-pill .pill-dot{animation:none}}
+
+.header-access{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#0B6BCB;border:2px solid #0B6BCB;text-decoration:none;font-weight:800;font-size:.95rem;padding:10px 16px;border-radius:999px;white-space:nowrap;min-height:44px;margin-left:8px;flex:0 0 auto}
+.header-access:hover{background:#E3EFFA}
+section[id],article[id]{scroll-margin-top:96px}
+@media (max-width:640px){.header-access{font-size:.78rem;padding:8px 10px;margin-left:6px}.header-cta{font-size:.78rem;padding:8px 10px}}
+
+/* Header pinned at all times: single fixed rule (no sticky duplicates).
+   The old html,body{overflow-x:clip} rule is removed — it broke sticky
+   positioning in some browsers. body already has overflow-x:hidden. */
+header.site{position:fixed;top:0;left:0;right:0;z-index:500}
+body{padding-top:76px}
+@media (max-width:640px){body{padding-top:68px}}
+
+/* layout corrections Dec 11: mobile header two rows, pill clearance */
+img{max-width:100%}
+body{padding-bottom:170px}
+@media (max-width:640px){
+  .site-in{flex-wrap:wrap;row-gap:8px}
+  .logo{order:1}
+  .menu-toggle{order:2;margin-left:auto}
+  .header-cta{order:3;flex:1 1 0;margin-left:0}
+  .header-access{order:4;flex:1 1 0;margin-left:0}
+  section[id],article[id]{scroll-margin-top:150px}
+}
 </style>
 </head>
 <body>
@@ -224,12 +423,23 @@
   <div class="wrap site-in">
     <a class="logo" href="#top"><img src="data:image/webp;base64,UklGRkyUAABXRUJQVlA4IECUAADQ/wGdASqIBPUBPj0ejESiIaESOQTgIAPEsrd92qV/iXbR/W55rzwhf+HZAcAHPZsbPSfacGQTujX9v/x/y08UmS/Y/3T/G/r5/Zf22+f7jPt17l92f6x+y3zl/0n3HeqPcH/W9D/x789/0X9n/zX/q/0X/////3i/5v+P/UT9U/q//X/8h/oP8V+630BfxD+L/2D+t/47/n/2n/////8tf9H9qvfP/dP+9/zvYH/L/6F/4f7Z/sP/5/4/pe/6v7D+6j/Uf5L9pP9F8gP9u/zP/t7Gb95vYF/pP/A/+PtAf8n91f+Z8p37W/td/xPkb/nX9x/9X5////6AP//7a38A///Wf9wf7f+P3v28QPtf95/v/+9/uX/l80X1f9t/vX+L/0H9z/8v1ceaPnP7E/83oZ/IPsr+M/vP+P/3P96/cL74/2f/a8M/k1/j/5D91PgF/Fv5N/jP7T+1X+J/br3df9fuatw/2v/O9QX3y+jf6T+7f5v/tf4j4XPtP83/lP7L+unwX++f4r/Lf4n9s/81///wB/p/9N/w/93/c3+7////+fGh4nX4H/l/73/RfmN9gX8n/o/+o/u3+Y/Zb46/+L/S/6r9y/c3+kf4j/wf5X/X/th9h380/rv++/vP+c/+X+p////6+8z///974Nfuf///+f8N37Z//whxNVVVVVVVVVVVVVI+v4cUN3d3bEevjqMyQIy7StrPmX9VGqpfLX2aA2zMzMzLsW9O7u7u+yNMB8f/isxHP5lQjdN8iBNutn0Dq3YiMchCWQN3d3s7lqewzSlpIveqmwbSwVQQH+KH6wYZmZmbjtpy7ubFXPUdey0RFFbFhSpC+oSd3d3d3d3d3d3d3d7SGgwxbwKp3jK0Ft3OI/NsWzMDDK8zMzMfXQF9ylGUNiRxJ/vhVt795Fk2/xiT2Z8UEmjL/AYGGZlfnzIJu7BQVRslwm/11VN3nE/Ku8zMyCbBXVVVVVVVVSTP5DI9qECFmPoiamITj4Z70s6LBZs3JEQ+EoCIiImGIiIfrZmZmZmBhmZmZmaVFwXd3d3d3d3W0JwxuO0v7o37B/0GXvYX9IpsTWBVvL8FfRF+y1k6FhhpgeMwdJERERD99/NhszMyTqqqqqqqHkZmZmZmZmZmZmbbQIiH4UYYikga9RB3RneUDcQ1moyN2sr4vJqigyIwH0xmY/9qui8afPoLs/doVwGKooYI5S4HDlV3/PcUfB74D+1aubGs4RAwvvPj/hqykfEG5rJZ369C/LqPdXII6LoUrmgif9IC+VkljgL8q7sxe2aSzJvf/dHMmOHAJ060pkTFQ/raTQLFF1cItaa0lql+XxAzJCG4N7PF325VwBXfRGl/VNeFqdtDDIaaPVDMzM7fKAu7NgjaRv+4cEdCbNp1MH0UG4wwpHY+jl9+kpfCFk1IQ2gVL8/0Vx27KvEl2nxep996WeCJpca4Jgnp0CB8auUz3/l3dmUnPsDVVnTGwhfy9mFDew6CiOYk3nZ5s4ociIi3vz9pjn9+KoH+qzmB2PNU5eF1saITtvtNOkjZ+tjUV/8OTJ1p3RbR3FNvUy5obzHDE2i3hZpuQvg9I+5kVC1iUTXHMRC9PJIZmZm1xRSo6Vfp1/5FLt4sEXOQNlbNMURtX0zgv3XKekJ4sLUpYZU+VrZnd0Bfc3ryhEDhiTUCex7g6e44diWmH51zx3OEb9p0WaP2f+OdVY+cy2zm5TpvTkvKI/IBmsXc8A/V3rJVCF3hTn1t1kb4MI0ZLCzllxXyYAT3uCX1mYEKBipSxBY0QVe9B2Ed3d3d3d3raNS2Kq3P2/hXkDsZULcRpEkomPSwYDeAwjpVmYACeoVORVCGP/8dEgSXIAIg0yJ4ndvaWANWFYlUI6RCho5iFiTr92PcINVjBYfT7mzR9cf6pfcksHWwzIcuxVbb587yLKJ43NZE2r5ywmd6WFKoCmW7tSYa4rZFqNwQ2obtzCgZNIQcNNE3dzQ8v/rZjdVtjqWSi+9oy/TcNT8N4IPnl7cltMbUnGRtv9LH1TF8emBGiFcUxnRf83IwkkoiIfLHtv4F8H3uNu7tqXUclk7aKH79O82mjA0s/QgLX6Gan9Z9rirKb+FtSX/CwlM8bDXOibqDkzbG8bwgNC+GtSmLSDfzHMNTfaNik90Vl44KZk4F3Fn0CE9Gz1U7xLw5+0MpjQTQ4oB+NmYOcTxkKZIJ5Hp+X5ipBObHvzB8+g0k94APaCsfKbNWzKqoCWeb+Sb74ADQeW/v17C1pO09oRw8tgevjRhGkXZUrErB/oUQvor57ra7wu2AQg+saTahBTYTeil0aUykpSReJ/Uo9u8sT4zQMGgkQrQb5zAZvCES2+P1x23PF5TKRMtPVSxVldboVp57pZitVy4qKkIwkY7ySd3YMwE/PUrB0GXAmnHqvLFfUrTUkaTR2fUlPQF8bDq5esu7u7suY6ss2G/1HTWnq2t5DdUv09gxnCqaTeiXA3hN5lps/VlyCVWK/S3+WPA4SMF9gu4uVeGbdWLkw04CzDK1fMus4QfUM4sTmby2nILjnPoMYXW+PQHjYmoaMUzrKY5lH4Dg6eRd0ik2aZz2qqU3KGawQM60E2TpKcOl+InSR6Wf6LHum50m0Xu+bNJHc2KylaraF3klGZdhH8xSsw97tTrbDIzHf5ukFl4EmfOYPI/bALwSC7k/kcluOD/znRCYncG7YNjeexitchsgzEJTOBLMPrIdsgj2pJ1Pt+bVUD7cvPeDchSgwdE1e2eRqe2cxNS3ATTa8YGqpaGisP7csHPeRpQJJSvP7bJakqtVyw8MExYTcLgJWohrf0VUJkvoa8dyUVCdFf3QpUDtTpknkmbOtSczDbowJFYbjFwJu+gxIgZDOCk+93fd1S5htQKyTI+w9ZFjcErqCitWk02uJoitzXJxSH48gxi6rmouyfaE/+h80WgWyi6O+ltMu+ydXI/X9NtIoc3xR3gG9Wog/GgB7ch4kw2lCHLLjitOOli0elm2i0ESKTCsm41OJNEzAKP9SZkafp+C7qrhMzU//yS/+5a0bTO2OsgRaKfLrb+afr/LxL+h8hjQtd5Kow2vW2bYBav5qW1FAg/KlAzh7Xcn9mZmZmZnm7M0Dau1vItmZmZpnd3d337vh3dilBw4thx7/tpIMVo32aqUY9vKeqB+eQfFkHKrQA7CPfmADCTTkYekWdTVjtEHLzIxoBvSYctHd3d3d3d3d3d3d3d206x3OKIiIh+tmYF3mZl7+YmccKIROF/x/t30nwLftmf/8HD27rtU9/eL1yqxEU5ODJqMtRka1GiwrZaK1qvKlN5rEJBwOTAPgGEIY+cAn3ffbw8LCaO7u7u5/93DLXqAk4gbyGVMv7X4AZs1kap70w3aLvBGNmCsN1X5TwqTG1p4i4gczMxXzMzMyCbu7BXVVSWLFv///svoJeVMRfQ73lSTj05h054sKjrE1Z8aF1zKbBjPPF9eHtf2ZUODDUYsDMzMy81aW2uaDYSEyIKCopL/oxhpc9Lk5cZhdaSmCGcgbEPaR0V5GYMGK7Z+YvJ3S1GDJy1CaZmZmYeU//1AN3Zvd3k6NxNDG0Q3kGCkcP38iZwe//hctPGTC/JaUtVmjY2V1Lkz994hmUu4/WM7PYZ/74SXxjKB8Ib1n33gVMqqUIBbTsbL9RfEnauwLvakTeMg39YZ4y57cDpLU6I0idYJYQxi9QD9VPTHWvAxA3/xGtACiY5O3YtNnqXS1+ezv0KvVCu/C7hEJN9VVLITMyzHd3d3C1qQF4FQQxnLzDeJjd9pzjsZTZT1/uqGQn3zMdW8U1SDdXi+hL31Et/8E93d3S+842SGtbETP33Lu7u7u7uze7u7Ztu7u7u7uFj65e29tRSpt7fKJirw+rgPdbPkoyvkJ97MzMzaBERERCRiqqqqqqqqqqqqqqqVktCbu19GQUBP6KNoeIxPe5t1vQ+GTKoAwC7/e/2085BkdgiOoIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIlQ1ilK6qqSi0g6SdzsgLuRUb2nud3d3d3UdVVVVVVVVVVVVVVVVVVVVVVVVVT13mZBIK3KqqnXMiToCQ6G1WAdRjRWMvW7/d0tKYQdGd1Ob1VU8xbBABH1/a1JDWZIgKoWQdScjMzMzMzMwS5jGu1gXVVVEbrcfZmZj/K3KoW+4XBnGAQNlyetn02u0/9EFzBX8dgP286XxMYTB2jH0ieH/TpE0CvAfEtNdI1xV0mTdUTPPy9/rKaG16FXPgO6uwFknexgGqvZoUTns3APjOG8FZfht9b3FHlRqHOEJ+dNhqRkqOxu8gQWgMzUZfQ5W1NT+kEOfSFwiCQbD+tKQjvLeYguA4Vl+pXz74aFVqQ0DsjA0p+PInwkBgcDABqfqkZ8TEYaybknzkJq4aSNY1Bt4oIEalHzY0M6+j6zGIJzwfl4eKXmnz8c2/iHXHSny+c0hYhHagISB9XNOlmU8Ptc/2HI891xNJ/1S9G/K8r93y8HjGUCglIK8QCsPNxg5Cw2kdCn63nmadup061nGXGefHhFqw+o56OoSBodgherBfjgKMzXq/uLv7lSg1K9OZLgs0psOQ1DLxPpBmwlHtzCV07/FV4TB3QsHhQsCVhCZhPfXt2Ldt1miBo4Ezd6GgIcrx+c+vLY1ZMR/GDKRyKn1g+KJZo/U+nDUnzb5CBmD0r3cdIvRnwdZfsmE9APpuRNzte4PcXh8/LvLkYhdjQ1ybw1NR2b6O3WZHeKd5rsWKcDBle5FjXCVOQTbftwGpN+maxlH6rYpxwqj1e0R16Jo9/ZwnO7pW2ZeSfffZbuFdaBm1jgoz/Zakogo/7BHo0cs6VuZfy4orWZW3aBZg+6iX0xGHhWQ+XVRvBjOZFaBfgHpUxtm8flnePAgtgCTCNonmC6Wd3EIxQ4gRfCIyOyN4PfAdLynS+3RsW7zg0TatgKvZqYxOguHimDrcguHYRtzNVrxRWSpV0wSpSHordXa1zBpb76UMZMqFTYhSuvD6m/6TRgQDLCoy8JE9kb+AJGgt+TiOv2lXfh8ktTZR9TCE1msrd4eXJg7Dm6AQu//hXBxh8UBNtY7I8a2wOgjsa0TzpPrsR/fnk8C4UToXLzM/rhk2WzJ2Q48XHb8Y/dd0ZKGjWKV9VzWoUtTdzrNcwjeJsP/WSW6ToGu8UtJpCJUA+X93dtFU74ruPs6GX0pnK5HgH3dN9PzYiutqTZtIiKF5maFz5CZmZmZmmd3eSG93llsMzo6DvoKq09pjjW4PIy55aU6Ick+yRaAdtGX4i2xTqvMsTMxdo/aFdpmGKgD6d3d3d3d3d3d3d3d1HVVVVa4Iiabq1PYFitZPp6xNJESId3d3hQsgxq6evBa2HLMwMPQYYvi7bVHkp1ju5w9bAR9HxEmJEd6ZW8qmbtMzNkMzK8yCczG3u7u7u7wmJjVkDZk3YxL1wTNjvM5QAAD++jUClcsPw1hpb6ROYJxpAHzoXmOKe2OD2ZxTR5XVzHv9MNoSvxCSnuCLP9sRbHIbxbMhnGyDkr+sJTNhXNkYw52bsLeHKwG+TVvzr28Txl6OESOD+j9HW/+X64UabSxWU3aIr/tlw8i/W9wxTUg/fPH9kFmXOEWyRj1ydkPwSspb/vtNTmhrI9bY2HXjuBNEDCSa3ubgX91E8VyxjUURlSjqIQPkAJn4cyMp2trX/pyjUyUUnfjD/AzcP9WbA122Ku20tLV4/i0JmF+SVUH7XtFiexAGdTOPSzBG9T5awbAVM4oeu/0a4LKIl6JV6t2We4LCyOmBt/6HXCLSATehOaTm1oc5GVY9jRat29YixWti4wqf+6Xbj2ypGoi0ItOOliy0STuPK6mfltmoXs7q8NegGtzGfAy6nVNarTfBzA8JMuuhwQNs86Nn3cFAQU4pNAxBVHtG5XJ8MgOd9COe87ZFqLD+IoAE7UDpGywhNdsx2NfRE430Gsw7cM+s/wIsJAhHFtaurlxbTszuvmaMUlJaWyqNwzJC9263lA9PafmviDrELo+IxaNtk+Ot/MGLQmg3L6D0raBVTIynx40GIESuyqsYivORcLpTuX5lsSRC4zdW0OO4iiMQmVIia6/PTBLSU714s4Sz52vg+UOjj4Elx5MuR9PWsSEyfLDT726E4KbYxYsaSiwzDFsbJWZHB4/EIK4UM+3PdNteWhreFqDdYAGemAAAdXTg31UVNlZ/VLwbaTMzXFSivfUHk5/NHCYC6wVQI5dhE0JCp3wm4OdtV4D9rEXaKZyQl9e/zRM7vukSlUqqxeEGGFuZQOXsqrxFyfOykUuPCaU+trMKVJ0ixQt13794mHmMXQ8Sv4NL22cbIFPoG5rQSlfLEQ8DNjGs4lto4YfQ+vZduAHjDEw7X10r/tWjEmSgMxOx86268IWxD39ZLKeTL2jmTdl2EPkMRGM0g2vF/tFnXit7EMewg3R/wclMXZ0CXlgwnwp9Hb2JkR8XhPgmYc4JPQluX5up8kzqTXgCimYtbKoEQQzrcfnfagrZ6r9dA8ZsXGBjt2i2ciemR0sfm31NT7P1K7DNmTicX7Ms33o1oc49J1ilDCYJRBpaCIRr/opOWCpDp0sPtIWFVxXEH5tiwMWPbhX74vGUVDIMs2qZKq/OOGcDV1ByWkg6CpuVgadQn1axb6eLz+TSzDXuiynRc7uGbSbwSY6ychCwxm9xRjvWIWFSzV/pO18Jl6VWS9wy73IlJylnMnM7UF5XZhv9AzUasOvht9qwGOp1/SCbpxK/M3AdEkIEUyOBb11AHLcK1QNeK0gAoaFxUYGahhAPwscULyF/mAMoHraM2ZPTb6ZEevU3DOwyx+R4L059b6iTqzRZkFmK1lXxGd13Cr2tYfLyioaEO8NLj8JdkBHKHGFPhF+hlAoDZlWDas/Y4Yu+tehlhtaesmuydDjlUgEGUWvzv6h2oo8hMkme0Fce1OjU8/3/DftYFUpSoLRorCrUsM8Hg2tS5ttigusDapC9/fcqGumT9i4hrwBvbqYI3z6wEXT2A0OABjmq2b2LxWH7FFX+U7isBhLJjJgOSzw9QgAAyKTsv6fbv/7UQ9zdfP4lPNh7HwBLEgRW2qCfRM/cV9Ksxw+Ul0HS27MuclpFTBw0iI5pNcDU/cczGem/YpjOOYiYUOIElCeyresv+CTuebwNqGNTFuEKXmzQ+AKqG7SPmcAAwjV6oAr3VwAicGS+pqjY6afzWdKqcnIiRpLc5hQ8Wnd//Ggf0HF54cAXjB4spyNqjHgUabnCLfPU0ULEh4tjsR3eEg5V1GRQCyx3VjXoki2iFJEuzPPSGtT7mOQSAeK7npWp7LYCtGbajAxpEze9rOAQQSU/bYEnqRLe8r5BvDVbaCDo9KG9NF2KEKy/cC0qQBnkZ/Z427r58tabBSt/Lkcv+y2S6nP4ZUu2CjKYlBfqawqOJ5Ud/dtJ6Y2sulB7w/Gz85lNjnTAR0bNa7S6v/8m7vgPbyyMtegC//4R5UUW3Pr9EVjpH9eOh8uEtMl2sNj37/k22o3ZsCHU4Ub7VhUtzvW5O1k+Y7gqkEEMjn1IfBteDnxj9lYvwrXFWyO+d+WFvaft5WtHbYRsaSy6Mi9PD66phBfdsDrWnvc9ov17RUJYWPvmUlG+SJl/2RMAEMFv9dzsdNkhVoHjdpQ2xdmVJHdeYmHdgH0Sr/x0Oxvl7ayejjzDW77j8JecCr9DOrBeuS7/hR4O5ds85mqJVwNvlIM3cAOw8VgjK4c5e2Da4/E44ZcbFMdXjfnrdX2MaimxgtQvmIFMlDuEEm8muE5ys1oUl2lWz2/xvsYZucw5XZr3KsehvuUdJpninNHixUeAgba5o99rnv5Nx6yI8XwXVQ4XfEwmGKZk3lcvfkAgFHnraYDLQ8/5BiRMHjBSRqjLBNz2pP87/OSlTiUIyJvX7s+Szx5bVkVkakKnfmuPkSqKzMkMhyVe0oL86udKhGAk/l5et4in+7dYVu2482wNc+EwcknnOfYks9ri97i0hcxe0VvEMaRviusDPeZIYMUtRP7G9FspTB9Iy17ChM2o88R2xtS1gU12BSHt+i5tyzvpiU7xOC1Dq6o9mHCokmlyvto7Q3QAeDi/wcnWbzkwN+qETfg6nd8DAkn0cVxADiOlx2ubeU4T2YO1ZhLBiTFFi+X2UrormV8nM+URrTf0FOmYVIi9jVKD13woKFXpOgqZYKFGbAeG8bX5IHTgJW0tx5t18QMcjZwgiwym4zY1XyvVBmpDFNocq4q1WUVGwM4kDHppdE8ltRWv+qMKyyY3f3aLEMHAWtKK9k3JByKM4yOh4ZQzAE1rle1ecc/RNBNs1IuMfveDs8+aVnMqJeaqK4hNsowy2Eg/8D2GXQLCw9VIKk7u8mKH350BwmB/ShaDU+ZVj5viGlxjIDCpyXjgeYYWVo4HV9TamWho7/UGIKAZ4kk+Yfw/BF5E0kbF4nLUCH7UGUuTpaoafDESp5wRN8Wn8VrQpNXn78fWGumGQPpufdI6f53k1raz9KBOBwwkLCz2JEHvoziRdDEizLTaUy+S2eGAWRUYk5asgGp57sbRTP2WPj+a5Fcxl9mT05YSGyvuJ15OFPGVIh4Od8rYvRwouroSNlMptJVX68VRUscR1eLp/KryEqXQCTINmiOtTpR8m0YzT3ksFrzBbEqjeJyO3TPUWyrmbTmzTALBKvhB+dmhnDqdLFFV2v9X7V2o9JWDt8Wr+aEElEXYqfFbf+hNCvbZNRG2+H9ffyqfXE5uVmf+4OqVkZLD6FT0LLE/nlS0Q6pSOOmWbLBf1u7N+YFXMA/62nRfxSAwt7HLgLQprS73KepO7AEr0gtGanHP2IGf4WqWE87EeUe5V73NPAVZM+7BHhvxY5rIORXVFGKcGvLisgazGroTQHdqaFs0pnucL9h1S3/zrhdGzSTtiUJefHEHyAUaZKtF0IMZ2c2/0nGM2YCD2efFnK3auEcynPCG8TEOlgT57nYZbsjgbV2oeFadtnDBh489vgtYJeUCkcKulY4YS6QENaKDlMn0+I8gtZllv8IzSiaEUoVUWK9HB50sGA0IUbBFXqLUFE27noWA30SjTclCn+GSN+dGNCyLUfmZdpj3k4nfzl2u4z00rAabBlJbmcKMkZd+0caagmgtcbns7Dy5OyGo1WA2aXlPTatjJVRlFvUWgTALwh2vd/12sNghniypjRQRTsdIfOjtiN8212Pj1d6tmB9gEtRqhpu7L5cRXHtz/+cByl4zSRc0M1ExWvrQ5x4vV9i+74thB0HA0c4hxG6c6MEJs1QIYirhnp6+GMN6Qa8I0as6OXQPxDOO7YAQEiiqCI8SwmjBg2QgKV4tn6UkvO761Drj8LEiSO0gu0IHtxf3C2p6rySPZ7ZwVo6N4CgO79L0r0ufr8H27vuX4gmx+d6ZJ4e+lRW1awZ40BsbLr6zxG/stm3FkptCRGplJGEHKhuNsaeQX4AQQYwzMQ6iau4SCOgC6fNWWHJYc/O8m1vsWPHfp6Ilh1U5Had9AzeV2G9HLxflnwkp5SMOzBHw4cFx7MhWxaPLl/eLRFlwRjBb0Vx6aofqH5PXqmseJZGH2cKNnqmfAcZLv+kLwn0ZfZCW/DTf87dAUPSQXSjTM0eguEh7+gzR6OYpZ2nz4XdEICrmd6x3RR/y4n45iCU0V0oMbb9RXXTfhnFiYVE+a5jkiKT741+GPT2yROsLL8o4d7HEBRANL63kFYVo3/80UxG/A899Qe+VPs25SXx6e50TRTlixN3u247fO6Rinyecl7TfwOXiAXpKLCdbjnWHrKJ23KD7Z9oOVIQxGJHdZpWdvah5tHF4zws27Tq7dSP2x8w6R0m6Ka7m68ZGorG97GrqK8rSFnZsjdbrkGKvK2NAcevsGujzbiSI4z5YDL9BWvWS34fJeeLXWVZZettUvmY3qQRWugko2HoFRcBL1RxX9cpMmoVcOtpScBCcPnlg46NJXUcL5bfBoaSsr6xTZEPibvtAwNhyaot7CuPyZJNeCzhZ3LDlmO2PY4f1VFNJItnxXde4prcmXNcP3kh+W3mUOoqJSt0yRjcbX52SPZFupjDkDJQFJrcsMoJj3nQ7wBMLH60ypxpuC3VHT8GZmYM1jX+faf3mVDYLvR6tYrdSZTP7Zv4WeCbxrdhAXmHztltsGj7JycoNgaWKC05atdcgvuK/aRJpFZpBJdwreYjEd4hp9Glr0wLr1g2XdIB1JjEx9CcockwrClrH+tcIJqqslDJiPw2QeUDy1YRA+ZWNpV9X6jMFp1LMaoLf1PryZMQhnp+jEVWga87pcO6V7MCrNjrQSJqddpR/o1snT6gSFJYyM+ZoV/hTG0W3+upN8M8M9xLck+ZhH4h6Np5mR70S/yINpe8N5XmnroO+2G7uMhlWpBT+hRaLoqPU5hTZbVCl0OChsqVTZW+yD3cmKcQgPWiQ6SQg4nMsS5qPFw05+0Iiu50vOxEGNGagn6xmOFT83YVAwW1KddaVoTVM9wZ7Tu4Zkssn0GeI1qmpclhHzrvWSTZNZ5m8EG8eFC71wlDx8fKy8j/ftMe5SoJBMcHp/GIYUUVB5ndB0o7I+T6V8os54YYbnwjiTnjuZNSZZkUfHXMNPt6PE95PLKebWcI7rWCl2G6AR1jRvFW4RnfL6FRNoPCczVdfaAWRMIdBYacCiZop/8r1ko4Jlii3noCXYN/Q0h8vfzeNbdKnsAkyorxWA93JuKGWpuKY8tKzmvL62THSnBFE21q1QM9IlHSI5F56IViNvHCKl5Q7Onul3JIHpYR6mJhiNrwUV1DpVofgn2cmdBkKwOK8XYDWc87Dp/HbhE6LUwj0pRvC5jEc/xfrXOXJ9m6yCLL9rcIoxj8fetjm9GEtwe+6u0XT+kpzAovRPLaYD2U3grYwABbZuLTrRfDSnmgaM4Fo8MR7ssNR+VKON7d3wYtaEt8WznI24hrnmYwGcuC5e6FqrOLr9mQf4tmKQTktV+mpxGIITfrBb1FQwU7thI3Hcf33oAIrK2TsWcU594rQz9JFwBnGD3dHwAUsajGVV7WrzpxBqYJ5xs1538GgV1h3Cwby3kvwuUOSTHxruyL0PCvQqv1/xT4lYFDvZQkkSi1F1FaN0JCHfgLE9Y1S5XSyGXj2sGbj0sSNlhInjMiJF/qEN3wEcV79NoCf9Rf2h3jZPDjbKN0xDEAhjMLPlAuok0exv1PC+T/dtCRBPvaJNPOVz35uyJA0rZ9BjITi2fPGmAfsp/v3Yzcf0w4YVpl33GSRtHb6Fn1jO750NFhSXBiPqsuYQzlH8XhpALI2iN00GGMxnAXC1E6N52q5MG5HE7CPL8QaSwFCsaeD7y89ReqD/dsajrcelWjjB4cxUIV369J6TNoCf9aFhI+c/lfiiYgbpt8r/twhmVwMV6+VTWjoS7PgGV8wMUMo86qZqVdcNv4dpYQzW7V+lR5Q2RpwFwXmrzUjT4iZ4GEsxRXrR9bQNXXniAaeRZg7CNhrJrDRsF9Pjpmk0ke3z+c6fzIq2eZYju+Zj3wIi1Zx1e0ke70KRQ4B+d1rfuAMQ6uvkCJiFzPjVs6FbWKsp+Aq0Wy2tbMO3VvybCDHHbdrGaEmWn7chXAF181e0D1HBAAJvQ8JkbtIoXKU612pfwZF7K5hQ+pM9N5xplxS0YJ9UHQA5spkctBvfJRKBGC/ICCCtN/A5r8RvwVI3OjD4PeSO3ZwaIslF+BkccGKcYSOnRdjyESPdspGpPrI1PL9innl6f5NbWgfmnGzw3zjJBXsJcpV8CmnC/CUPiaJyhkQ+aMj8eolh2XdMzmTpeKrr+dPJJIIApiNuc5PP2GGZNnahBxNJoprzjd4d4ds/Ra9YZlbl9J8nXYZc+QOPmbVM26A8dvSuscY18EoS8akXKpTXer6SG9WppUaHJU1H3W3b4eVMTANE0n7iC8xBfFPJfZefPIgYcsf2g2eRGNcjbfWGYCZRaKh7fRlSJ8W6Ry62yro0ovlv0Zg15lGv/c+/bhJlavM4w6XR5RIXlgLEL9mD+My4FXfZRoWM1Abi49H5o/E6FFcxHEUdC+6qhtckyNrdoYKpQhF2y/89Qad4xN4OaYROdggvYejT7p6NURBkgR5jShu2BABp/AOqu9JAzVtpxeT4Q+4ieXeel49JUmwWzH8AIlGkJOXn68EEUwevAIrDc1i/C4zHinmB3sdZaXm7BxZUvcTLZzouTjE98pmXPYIp39FGVUyu2mWyAREndes2rniI6v6wbG2eBNNU3ekf5/OC/hTxi7Qn/pwDSu8TwIBVo/dAGHu9BQzoH9/he5pvfPdTq2KMnGG79bq1qWpNPZQ4tnHmQYdpEs4aXNcYrsi5gQo8lMfEAEuat/WfOYG8rsEV1nX7bQE+VEDxf1zrfgr5H4w2M7jqeezOyvr+zbfHhJrbCXPA6bBzme8O8db++KjnBXKwD/s9E1lZa2fYsy8AC2ficly/tzDb1DA9kekhTCWhjhVDzAuL0eL2RDMfSp9EmhKXoCswa7ZJMiH3oBkuzJFX34ah6XNDm3LjYbb7HiItMRqNjOr0GuxRi+x5LugIV2Cz4M7xz9m97UfYenbMIgLDYeB3sDvBEz8pSlvCCt9IswpMtS4uU2yak3DCn/7/AhRAF4wbVSNNTAosA+wftnT6TVaKiHFyxPbV876/zmBJ+TnyS4/euA8/T/tWWRBC/bnSH4WPYBw7icvsF+Q4iejjg4eol2Bl1DqBZFuxboZYeenIeVkE5AJOsxRFiG0c2R1irzEOUaN5KwqBZqQwnEN5cAJvLqYl4+fIclG7bQgr4EFftku7GsMLWSEoAuAL0mf8RIwlOb2rHXwGacHtMZKMDxxAeuf3TO53ItBj64Of4kwYJ3fDNei1so6SNI7K9rbcpq7VTXrR9oLDRN41nlFm6IIvHFZbA/QBozFJ2m+ktD+PpqtNkbhZnVwYNr16vZgA2XD8aRfC/Bv4zCgbYOosed2QMT4LiasdlG6pYxKms8SQSTChwjrWVlzPMycsynRcSzJqvSuYF3jqqA+IJFd4o+LYS9E33FE7LeYQ9lKIqFoHlLYeGVzNQR7zelL+XfM6oT0G6Cmbs/jZMEZhiIDaf6Qs2UbXTJc3qcIMH+UJ2n8A7MvUG8+Wl3YvD4/cvYCJEl9gGzXOSrHeUqFRvQNjHPOvm+a646eNz7kYzcbEepmLKoJgeam0YmUpcsSto9MQp0P4tcUkfYXmzflXRWWdcddnnILLWPA3GqxUvr3IEJdiCK976zeq+1QI8/t1GO3WB6/QTaxqsDCDKH0Q0RT/Z98OnSJ71BHTaw+dFiuLlpkl6Lfu9y5mOJu4j2bxUV+zk46sxP/WuAHPS9hAH7FjVMmmEzqw8fFLjUi1iU2AMiJCVRRTXLXL43Iy54eWl5+97cehMfn3LRlfdAaX4qJPuvSAkLia2xg4H10oMSng7VjFkaC1wBnPQ3lTC7zPASGH8H9FocE2KVSELejvdBNX1P31H+Kg47cgUEoNFij0OCC8DL/J69dnhAV58mq+lDDqWuRUzFLeae2KAncjmJlaRYU0XOF7z87tff/AAl2iUiBFPg6hPbTbhG3j2YZJaHPvU5NORO+P7S1JDH1WDxhOWY4IviUkr0AaDgelDzz6d9xfai1wCSFQD7Bst62OjSxyi2eaR2vgXQgrbqHfQ9gvDZdtn8cc61+ZIhmu0PKgX36EOoZbkn8Z08f/Nm3pNgmYTwPmWSjFtM/lCNlQUHEJAXVASKKyHAYAlhnMtSi34mEF0zhD4LLkNBf0WDClANnxuHoEJK8yec/aNdCFcGOMBPKr3mZ4QiME5j5ire/ARw0YwMEcSXSWdm3+iShU+kmBgevmlSMvd8WkHjvhjH8icO8SrtytSW/AO2OJOVkHUL8pjFOurP9hCZHytFrEMfRzvAePAgxcjWFG/DsbG4h7/Qgpkrha0T6UN0xfp5KaLLVyo+JnTQKMsjEMsPzf1Lfd1LW8usIxi8p21WImcf+YfzeTkDX67WuyroJ1t7wioH5Jdi51RSZ555QyNl8KKPyKOlMf9RU9QT8zPtECgxZv4hjlZJLtMKBE9FPE7B+rEtmX6/SfxPBSUySb+IwhnS7Sd5zAu6sxA94RZ6e/kDQOAVbAZsos3dW/y0z445M7dxPIaLyZL18GCxwdRr+QWmMOv5xYFGuN5guuxZLouiy/o+QrBsFXXlvgUX0UTLyQBbMSiWgWCPuRvkVYdPQQoAWP7WslmDqGIepf0KYQTAy6dkeQ+O2DcrF0I/BiVnipcbfAjzLKcwKhzxgBZ3HDupt/aN/oXYYf/w/pSJk7qEax+EhWL68MswLRLefAa2Qz+hwMPYwaiw6r+y02UQaN1pTLesHfP4kUaH2cybXwMQye8ouXxwObpRD7C9TeBJznnP5dm+bs9V4U5x5rT434LIhsDozjit0ZAV6PjahEUHpBgYC4k/rmEvSNabejbwzAg/Y+3DCVr72+wAHm0Xh+yuh25EK0glKxtX2hkpQMdIUbJ2+mDiNur6UxRZdNy0x4Zy6YTWJZ33qpWUj2T9101I0JdXfHKL/Z8SVXOnYgdcH863gLvPaK/vQEPy3RC8wM6asiWno4pdAQ4fRqFrVIBz5nrG9G8vJSgEfdgULGoe4E3vYYRWQmF9SRpx2/AWgz7aS9dZozU5oV71g/2frDitwSo5CbhBrs4KPWNXPqDsuzE+wIaanw+DUyUQ1ZC7oNRNpz3LkKPL1g28WH094aFUYb3TBZ5oK8qEJul9QTH8UJ46Q3pJJqO+TSxeiS64j2PUeA/TYnaH93vebDeT69vxyLO9Y6YmdaO8zCqwQQrBdyn9PShNgmhlPeSx7uKXbxkElXq9cZrebSyyp8U9a0la9+Y/E7sYKUaqNxatwIos7CuuvNcPzyfAm8sanYwq6avmA2hayS6O25XZQWeVz9EUJKSlgAGlAcbEMDWxym+P5m8H5li3QsgWIFZTZTNRJwXiXbC1nhpVzB981x6iqQdu8x5lNusHkxNt7mvPNmxR8lzLp0SZawAMdAMjl7ICR48U4wksGXhd9CbFKqJwOdayeCnRkTqrn/7esIztwj7Ywc2oXVZrgbpMOAunEFQ4FeH4CfGY1KCOmYnXY/ytYYQJIIFOXP/qMfhSg0mX+A3iq0AMoP6VJwzs0LQalot2HeBOdkN4jv5QsooZbzg8YhuMy1mCwgYutc4CNnb418WPNkxi7p4XYCLhVId6VUp3LWUcrzRfrIF6uJN6Z8vHawChLgFDPbc0M1uJGALs/yI+GyWsjVrotEyMV+EYDAQnXljsa2q1HN9Vx+j6PHi9pr7wLbxiWwMKiW4GhozKeLsXcuQcPL4NPSwMVTNCrbijqL+uVrplLsDV9/AyOSHiBhMsKUHRByWS79jsnMKjnI4Tfc6j61jFLDGjuR8Jca9qlajrphz3y6ECo9lDZazIeawl/OidJ+TkCZjxdnL3D42QW8cuHdhx6HklUZiYoLLaUITRG035m2sECxwPFPXL1pKYgxsmC+UmWJEheGmnsZAD8rBqrHTpjO/XozThUMwLbutP80LmK6SkZTpaRa+IPC3toWshBmTQiP33m+RGgsEi1lC5D2klcZinyMY3jq89UbjI/6vCHqR+Hkvm52JItMBy8O+WCUOUN55cc/mY8QI61OohsUwr/UJ6WOXe0R0WGGMLD/NBwW3898TyhtbYjnzlGsLKuBW7vNjysxaLqP0NZBdySPCsYRSzGeHIBJeST0vBaFcS7ZOMmcNSM1FkJUAehFPI4QrR9SaJy06ldhE6v8el+smtNDoaWGOzi3ysxYKhcgf3ZSNSy6XE/7u3QQVcwzXB3bpV15wJBS9tbC3I8OMoH2RGu3twT7shKQvbG/1oo+lQ+YljAt8Yakl2cf0cJpvex6FfyY2/xiLtvXeA7ZYbybybDeQAbsoQN3Fiv9SLi5OkNKwKIv79ydkXxAZFd6ZnzQGsCW6C84fiz8XaO4E8C+HbewNuN2lGOERwQRg/cIemvONLRo0RdFShn7aa/OhUDTWr1tXyTOX90Eygn0a5MYrwRPtlDkmIxzhTmNUC9UfyIDNeJExjSBwBHwilJ3yYamBh+zmofb3psav5VqmmTnWwygAb9ypaa0zBnDuxVu7UVPPkXgyCD4aSCK3DDBCKYKKL9Ss5twVJn6aVy++8ywF7gSGfVk205d3nUnRLI03RuiHfFT/lHraFKIJjvUSJdkvEEtw8ydno0GqUA8dri/BnqZRlSWYtOAYM5m+NAr2jBcUwhNGoqUeogY84wuup04DcNI4PlIdmQFXp3WUGRvdmq5QJNK3UYiM5yYPu/ubjaWLUF5dSiJ79l6yX58nx4URKrxqBUA2AEPDmr3bNt2W+CPsnzQYDaQU7S2I1WilwUaGnn9AqjHSy0YmgT1WaY4H2QG+y2lTLgEDPicMtuusoFHzU2FTtApsZQIl1F++OgIchXDwQwPRpd9ZBiONQXuB6cC4pmdFvg5+NSOSKhAe8iFewpcdkM+pE0TtmZX2wncp9R5ck50WijKlI13KK2ASTf6xJo4tSLxdkQ9mcNkXK7Ic9vdD7TPsWPQx6eRs+asIU0F52VBVdh9+QHPSZURva2pBvSZ5IV+wjQ7Yvy8fQzp5+3hjmhQoAgiMfinLiQOGINDRtFbsLokOsSOC/kwl6rj4ntW9U7Dr3SBTpkSPFqgaKz1H0WH7saCz15tSGfPfuAglfK5s2Lc5pkSaO0gouqEQtyoZJNEcjS9KFKCxPEgHy5v/+Wtgh3G0l5XUj26X4rDCM2pNCXAg0JkCC5RtDrJ+F0RktfSHG7HwUOfefGPBq/SpEPX35IvpHilRvZ/sq83fO/Wr56oi1MUWnTcLg4u6rpwNM7FiG+PFBD2XbgwxlmL9psa8+HC40a1r4WQJkGjrLvMcPdMD+9mh3yfyYqnVzlSdQ0cbNMKxADR2H+hpd58ORnPc4H711tPDw+gCx0o3FqdTQIxBL4Nz28Rt85z3Sh+YZKd6Vv7UJSmBSueKxFnEN8v6eDRz67lYo7gCX7rftqFaOIdGudnnWpx39BIZKI8Ze/sVELUxKHqk4P3Ek6fbxmv27vIJ2gGTbh/tkB2RY13yl9woYiUe4McP68ZsGTusKcDQFd3absXFZuBcO3xwt7MSELO1uMN4GVYQCAHuUk7TXNl3nm2xBSCc1hgvupeUNiJ4eppXrjpdf1wodvlIr8cjqfNZZOqmba5oefiX6t2LxB3a9E5dp6FmUia+8MlCIpbbuEqfMbRWM2GSRcR6NTOmWVYBUzl1M0usanQvmi1yELClKY9kNfS59Jgu14iabcQig7D9z5zZl2RzPZrJulz8I4SafHA5RrRpaeLc430n/O/yN8pIROhczJ5Qis4nzvcYSXS1SS8Ef1QlZzABL8vmtavXGpIPbR4ehytA5Q5oR/ECczNoNxvr/gVwBk817hOGUHu8jfLU5d6D6wYFIxZRrepfgIljMYfEvmQNnmDF1SVFSROSk4Ql2BzOqFElIlKBhn3IBA2gPUPimuLT30A8cVmvRLUmHwcEhCPiYEIwK41XqziEc2amkYyDqhA8xrRWxGz6DTrjvFcLE/4xOdBdicW40Y9ZybpM8ZCun0hk/FLS0WvDZLGT/To0tUm4y32ucFRqHf3pTdEbvBBpZoRt1tUFYNADAmkivEoure5tRR1FBLz7BV9yYPYNdAod+0PZYHEzNKFOx3iorrMXcGfNvDBILZHsexi0yrUXiAEhPE9UUG/D5ifuRqjVkL/oZ5tzbjzqnOM+qSmO75myCza72LPSu2x8bIm9+eZdi+H3UgNdABqFnT9XNsQCKZW/+sfVZ1Pcvpt1QOsdSMMta4s73Gj0lgQ/uR+sFKGuQ0u0HAmroGwGR3FA4uKXtbCruIGgx957Olf6grIxygkbvNjRP4T+m3f5nBD128EAcySA3mPUFFE1cWNME8OvLPujXtVzLFNQFqCwT+MjVZ5czYqq9ZxWc6Cp9tGgtQFfS1lwN9uOPlq4Hq1PvAaGNhkIAu+iS55Oy295+59AEdQp1a44td+RGnQIDQMPIAkMye0kRagTwamkEF2M6BQdKut+7e3DPJIraaxgTjOcCC2oO7I2jgZ6IBH5bdGS5x9TKnhjf+Ppph+oLZvVMtv0CcHLXfrh0EaYuRTTrNuHUfHuF7tLRikM4I+WtESM8bT7nVoyq1QzxbUdAHZPJscqNvcRse4aCYqj7v0whKzOgh80c7en7VqWACqelg5bf2j0MlklepbU7AAwh1ZDDZyo5Ff/N4DSgdf8kFlGkUC5UkRSw0M6N/jaxzxZLYt5caG2WGi8Nnl9dfwrcZ/SiZPwA7sG1tFRoAtYdr6DsNVoaf+RYbLA1HvE9WV57/zBvZQIWjQXHs7Q5Dd1VQIjRBhnk0nTZ8cKagKVM5+TO+z4ATItD1za8lp6ZDbkoqpc28dzRJp2QRD4tJsPN8Pxzy4/gzUCQmuy4jtPGsQgftHXY1Zg+tQ9ybKIdbVoV6yBwm+nFU38cO5Jq5XYH3uxVP0EFIH+VOt/Tk8q603bh0g5MOlnBsDTSUuqOJuXjjFj0w9gXFIVaVs8yfeylg1TEtkNdEqhIj9rhse1JYvg3d6qdVeJT4Eb+2xcmoqKnp/T8fXPrNQh7oA3NceCtE8BZ9cvks0CWDQqNP/MaNGCp04F8+XvUlEPAwMp3PW5xUUQaENC89HR0hDC1BLjB+zRjldsOICFUMBWPXWlseswm7Yk5DW8A9WwMYUgGDC29jaZeTX7Nw6grMur3XjHuIOaov3RTCVr01Hd88+cW9QG99xrBaLo7IQWFSdzDgkzPmN0zBTO0wQ8q/ucJJuwDsj7AFZor17cMz2FUkwp71at4Rv+LoX1Z2ZhO5Z6jbKO8cstR7GAvnMrnGNWgYYa5nLRwSv6O2wfNbRPDWno1HyYSIWB8OJopb5v07lhF2y32/iyrDuFhBnmuDPVrXnEaRBIb+xms3YhpWzVzNvYb2cNauLvlK/ur0YJat5DTg8eRWawZd7Bp1UmgyaTgWhAj8giuNvM5auRSQbXjQEmGghjMqABxc0MnMhd0z4DOsOc09qTgIdN+lchg7Bimtwl7kmUDfvl5ULSjTGMl52g9gzWJ2tIfpUdDXGChOtwg1ipM/vdHLNAl3HzNw/bwQkUiIueFyXQasiGynBCaTaD9YTHk9hqvIY99XNH3GCY42cyzK92r+W+WfExRv5KMPuQ2YMlPbCk7N2EQaSHaaiNEFbbZQxGXT3vkR9vQMLIoNoA7iJ0dNgce00M6AYW1XVhgiQvW4qtXsEBpByH0UxuhOIK8HjDRgdZiVtRTygxAKfQ2zhwBMiFrXXkqWkJQvg3zgPQnvuoGDQvVjsdvl+pQIn9ixm95MZvf4aOiMWdCgnCAG7X8VSX73z7fF7VwYmAKIqq/sqATsVc2Cpfl+1JeTE94vNEPbsyKFb+1L7ScEnbnjGaWCtKrf049KVPSXY6/27Y0EJxSJjfMCD+e5JUFQU6FUBhCNpl7Lr052sJCOrKZejd2E/8r5uTw4odYdHBM1JfZ89yoMD8sgp1d5s8+JR9llJmBlqvbDqBeoKqIOw/synGsMWOO9COuZXS6jbsZO/bI+17CTaEdNPYMJ1lZeb5wPu3RkA9K/+vEBxbhJqtJRkYR0pgz/9ulEZAjDYHMv4M0ncuJurNMv/lfJjsR4oix1VlRRTH8zoB9Zs0P6Vo7LR4Il8xZl1ZQNj3IoFgtDi4zvuE37CUYRrqFQMFvXh2yNZgxm2jzovvJffEDlpnWR1d1PYb8ul4/DCSq7gcLiaOXLksiVjJwtEC8aCNRcFpbGmJJ5Jj6LRwHc9xrETrhFWgCMYAqygMIpREoosrzVAiguoMH5O9sPgZtj93fSECdM4iivNEncmDk3iGOMpeYH4Ovkr+QDTF7F9H7MIo0uixJLyfn9RgMLV+jyax0gzOgy/N83TO7/OaaIcXjHv7rtohpkTF85LYz5iXK/1fDeeriYnH5p/8D4ZuI5JACqYUPQqaupEoMx7cZXUqsFIDXlOMlznCjuLfdYjCHJJ96DTw2OYEuCJdigGci9g9KI2qBmxSgziaJeHnFR7td1ONcKWpu4jr8G7njXFKEC2EQV4cXn0vdsbzkWOezNajHF7ks+fpk7wHQHW18IvvKn9UpODP1dTB8dXSz1yAM0xJEEUrTa1wQeFLQYxlUun59zIMI3haSKP71UJVw0WidaTo9WWSmGZDUqKgd1M8J7E475oMkrjEoffmsG8H/7U+PAyR9HidiPZ8tA9vXNXpgeLc1ZceVdsCH6rAY1RWJK9NXNj0N3/o4Xxszq5Qztq+Svy+9KGFC0HtfClXqYvT5jqaXmVy/g7JNA7mkgmsvC6ANpo+k7Uln2/AiOEXSbiN89VqqR8mmKylzpLmXAcfz8S/lSLxZKgKt7gFEY71ZtzoZOJsT0otN9cGxLPQOb9NKvRMqUI+q2wVMuy+tZM8vDuNq629vDZwgM/NsWB4+FKwoMCexWQfNbjD3nCHiy6BCJVoa3b+0r2x8D/6MMplDHGw4+Y22gJICTHxl6UqwEX2qDOXYpiftY6WOXQ6Jjo9QsTfXECT8w9Tp4eSIEtbW9HiVC4rXgoS8/dcoACk1yYUxYI54ySubwge2+LCpFKe/DTbIn+CltFVoTTGL3ybI+5MYhhKgvg4IOQSKOZx0T3d91jBVghapZuLZT/VuZZQi3RLF1G0xtyIQZ0isO1IR8u0uYWwOtGENcBiv6DZRHzTvwc0gpQHEw4E4Z0bFdbCs6CrMpRkJKKzaTGRmRxsT4gx91ELOl3e0jXXa5Yf9Oz/hJ8RnP4Z31k29B2K8COn0BvbBCLLUU6ypknGlAzpg/p8xSks/1lTSLVrNwbsCuzQJVzUiT5oLxLqfJgkqauzdGSotQdY2a168ZUdjxecRfShi4EUc+vWJ2o75JlhL0XdSoDAjMi+znHVMp21XpFRgcFPFNpUSa1aiQqgMspttjJ9j7Lj+KjA7BZl8b9XqId4n0Y4qJZvY1Of+khkksUrxbzRUPYRLW7n22ZNnNcSqLCCFKXttGAAYSZyD/eGlnODkAix0o+JplKE1vLm4sC+MWov2VlRUUm1ATjXfbyue34ilgWAVdFeh1xv2cjmJbIYsLwgYq7lFpQTyEj6kqEC9/yrcNBwM+NFTs4lNawdkZDIlFv7WOHmHSAmRaJs88nnYjQN7+VULjff7UctfeZv8ASWpEZ0xT6m1v8y1qN1eUTir1osF9WMHu2AYo9cJtGtSvtqyD4FMqftlmsJzqBzE7m7xVluOEb115XUDSvsiN7MKtWDteEMTM5x/rMTy4EPvRQxD7CWXfO8xF7mbjDxveuSyy6aTtV4BPlnfKUYhlVQDlubxN0IFqmyFUrddYOgMJ/kp3W3qi5dExA/xlmUaVnIfoGXhtvwNNxicn0C2Y3QHceM+oxqMYv54UF94GGN+9RpNrNUT9f2OjfhqjzLrq7hkILyEUtVgnYReMYHn0Yv4fK9cICvoontvilPaXDmWdY2rt7WS3TE9P0ptiVyzGlSqnWutTGzfQU1wtduocY6XqhY2lOn7wvx+KVizXCv/OoRHjsS2mqHlBCt9bBSFI4vb6w5WrgTFZM6B1C5ZfrDCr3vzcYseQbN1gtCkPnbfm7ZhMsN//YefS5R0eOjzC6EJIrbR1L55H6WbbezOCgs/pegRWysaoJIDLX3UH4NfgrGv3ysB6pUf1Y5yuYbvW6vyrLbna3ZIu0faV5huWyfBebFednybB0dWZzaxDwDJD5nyWbN8C91hGIiYgt9hHKGyxD3DYFMwZ/YV2SF6cwPTsN2PTPkgVDOYf38vvzTHmYpiwDXhPy7RedjUUzDjViGYYrHZIxl2D5HOuF5PkcTia/VYWhXEq7sHZSgVW74WHzTcG105kIHS7SeqImzzrAB7jc9sudsEWCDwTxin9ku+Dxn1sb6OT/FQO1KEkxlydVQaGt4cRQ2Cqw6ooqm64fifOOwpZekQDFwsBlYD8Rv5idai750aqSFSpvuQ1W2xyhjtxaVqGF8XAgZC32S3U2RSfbLGlzNTejgdNaxs61mtGkm37V4CFuTHKzfacyNeIIvh37n/xD+2F/eIOtTDTi3jFkN8Gu3zTa0oKeQFpRz0uYF3qEaj5gusftlgG8PmbOHa+NMA+1vHsLTu5PN1RLJ9drj70E/zHHFuQQeDkrX79HJMBxILmNr9Z1VCumGZ33oHXiAOx4W6RcKRlApNllJQWSR5fYLF2jRuUglrf0cB312MVIaV+XeKMDARvJS1ukwimP7KB1IQzONDPF+9OIhb80Nesp45Endxc0ohiNSktz+daNMezjzF4vLHcM7I0rFiW+mT+JQSdjAAM0VcytB00kX/3tfGOmM/flzVpq4ebyO9xYbgnn0ozMteIPrO5y4qIkwLVhUFWP8GX043ScENj7AayguQFVpH91yEsOS/l9RXhPw2K2bA4r4+gKZcK0DCQphaIm7TmxO51LChucE94R52NXu6wFmCH8mrK5+U0TnxtC5IpkNLdUWYgVSItgrkOIhu1wY+AdAkmHmniLopEU1c5qEM4twwM/7Yve6yBFjrdqerWyf1gRGT2zyHfWN5HnQ4b0bD9v8MGimm3KPYJ0lFxJcqK9X/DR9I2aZcO1/OrM2To5/3bwD1e70SvpXrQ/lD3GGEdPcTyE09Y1Iwxxy4h10FFPIQ7OClpcp2JqyczI/1bWhl7IjxN5fCTMgA06EVasGDvF9rOSI6AQOr7+OFsmujjPMUrAhRRZgm4GTI+1rsP4PO5cYSNCPii6JuxcTSZhEC4NuKJRONXD8AYztL/uSvW0N4EvvtnPYoS1Wd19VzKxDIIq5tJQDSC5krvUqFJmxpSaCCS5c57wIDZgv0Za3a8tMopT/wfddgqV55LcEE6vuwrTQW/xnjgbrPAJLXy4JdOq1LK2F3WNPBCHU6d8w2K1iC+IA+pM8LN2My2maqkkXk/bHux3a3bljOr1aTxlYdya0jlFQSW7AEvK4x5GxLdNhVszVMktzR2X/ZuEpzHXQvEslOxoMXWZQd+Kt7Lh6eBX3mzUiW2RGVBLmpHkOAHwr5ws+R3LkzLv9s8+JtBMVj5d6Tf49E9qofu41qwlOfh3bkJ5S0RoTwOTlqwlUk5f334CEjY5MBy5egj0sPKL51yVDJmyL9Co2taj2M5v0tAdoqLXRKz2VyVQEGWK7bueKJIEjSjuVxgrVeoWbnJ3ZDL12txFRkMrs1qsKgYoOcUZcPuk3W3ia8S3LbNFSiZKeMXiu+lrPT3lgdRVpfmdKBGAOTwOQYQ70EnuiY4S28CbCnH57A1HeYIdpZSxhumDrxXv4eQ/7r1KPG71bmSVmxeHlCb/PWqlz+S2P1eUhc6Qzk0xkkRae1EMvv80Lx/9anBuw3LeWhO+JZzjOCk1X2PdoBPJwyS2OqVgtoheqXruc/leHGiib/Hmx7sL5Xn+y2wWJIf71GYgtJniUex1QBBCX2hMzT2o5ysDr2tXORjriOz1gpWQzY3DDHRyrfMdIHs5M84hzl4bTLkapv3L5Cp7Xh2n/2mgTPauJpBHq0zA1lV48bOQ51+RKeFY2juuB3w2l9GxaCSa9oA1Vjkq/FBO4nlspAIN9jg+85YV9XoxirMpJVU9K43EMR8dpHpeIgtFcbetGCCHJss60V8aWc1pARNr4qcE4Xy65rl84t7wNCtcQ1+TWKYeEFouVrK2G3SriAv+e/EUQq2owyUpSOI2fiU2pQs+ilE6w97/gv8jFOp05Mh/rSgBicg5E94NiCPTiny6Z87cR9bhhBgMxBTbep+XN031pLtnVZy14ByYuK5p8kdPH0w1E1/x1yvwONtmKncjnORP6Yy4SFQm6bTbYRVuCd27ROovEE/l4XyXMfGTw/7Hlsf07i34ZG+XVvgx0ZSPHgE0J+3vtI1jRLGV9KcW7wj9a6mgOC20wFgUMwVVOxTZdo3slqHsgxUnlCAOD6eIIr+8lFeXAAPxUta6VNDOcg37MBdgCOYjTCH44IQfiMB8g3yUmG+hzA3LNorSGwuzyxgH0I4FOCeNdiIbx/onvFK/a9x0NB7HyrzsWlnQpWJcYeiNx2GoulaBfKUtZXJccgY5XgEJzc1u5TelerLoQHYdq+3uaD27hS4OxYXn+eJ8VrapgWFVNTPHVJNaZCYHdFw8KQI5dG36Kl+eb/QRt7GydDLbITpCsSAKjVQaBPBR8hMdBHaGgY4gmK7l3be3X95labVl0PvY5+pLPT8+EkuL6S8tf/99qr9RD73g56pS68pqmdLBg/8118LKV3f2KSvlm7Q0fI2ZPFqWpzmWJvKQU6JTvCz+csLIgkqd/jFb+G+T+FdYZHzsYw+XF2hb0B7+oRbKhpEECciaEF2YPdnEhPXzGwj5O3M8xDXNQK9zUIHqKaRAB6oHo/q6ou9k+5hCJhjx9jcJ5vmmh5Is9ZO8f4QMbX0VBDpb0eEzEgrkC7iZNeqPurPv5v4ZtwCxMLSWnSPdGO1BS3pAvtYL+PADMgTqN32uRpyrV1eljbUVOw1iqQsBr1snx9rXCXgWZ9Wd2g2MEMd3gaFVUhc2BJIPBTUrSHkpxmenanA0HdXqfICF5Vpw/iGiGTEBmb7PaZIyN5k8ORjQSL+5TUvk83SNvS0q7GfmD+W9Zcx9alwUGJdcrZrpBUVDzP9VmYATsJL90lXbjCRZwPcNLF6hMzOdwMpaZNAR+idUY26AoQnLM1Qy/8LZiqIQKysWg+C9+UTciLHSDqDSgb0jPfL77P8CVZVPlvgdVaptC3dPeRSM08NiuXPxdsxZYp+nTJ/Am/KfJjlsQXpY13hYwgkTLPg/Eb/bv7fO6XV4Ftu4nycckQOm6p6eMHEKCqDMSO+W/35uivZfFe3oDajTIu0xRKPdfA6u2XKdwPdR3WKxmmmZCXhjmL2m/bbm3W+py+38/jthFUUCbLIsRNH42TU1sW4CSfeykXtOUM1w1sa2wPh80fjYy3hcK2edDaHFwopAXGZnr/0pfg2XDmXD9mrgQTW0/M4+NpDveybapMt9u6scZWP88ZRUqz5JBKEWYyvAITGOIIXL6MFpY6feVWGpP69Md+dalOLpD4C9AFv71SBGZFVVoJrMs3twYJhNYSQYqBi1i1jZ8gwrrsiPc/wk39PwV3Z/ynvwC2lB2E4UnbGqj8rvY0qHdfSZyVwRwWny4Q29O9g4hwpwLuQEbIuMERXQDZ3zLYZAGrfs84ioBAnr+sjShTxvRFpDDngvpHjpMB8aVdluX4mjuun43ggzv65n+A2zVolX6PvmHi72R7VsZJywJYxnfcTcqI4rCpg+mer8eUzmBJ+nhxkgRzpdyEvmrf5fiPTvik474b0r7oRI9NsV60SV89uAskYTfbg8JsudmEIYkcBGfh3XkkfKpxqiO3/cDtJe4dWO8S3dCvMkVWs5RB+cREEyAAjsSaFbPTqT8WHy4FbOdaskvm3kLJqIHnMQ6/8VwQaRaNP+a4iQXdfmNv8liav8rkQO3MmxIWQWsFBGni1FG4yhv59GUtN0wpW2RysQj4Cnuw3L34er7VmbOU8HrQJbt5sS4zfYiKwQVfOnEEqRAqWD4lm0vpOvxQs5BQ5qoPNl9qbef9f2Kec2arUY/M/EZ1WEQA8g+p6dYDdiNYEyZKQsiGqcaLwpKm6G/sAut05BBRgao/YTUHL7eunoIv9LUJYRIyXbgfcJnzJSa1rM5yydYLer1U3NDdsW7A35dGX/uKFYgXE/WPJbHDSZkK0W3vODE4krk89xH5aY9p7SIjB3pme+D6R3SltzkuU+TGY9MySyNw3U4JzeC0oIlhYcUl72s2O8dS9zDk9W5pkKqVOIcgoli5AiIgKzwD3jVx2QBH5L2Ib+pfIDWqLEzulZFRiIhxSVTe07kyAHeOxoa22+qK58N6sGAe/GSTngbNLIUyDyCwhJ8PpSwA71xsgS6YuHgoHUb6gC+q/77n4qmegcvnzXVcxs0shTIJGLUo4oLB21x+n1GonmkpEkW4FMZHsQ9L8e2PHcKmQbBYVx2eghMiIQYgHhqoefJ0Q36btV/B/Wk/+RoCqV6FYHSlpt3zffH7x+aTy4XG+gUnGKZEbKIlIQswzE8JYbBLOafmUwlf/W4SFptK8obYh90r5KdxXSrtZWECOH+Z1elmeCtO/uij+Cvau0hrBE/xYadcvP+Aa/oBOqgQwmvQnbAkauVvdZ743CmfbFrhRsDPdpecB4EKKVA7Ly6+ToCavpbTkrCh08abIl4qrCAVsS6rDIPf67lqfluirsMgwWjY1tFPetmUq+gTR5G6bGEljckxfjIHJESZC47bq1qeZQhDQxHGh6sdemW+g4eCAglhmyzzvFw4SCjmrlHkADSNJNzqyFhKAXfsUPX77pnLtC5DyL8jqvQkpYYX7ltxoZ48EDw4YPjOxgDIIP2oFW7UM2QqL12uc1dlJLH1bJXigXnAIplR3/VtAcEsOpyV28xwfSLCfoJLscWnYnF+82+T2Q/J2Q0X3CbmO6pBVND8taNFqOnuZAW41L2FM7oJEEMFAABbl1/xie+AiWzEYUYKW7aq9y70+a/bAtVTpAR/IL/NLnqj/g2uvS8Xb/NNhXcbMjYo9RQ7uw0LomQixgFOS3LLDSU8w9p3Z+oG0L+zS5R8XW5dtzJdRNwMFIH/l1Q3VDLWenyxBMRFRn8hCBwUtRjdSaWq7U99/Jd4YLB6W0zby8eBD4bXqhflx1Kv8c+P2IkUqV74qntZBI/x7ToYceEdAqvMZA5n0YNRL/Ao7iXLKRU6BJudXd2WdGcI0mxQvlgrOKunCp8778E/JJb32zwK1g5NYeY0WpvMc8+WY0JfzxXM2Z+rpm2pTc5WbcVXTErxkWU7010UjCtVj+1w1zvcI+Rw2inFcVpBTCoeXrx+iSMuPR1Odtxgv9hkw1U5CdBdIf/u2letaa5QxxxY/HG1JlaVFZeXU9+5uN9bVIY+V/BEPSCOs0b0eNELGV0R/flM/qK571sDn2S5Rx2UFW2T73tZi9bT93ztbPYLWa5jkzGXZGSPgd728ZDbI2fHj08Jk5XawsJ2L70zBn87YF9zu+wpEwoXh+H0UmBHxztEVXEe7Rbo7/XJzt+f01tzwSRzftrhCh7O+dq5GCntBLEMxogaKG1IUsebCgZIhO0P2PeFMwLVJ5ctCuyLwDF8laMgkzUZUtxHBqd3mcVhAe0GteHn0Lc6JIHE4JzxYPNTkmUbpunuOfgYzjlG9CJ5JTDWg7qkkQ9EDsXO4dmTIW3WUz/Vw3R5vJo6y0OZPo8uf0iDA9JHCIDKlR4ZVVtq2BAcA0sqcazuc/tvxwOo+9wh+R8g4BMmO7vyxTfM7FomgtR9zg/g+IxNopAGZ9K1/5uiuxIEx0g9w4SP0tR5ppwaatkVz7dvgYYKuMWpXog4WebmPFl9DodaEKAnUarGjG9UqG/BgQRjJ+1PpsRa/isKDBslL3NdIbzFgNAUqityWqfZBmzhfzVnjCJvGDWEBJ5wcXVIAsA7VUEUWb+P1wxTrhuXEiNvwQ8OGmu+PBd0tXY28/0qEe7/TLw90Ersj/bE6tyGvngPEM5ThZx968O92y3VnIhb4DrTa8aBXU++rgAR4RWUsE33zAaF7WGm6zjG4ZFSqJeTtjf4WSM9m9XmBOOVW7hUqsdudpWaJf7YofeLqbooxE8fABGm2HdYmKk0MZ+S2TBcSYLC/pnlzPHfbVRcsy8qLdYHlfSMPmbOz8cHhdipCOTss5n2Dwv4r2a4FN2qbuNNpAgKqos5V+FipwgphbH3K8YAAAAnMvgAAAAACO0ncN9DjsG6Kze4iY+CozvGiGPqDFE4NCjJ0dRMQp9x6djTQbcFfnJNFb4DbPbXHmjfA4XGCqL9Nw7iwL98WrnNTtEVMmLrdE1uJ6qi9gfqqHukyoTr/4kuaz4wFZHcWLbog5r8+YHdS3C2c4gDIEBiVr4XltNJUMXtLI7gCvvfnBpZ0C3Z7P09NP8ClfxOvWw5Z49rZCS2KY91Eo2EFj1kbpPMzCWaythw9ZpDXfSTEVdjRO013fGJNstvJv38BC8nfncCoHXM/RVkzz87E3Mi0kIu5SlRXxbjC36scWwdZH5/2Q7XDkAHKn+BrimPFiz2g8j4eCvKJrdoHAHm6R209tOtzLnT2pQm1Y10A+QVIRUT9cht/zg8E1i/taKEXUEV2lcjvpd6WLm4IvpaABymNEgEZ9iIuvR8kdX+lFVNkBthNbPYBOVOdQUCcv2n0K51pgb8K7y3rE062+KVw0dTsAIxVs37jSJZOjmOM15h0iW4UEcDLX9KKF5DwtE03OXSFIbCcKuDnWe6iGERqzFcmtQtFduz5Me9fLummMEViXwe/KSM92p6bInHDO/ul7Sn88IyZ0Vk93DDptuhHt19hzmPps8/gHa3ao5N5t8Ol3h+FR0i5resdXOINqcVT/Q4KkLAxLWDwn8PtYSCLbG2kDQFHgg2os1aWu984Saz1WAaFylVTNYoz42pdGkrw6YXgUMipnZ2fwN0DjZUxyB+2aSwOCiAPj3LDUF8hf/3i3rSRMzXQpQKST2/PWJVv602uEdG/L8/yBgECUZZIhYJ0vKrS9OQdSt/8+MnECo1h712CLty1dBF7EPg8MsLSQajAotjahYzvoVa61v2PycFMQpIYqIKXDQiS6gAGA9PkOBHkdBbQC7O7ouEA2hyOly9nSArgf0Umq2mPaQYdlAAplWECGo02J6J+E2BcleUQx9KGp8LmFUKCnP5uYmE9cVgRigWNihNUjAZxfz0C/Nh0edSXVTd/UUEPGuApWebIjBFmxyEx6Y8FI68NPqBXq4rK3A52XcpBNW3kCmSxMDhIcTLuohFQBhmj5HBtEpYOkmn3/31IQ6W7kscNOPUks7o6ZtKGfqj6kWVSlRfvB/ZOVeGxVoR2mGGzqYjkALxTy400WiNJ6CaDjhXUvGgJ/+itVoYpsFlP+NNQrV5gy81LXRgY17zWYsLuAh9ztDk8tOFHTGRv2UFZDzyINxEIR0GtcpPHsTioBabW3IueBtqT50doeY8lOWvj2NLrukRBRZh8833W8m7chSWa5aLiJriU5t0pN3pqmI8k9EzWHQk3/eFwK8sY3yrnBUODtQ9/PP/BRiNelc9OkIfrVod2R/oBfpDjAwFYLnFME2G6jXSqK8UJGb+4BIbNIEak3aOjTaamn7dOynp9cdGSxVxJVv04xeQmYeoOTvvajGp7R4zoXxB02o4CJLsd1MbJuJumd5JZqjUIGm9DWKSyPqLsgOk58TLeRf3noND5UBrG9FSQ58ZOMIjzKJvBhn7ilNO/2k57pqSi2EHLAGO7FYTylS/mc7cybd3q8nEHe30MQhhjN+Dizr1gB5gFqZjiRZaMudlZ12dpXeQVm/SELMBmxnK6io2KtvF91Uz1PKBi8el96rORSANvNS60njc6xzgFphUAMYbLHxdNNhn8+9uexs5FZ/yA9EoaWWnXUwr3r00qGOauCKvbN1F1W9EDsMM0V7c7PVAEGK6KHujkLCEW9J+kB3xaDI8FZjFQyCRXUFLT4ZWoYE94T+KIuw7HxeilVU45MBOp2uObEQeTA29HvZFuhRc0/d5u46cQgidOcxKg45ktc20akv5nMRETIv/lBHWWsb4A2aOtuTBth1FuyZWvoC0mtDFdxkZU/nbqirt40fmikubR0hIvns/Ro3KWhEyi9HNn4FdCo/qVKfMUUHpjpBIWYTwQ56EuvYvUgN90wXoxoKbi06bQ6ndy/8UuPX01mMUZs/Xpf5KqHC2Cnd+YO9azVXEVIdQJf0goHdzzPNnXJYn9XFfnsPi2sAheq8wQh1/wRa1+WQiA8jVd2Dc/K3gXbpBJwQDJvUyLv13xFnfUMEqSC0lQqz4/TZSWtLr0gJUBVwZ+OjqiKQ9J1b1N+c+6QgizzZunBtEmPVUOVNvC39jAmc7fGH2EOwahuhWtQ+rLtZAkRquIJaAqGvhhxt4eNLo01QchY1szIjs9bPhBJXtYkM0hyqjkZa+VSY8iL49RCbAzJQCnxc+fnQ8jOQ/4KFG/nhWAT32AWcwqVgn+AxSPGAioYvQv9lmDeYnd7hIMaGD55yXnJTmSjM+ThKxyMtTccOla6djWQ74HqTFqA3rQKNylFIQ8U36TLTA4yPokVNHePuj7GbzPfzFmjlsPBMeVcOrWWcoabWxCdf9j55CKyimjM0bLonzc2qth4G8LiNlRzv53R+AZZVQyEXAkdL/EonCNQP/TRHVe2YzZO29JRdC7Krki75VL76PTUifESAtu3/6a5azSl8quD7kdqymvaGH/UuGdesBHy/ixXR3IPCXBvZ56xd3YvDzJ8tPwtSTCXOn840faRsk4ZOcIrvr+d3KctjZnnHEQL2DAI67usXINxv0RU0UDXhiC8AbFdP/FcRmFi+8R+JbnUvu13BLOrLbgI41TuTEeIIRwD6vJVPoHrbUOdthLWpB5O+cG27R6NwVHJxjmhI8S86JMAOpLm02lpCn9ZSWJUYlfZ7e9L16oTl2uy1OjVvQMjGzCivxvdw3ikkm1JjRYipHvg4g4obOtV/LDLJh4tU3yGq6iUhdH9EfWK8oMh9EK5xRvDr8nN/pLgFa0D+hMwMrJikkfEncm3GT+y0nE3EVhu1yQxRCOSx4uZ3hRdYd4CJO1DBBAFmqP2J4waMhyA8Qsc/hMjbq3Jdxev38hSIjYOaPGgPY75livaN8SbCwHCTHp2ERpJRbhHMZifwt6XUfP5OUt/seAQq6a+VnPTFAcDdUT/26WlNCC4JWPwPoyODgtJ8/DDkISXt5vqaSxZmzjJGq1ZRD7jM44SxiMZ0D5UKnGSb1QnpciNjMJzjtkpfTr1bgH0p75qzXD/Rryq2DluXR0Fo/tbph2e6b6QHpnHTik/2oI9CMJ5M38rpAwUrwzfnbBgnnKsvNk/jcOkmjCGxjnPeIM1n0lcTASNmirSa2nqo2ZpZUUwR7YQupV/CV2nGXQlwMEBMHei17xz5CPGVPwkwht0+2BVPy/qyVFEDJy7A1YIigDFQFYltI5ytarjugqVgFh+EG0l8lBKonpxQzdb+pLspPnXYdll23HQZZfefXBIQS6+UtUCZ9bkRNv8CHvrwSmqCp2Ihhijk7AWienrmCMG1XgaO8oxZm1baHFfe1dQJSShaV+rIPY3QGPug6Vo7+Nj26V7Y3wV98SP/HLpdQJkafKYpD4Isw+NbiIQ2ar7JNfqYL+vZZsmHX8nOjTe49FpX97YSOMYMWIrfIPjBEMzVxDJnvxbwcT4psQOD7Ikit0SisOeiMvKiyL+RhhUAwTobOL/62McveoFZMXxg7d/pltN1wGdp4I5o6rOGFZufO7KyR2rH0hg0iK2vmNId6he79BZltp+14xQ2W6ZTza85H6jeOx+zoQXnXA5jD7i/VH5NlwpLh94XUCdtsF0E5bEgNKSlxsb1HP4bxJa7vV38dn7iiKHUYjbzc+FeH0kc1eEEO9AG7kfFHTNtWV/iNj74yd0pfKrRLk+Ph9evNowwFrvDAqX8/6ffxlABZEYjmPSDJ71T0OFVwYqtT0PEFaqskRthTWxf+VAEjKLwGoFizxJoBhh5BZmgC2Q879desYMt5Se0XPyZJtrA5T/Zq4ISsEizwRdUeXljpsGj5ds3wi+KRxUHZJwugvKj4R0v9r2CvlvV5467l7iJPe52ej8ZXxMZKJBm5yQH4thbcKnq5emsAve3pZZc1/DORJBnRTjGlfd0oTH9ccQYM1w0Cc6JGQkSOD7Kz2MRVX/FScDB9VruCadmLz4U3FU5T1f5jjQxa89/AHPll3cCQwuJqZVqElzayMjWpfhS9Hg+fz+zeWyTKYOqWiNgqH9k9nKPkUMOjWb1e8zghpaW9+8uUa2uFYLFulC9o8V6W71oED948nssD7F8+ndBbSY9AGSs22BI8SOZef/GpoaombimrcCrgoriqsDLqQ833ZYkZpolstm3px8Y89mdzuj7mGXsHDO++loYMX2rpCnCPuGY6RKIW7ikFyMphoG67iy/178HgHFTj04UHDKblYi40DZwx5cudASsU7NPJVd1p1pfK0M7jyy9ftRUZx4jB7RtUBQ3TcM05+Mp3eWJKhD7gY0YEdfUl9N9v0VoY4PzM6ZJoRFB8ljOgxUPShGInNpG3eG5UDV4RR/049eY+adkFWSU2aEKDpLW7f6nBZgCNn9MRDCL5NmzETDMqAtDs54m1Td2PEHTlf/0DmdINdhWNRnrs8/eoEbmdojPKBPJzyZTcWLbdh5Zld8AFHoY9D3UriACgB/w8RBpKngfuDGhR1RC9bKuF7ugVPJN8fU0pDhte1bPxNxWzAfls/dyEgAP5vRbn3muiXmPW/DnXU/Z0KkgkXx8DLwMgaQ1xljmPs+BT4mmeN+vnovvD9B5k0wNah35voBFs22rNtSSJLrSbFF5pyT1aAWnRHTWA510VdQ4HG9M5TeNduSbEhBjX6AlLW0e3Pv2UMbTpqvfUkDjPMC87P9YhBu87195/mCdqBgfIyuhBGtdRVxTmJI3W1TGYbO2BQ931znTKu0JNb/eBlSdV8zOoyBGH8bJQe26a++GjlwSEeNqhVS+9UodbyJ0yBzrLPLS8uSP4mbqUR9QPg1rFhU+B7nXRUXuISJaRL+5cMhyERlopIQ3YIKqwyiPVgvQ9KAXeNzIzhUwvPdM19P4HUq1Skrh7ZeSVdPevtTL3Kh78vFdYu0iW2X02hIDmdHFkIMrB4+/bLVqj+6LrFP58Ql72PKJzIbZG7+Il2LKJcrx0kr9YqKgaCyMUP5HGv4eyld8YeMdrjx36b1g9hta/o0qZCeEW5v15+ZTNgp5MtcJC2YgFweeSCpjTxDd/t9Bblwd12n769qtX+RFq7Q+OxMdeq0UmaKoSGB7RP7Q5L88Yd4Av7An2vyOXx2VAk7SnzlbrftCBTGzvu57cmaqmEmB+yZM+UXdFBUa/Hkpzkw8jKgIv7ysenqKe2Yau8SUC3Nv1RElKexRar78OrjDo3uyLfK/ONOegW/KQxDt/k5SeXGGkss+0wLiYYp4c9CqH7iZIj9rulXurJteqyRBAEfEycTD/AxfrXjZZAoguBA4IgzRnvI9ygAWLwvHVJzG++YME3zbSyXLtNUb9+jWX+YifFYhv90RMuW6eKBYMoNGj+rG6acMqiJcCu+ErofmoF4SzKjFshb+x0zrdaZyTOwVWIE4fZQcVhOMFMKwhRGKS7j/MsDKVXB1gASNvY6XVZrFVLOLjqdifjCzPgQkfZukQFuLRFqTF0y57NuAbfpB6PEUsxupo2E0033JrX/flYpqXedWgOUPQvQ0LjEt7eMu3yNGzkz8GJ7+jiIHoDi/7Wc9p08ZcwFw29px1gaIPr0SxNxx+DiNaDYZyLscCpqAe/V0Sb47eN9JGHyIBtNUYmDEft18thvNmSAGMHBY6FoXY7IwbtoAFrgfdIyObG7i6LAYmWvIZj7faOmD9ouW7KDsVBJvJDYBHwGMK+voJGuJimT2bzsSp7KivsbC6+2swPQ4FzoEWNCuigkGO6SG3k9paLTJs49L4sSEN+T6YpgCtadxMeYj1FGo0q9ZRYvzfOGuq88BfEgoRXLWrLTjwopSUIZuTSfbhOyfTyDw/7S/S6t7ZTa1C0jmdoBhpZ27BCiyNwB+CEDwXzyv4FlgXnEAU0og0JND4FPjGeFvAywFJIdExbL3yH6inkMpzwdRr2/+DRubGL8z0wKpqdEfd1+8w/yPk8h//Co3PdKfgxf5e6kiCHUbUZ09yj3HQLzDlIUw+QwWbzuQqk5x0Tko0PJdv5FYcWh9rYD8j3QqMlnyewlXnZrWY3LRs7OmGqjB59t6ypX/9tPeyDN3Yt5X3xqPaijq/50SNGgwudFzw0q8HPAMbcx74YPQmf5d/4mGuqibrGyPi7FwMYvijv/w+qK0i+Znr3rZIShnnAn7/PBkQbb5Tn2mnCdXiHfYiDbSjeynHlWmWzCGHBYDcEeyOWJM0CY5jd4kaCptdGqpNb44gYyV4VCdDIUDhssFXxmrjkyDs7sSj+fGfBU0jg4MA83Spc0YqpXSn3MBJmStnJ+JWyu3b9IW9R6Djcc7M2WPtGKISQdZZzKg9KiPThAZg/j5AT1NVChcwNMQaVzPcgxfYjku+SedyWuhySCHxxUcHNGtPqmEHOy0BC8F4pRWPrmsu+/F71If6YfuK1rvMxwb/dIzT6fZ5babM3dJK6LEOu4XfeRsQoQiKTXjv25ubeIvTEPqPrM8LcSgagM4V14qL9uoYQcc8QbrGP9aVbR3UEzRHpdlvM09bXmXSTQzOkdo0bVjydkKn+UNCzSQ1gPlGC3k8P1qjYTYJj/ojRGVEmr4w+Db8IscviUGkvsYb5ICJ/zkcwnwFFI/4uGH0Z+EYLkcL8MqVcvK8dFbdeqpHtKCaPMVM3mUr4K9j/nlOM92LjlUrIYdiMCncx7kOA7l7eZB2WPcdPny0S6xTBnSNz/0hh0fxSuERssKRjNAWviywP7kuc81UZ7nJNjKHYTFGJ4vNdGodnNEWLYv1Bh+QrZHooYPdgrLmB6Cw9m0t6i+db3HVjZoAbezFeT++/sDj3Pb0/g/oqlWSpyAxCEfcYGQluc8XkVDwczn/vZ23AD+a3T/3KLphWW6XylaMswP8s0NJPJfg7F77kifGRHHMea/5NaoegP5JT/TcJYVZAlqHrbob1AraZg48CQ/q0tqHpOuufmjUKRXgJ8+nIsDy31E/hxzD0w5F4FPWfTkY9lT0y/PLJqtnNnOYg7hWUAP8BRqkiHqvI8dZ+pG+9S6TTWwn/2XcfjO/ER5WfjyxuG3skyDVGyuOfbQ5AT2k9no6qqGBFScQOmhgvgpL9CA33PBScvBYlyJoIRtDO/Ke6w1RF7AVit2kgEewNNvbxUyJuBaoc4stlsfh4+3T3GyenK2w+cqEvO33wLaOBBkYfpZBAIZCFDfY2ZT4vFF2xU8dOQzFULfEYcHU/reg77Pm3Mhsr25ouzygbaOOZ6REUNVwy2f890z1GMHHrPalcJtAC57wGXkuICX46AX0VhfhW0rvsvtn9mof+AHJAAAfrAUdN1wgBd2CXSMBOnzhdqfHI1nC2+dfjwoF9KqUL2rqCjxNlFXdRoUmWmYGrPZIlGA/dfwxPQyqOUmrbaXMxOIqoATi5od3nCh0dVcVV6BIdAXZ/ffHonW8qKOqoll3GsW14gB0nCY9ltoNy66gnEDEyMXW4y701Kt0b9xR92vKE1bqNNoUHzFxDoYG9Y4zIa4SyYMaNlMIf28C0H6d4bfFxX5aNaVsOQXmX7eiWavfy0z/Jt2HLJ8r4A5EiSiofFfsb9cTM3ky04KbXRq0uJZG6xTarc4xgQi6d5SI3ENX6MLYRHhxj/L3oDx+8e8mUs29E0IyGOUdDswn/BipAu2TRHcwOIR69Ia/ycW8JOWyLKr06ICA4M1KsbW46FmS5yJvVstdwhPXxa0S+pxmbeRqUnxsns1POJ0/l7tlCShF6g0GjtEQkW7MkxP+VJgwLxbgD/MhhPCKfbf7C561zxmscZUNAFhmT2YcOrIWoZDDkgzhYhd3GxjhRFOLlEVkB1DLmgslMzL7MNePTnDifHlCOanICPMWN4DsjXjvsfp9Qe1CZpkjH6keQxkjl9zGSbgRUbF43Cf726AFFUAAAXdKVOrtJ1ADj0MBYALRHvzzI1e/E19JBzAuNHxnL/7XdN/XHvU36mC0diDfQQDJhqYkfK5iHkHaUp3aHfRkor+puYpHhkfbQdKaTQomV8sNiuG9Pn/+1epW38bQ48e6vtaV/azaGk2APada2E2lZ1fIynHpwKUInsdI8xq+B6fZvjANx2ds6p7n/banKXFT0Z2O9XZBFi/+vgFM0Yzz67O1NuH7Ym4RXivydvHuRCkDjzb/50FDHldyQMy9nfcTsSy8O+c0Z2dYzCvwVvNiflsBM0ey8qzSWq8PHg3Nuk+fPLlevlCFGWiWp2fyBHxXC5RsnmV3at5zzqD6BrUQAGvmgQTjVofz42sPcbmp42qY5okog6thH1uRb1kP0ydlFlP+C1baIOufV7tzTBrDkHPrNntcllHqG0hYPhvrQho8I3Yogv+xaMCF1RNBktP9y7Jv4/2BBKOzEEQ9DiX0EqvasN4l6a8oTG58fSH7yDGxwAiOnfI2SvZXk4vRqfTgfBGFyMffKh8wYa+IJnLe0MAzde1ks0Uv3aAAAAAAACPZZmDfHaMRHY1tyFKSZ4dZwk+wQsMYwqgZRDZvGEPMjSl3YMngG/C5vu2fEerpQbNA3BknuIlv65rhQjCaHqyoFy7p736qkmIqLbvfJD1WsLBqDAiCInW2Zu1yeRo9RArAXJ9XBxzTJGj9J5fYDumQsfDmKPqXv6YKRxm6ufvrQ0g5g+3RPl6eDit61f+ImNRw+OdXdM9Ta6ia/Ui4uaMk7Wqp39n8uLw3LOtCQ2n9IxHeuG9FrnQLIA3Sj5MOqiJNUDZJP/rMChqI0AF+fWq6AUKggAAAKVe18/sMf8/yzCYaa2z21ipOTkuXYj/wWDY7wHEMzfL2FS0URxCeJj9m9Hx38AJyxWyypfgFCGwwWK7BZrBidAwBfPbAhsEUbcGYASnM0z12XKIYOqAikPi1QXOGgt1PnjMmx+oydhFoNyYdFCjvRWNH5gqtVtBAiMvMo3MtNh1eOojchQWvtHzywU3tWHzyIQyoq8QS4H19Cdha3e0/WmKfe+0RFF1UfeVaq1LybN+nUawYGEppJq114KVJ0n+/co08qq21D1eBqB2O83nefAZY/V4NAINxYUqWklGgZ7izq/ASlrzB8d7mN2BhFJj/gndZUOw3Gf6Fa80q/UCe+ZzxumRZhLa67Sq0nHeZ4C79KGHyXNz3VbrzzR46z+05/1ebe6ZANzzhbwWgcR4Drrj3sqzsY2yvAxHHBIByw7bHyTrX+bowgUF6Bem8fAmk//eZcmSikWPIsktcXDubNBk2g4BetLziQonImP1gX+3MXEY6Eij9WIkYOTqixlfKDoA9Z0ENtWU1Et/WcjAt45bNz8G4u+vOu3NOSLClMtakMsampWCjuNKWGKImv2EPj50C3FtvIySJHRCBhbk8ceWdKX/IagTk4Ns0sEpIvDMSeNwcPsJkzhADua66VFtNnISEJAsOgmZH/9RFdnydYWB6C7jEs1A31L/2/CT+f3NVOaLPpWXGFJp6fLoRK4i0S7ki4c0mzwDhjOdSIAQemYXNldpZQKBN0LF/Z4/FYxecBCfCGHwJ2FqjAM86+RlfuGtBIWPb0e1FAT8Ywg0XxrxrkLwdS9Pmhr0DKCJgj23i+49A+w9HYdc5iR8tR52Ku5Bl4Z2gHqJtbYQc1dW63acMb/xX4b/gtFjbfAuJ5UfJKDJ7Iv7JGDL7KaDdcc+YAyNaabvmUOPcxJilNpsZMwki06aZVL/BWy2ZTzLkJJOUep2SoZVWS0LGyFjpUVzj3IHc30Lglo9oul9lKbE75E9IS6/djYe1SaqCXS+Y50oxxil3GNqBu/KC4cJDya27E5F2GmBqaocKEP1p5Zd3MymApNoFdwAvU6xC6BfpIiBlLtrE+wmQTMxogsHPMOVTGClKzzIuQc9damCwwq3jorQtnoL1G1YaL/VrDyWfcVkAZMWB1Ygou2zeK+rm6pLpL3tLCg4RkQ+VzxpNc5WKUTxsOJJ39pjhmbUGxTkZo6JHwkb+X5LuILdj1gmgiQI166DG3IMBnjl1dfOOm6SiR8SQ++QqHwO7k+1XXPQddQ/2SEAXByW3YntrYSrskThh4aztzqCP4yfzXM0iKXSF+r15g/ideqrmvQHnMwArdUVEqLQUEDyrGAq0j8BVdENNOoXRo3bUUCboDX1E30W5pdKGXKAx6k/G3S4jd9iFZxqcgyM32Wlr13thx950oGsqPNe9gpyXzGN5SvKytkaPkIsjO7V+usD6dqbiuU45ywLqqIteqFhKN+m+HyUO8IHAfUDbqUt6+VwjYWLzZ5J8ION4UgyO4xPDlP/mJkXcjmTMtHPhAM+TsjxLOoPfI3fjGE1AS4/RQjjQw+qwX0fFNqhp22+S86MY0IDjbVD2p12amSU4r51Vg7jyUVM4Va2JCT//iWdCc6CAb+/H8Gh9a7Fm8Lac/2cd8J58FbpVlpJtnXL7el2u13dncfFHAAieHLiCpvME4HAb36WQfc9umZnmvSBwduWjBYT9Mv7wU/kK6167oGG2pqe1N19dads4QGNcjurTKhfOB/V+7Mzs09PoC/YZeLhdwZoPm8UC36lp7CY+82x986YPzrkulr46t6lvRLn02rnqQYPhW/6NdUSYKbYdyjFeLOSwtc7OK6TJNLLYmPfya8f9uZc2Ave/geK7jvxIq9fyZ09GoePV9WuoCU2EaCNSC6qUzXFQaU1+1JWO7Th3V4K2OwBnKfWU5yl+OdqH2WXcbBQLfeHNjGW1LLKlX/C1FPyHnfNJ95Tfp5ZKepRZfEwkqpEOtf/mAlecBYLPhXXKYe/aE68wh6yUz2bPRPvR8XdABcX37KJg8CuK7HywNOrh9aXJp74XkpIn5mDMY0pFy176w3ROuh8FNbI0tkP/XDxWUSoIYMopzpNpDLQm1ho0g1HJvm5qkOdmlFFuulUmz/lSgOX9M5WifprO2QptulYVR+f8/zwdRrlAXdAUnx4mRAPN/DfkmVXrP6NIL0Oj5Q2WIFg+j4VelT4zFfQuWcDwX+LQVltbZpx+6zAnxUE1LEW+DzGVYJ0prZmGbZC5iahvpefuW6CIXNc148eH7e68eQgQHOIXtMQ4o0JXfhxnKus1uk3O6YPPFoMHDX5llM8A/eVjebNpz4cNMwepqBXl0vsbfUhoAik3MnWafJjXamapPsSdLst1urfNOBd8Te6RmykBCd2SPc8XdEckeTNKdiN1qtLaPdI1Iwe/Mpds1g1qniZMW3DIIpsTMXbzh3P8YRudn6Y8Gn8ddriAVNQnODKEMEx/n2UIm2g10BYf9kOGq8BzYwdF1OseZI0XgX3pp2KbVDtAYH6b/QTk/vbWw6t5dqriHJQlZAOuvM1/Vd83eAByMuNSxjFsw74N6ogBBiZk9j7YS55ow1e1Z5E9VXM/pPjHC13vJe8zwKOszc1eN62Q21XFD6bUitd8yS5eZXSUafPWenl3JoPO+HYpWY8gXybYjZSJpJCCosw1/XWO/CxgtQatffGG4yKgbKYWKAQJvniGOEJvnCw0gJ9H4hJys2iLhvggp2EgxTVkz7P/JGURjOk4QTh/oYQQoSdPZAjxmqjfQ/ndM/P49CpEQcem9x9iRFQanpNX/bPIoMQB4hcqeLZ+hsPo/G6s9zFJ+6UcGTA8rAWXGAxLtx4wj999ze4ujtwCQ/t2NfT9xcXc6TAqzxZ+Cf0nWr+5VwTA5yM30st2Avd9IV6V2y58FuEvvynr/CnSSYvYuNsmhhUvgaPl5z+kIKI85yuE4uMIIfuTy33W/7UjIXg3cISCjeAnIpBdV0e//fXH2Z5tn7CNdxmfsuVCr7FMeqiEDJLchclBUvwGb8F/jg2nsnhOnQwLln0SbcpmPNRYy2SWM1qyjBQp5y1nM1PvB3RmsL0/gZxHTZC5kHXMgbf73+W4hm67e0i5g9Lz4Ih/ebY+HJqkyIuv2Cyb0n8WJsZY94RUfrj7pVa37MXn4FODmQvc3ga7OLsAokOPi4QAXOAAcuQL5Btjo5Ofuwpjz+g0w21XItMi0eGjWDWjKuj4a6LXDLxKdujD8m72OkAcZQkzKtjFUZPGQOoBQ/I8EKrXNGrWR+jwjtMRKuS3y0MM2/COtGkhKEB4sX7gAGSKB0m7AZP8Ef4vpHLjFq23d9h2CFHHBaFyCH6Nu2GA6guFYvOL3tBaLuPm+/KQPHoTqIdacrcL1LOhHRRRnAbvAA8IXbIxOEG6oKd/MSSVF52DxRRQ5FqE1pXVdGqTITjycezBb70wvHzLX4RIg82fRYVEWzJwlpKeae4wHwjrT+ZXTmnBFB+UqcEgrspqwaDP2UxaxI2gPapXtZKP8TYnvUM/ls2mKCqtEsEyqBIjkeJ9fNssj7mCSZU44m4a1O5gOixhuaTgJbtgE65JuBWTuAOVtxwy8SIxyD1afI9OeTAtqwuU0FB3ifkWxIcH3gvrY9QXC+Ch5uLILd6AG0Rbo2m5c5uQaIh5umZJY7T4bhiMMj+3eQKMCUb/xxZlU+TCoUIvT/1TJbTbWFWtAOeFJBfnDY8euES8yXSfBtx1eDGcMmManhAcq3tiSiVhkG3ob4sbZZB2i0wzLZJ0Ufr33nppNP8SzojznGoDl5XYI3IORbetjdh+h5LhnKG669T1YYmDMrza0UUWdjajPlgkYJzA88rKB6NfyYfjrckWrtOZFf74QuzI31lTJ314VO7gGyy3w0mlTvKZBuz+MIcT2qfR8RPlag4wkwO+7FasupNuEEeJGo3Z1uTPt4CNOfk9Zr4cx0IvI7F017MoTud1S7yGznmD+lsioVOtlHeYfbXuGTwPVVoGLLyLzpJUofzdAtc1bqDdoZnMqRyxCbTYFTsdW0O8czr4v1GUXZ43y3W3gUojBZxOWx8gPlfBfBjWmLTPu8VlW5wIds79LmGx3oE1EI93jGicbB+moaNvsPa/YlRrIsBuqWL7u7v6tx49NwAzL5RKFV0g7lo9/wptDTeXrE2BYNTJgWT2iWzLrCX7QAbe56iUKVvncxmWb9ujk01K50mbeVod+DNU2/7JEb/8Z28snConEjR54gpQzazaKa8cDHR+xTUK7PpzWWAN8yyo4dEvEd/QO8pacEjC9jVnqtS09F2ivLOrz31XIfvXypWj1vcZrmYv6AxCZrkMi7Li/D7G0fEM5kAmtj8DaP75mLKhos4M6CBoT+lZX03wcRfCNCc6DeKnSm+tm3WTU5jPxMVAEXGEfzh2sF5wQuyJuvAPqe3T1C7yTuXAmw48y2SuHXC+PPwHtsohBfuY6NtAN0WbHsBfNXuzgRwCg26fEoPbsbalvad+kcNWJVH0U33VauDqj5UvLJtXXJiVX/IPV6b2po8wZZvmLL+0Og3Y+TfOijNjQAfMRuUqhp3BlpFDkOUrbDXbk/O+hY9IxTD962T0ZKyrHfqgO5BxQubu6KCGPqWpExiI1jilp1Shs6ss1F0JzRM/WGoHMqpnI8sYU8mcbA+6qq0+ube1ElH4B2euo5X+3Yq7oxro9BxRiu/GulUkcUo/xWrXq3qm0WG31I4jcJBTAU1kIPu+4Hmrm7yhIFBZ2byrDZuGmiFqHIr3ScVl/84ixe163r7AbNtNEcl/uKNzKoW0lBh9iBxXLBsC2EcqRv3ar3pKMTPjP4aPv5niln68nhTf03dyS0EPK4sGJrH+YKZA5tECLCuXmSnU6WAsCPGLX+slOchZyQmIdHbdzuiPetUCcltgerNa4yHsme4jYkrPIGzMRfB9G4YTEqm0epxiCkruWQeKUsvNl/L8e2Ez7Rh7/XaUGdjWK8Pr8P5LRMWD7Bn0f9SAgFY2bDw2cUi0qzwsUNniveA1pMGJynWZy2J1p9FmAB45FBhDdOp58szFAv02jdtGpHT10i1NLnr9w6XxnU1AEf6wSvo7rvGs11bpeVMVyYm70kOiTXQszdC4s1PSjiaOCgTHyjHidQe90blYH1FDebZGKXOQ/FLQF1ncNdxQRXfdkMNqUmmOqXutb4VdbzVDIbrgLjjUK5ONj7qjTW3O/QwTONj9iVNBkyokg4rVvx3DTr1woQg4WZvjQSjkuMWarz7phIaRl+2BzkanA4VFsXvw38XAWi6g6dfB/7hKMtY01zzRo2UQ1QtL3vGW8aljTFoptwZUtqh0VfX+vCYQTZfO9iAWQHCIgsnFc/ImHHE2DAQAGQ0tPtAkeb8v2bsJq5HpMxwbRmrWNQlLcC7JvUF40fN04LudsptG/DEmGyX6SDnPk6tT+xuxUQwtxADwmYDcHHlugkMqQOMGTVokvtwF1jyrzT58eDFarTXS63e0h9p1uofh9xiUywBbWHTexOJqjXo3xuSP1rpho8EX8hvb/uE07ZvNwVp4/RG4zj51XEnt2wMDnqfd1OCak/S8JvX8AynBjuFRwNN9BSIkMXmOMiavEx5Tyo2LAkvRkiFyuJwPoqHoO+focSDvsctqmQs6VAjXPO0yBajB6/G7MJZCsJzUzUoLP3Wg0FDNAqpiQ1OyENiUHNKJRTTGmK9fdhJbrjc/AQrKPtSMwJl81Zc/lK5hqAX+fdoYSeMsl/+yrlXlWO/IODcsHbYJHSASXQHCwWu36JNQEVA664ZZZV5zYUO0meW3eMAvS3fNUSfasgFcbV9eqCsaGnkXpeA8eKsQbmA9iS7bDJGrZCE+jQLj8KjrzgkTZ2AUlVgLrJ/XemckRlJHQu6hCpU1VkIHaaX1oN4Fb0NUNx6/yyrehdve9MavFZt17WYc7J2wVBVxPR/8b7TwjKq8ruV9dBHJC+u9on7QaKwou+KkVek/xYvPXGtkapqI1QD8Zq9g4kS16esHDBiRfGFEfbBmmTy79Fo/yJWvtHLfWC8FX4kOeA9o6N/D5v6ZwO1Xa9sO5+uUvhYazy/Jesv3aR92dgsJsfLUPXq/Meaiq94TG5IPM5g+xC7dmQK6RdGZ6BeSXD38ZnDZ1SA+d1te4iceYJRHM1CIHVoypNw6zx71jF+jIkMEWn9jjccf9uJplpTh+JiwVmcqZzbUOI7x67h4h2kmL+w7gA3P4Zuc9vb8XeA64NJGwHgKyqWGLsMX+8jPoreSPlgZyAlECBsUaRanmdKT8UfhLigWUEtKflJoeHJ0RtDWu3qprLU1Mfic5PGyW3tpSDlLds4vH6CVmWAZlsWm4SGWUIaBnoG/J1B2DbgMLvQTRquWkYjtpxAoX8/0wNBjU297/JvJzRivYRyRnS/+0KsEpVgvuMrBp7fPk8YWedmQhHU1DXRcil4bXZaFxs3p0TULkBztW3btj4YEvkE3KK4Oev1ZCca7XL6rxsjiPXr7fAXemR88qv1xr2TqWN16qzK3EkRXIGKLDrbQQ2n2Xn6VmfEqFqwL6sCiKg91QaeKYWmBB/+lXiGXrmSgDTY4Lcbo7+643xxLjydG/uvFvItCy1tve4bI94+xgnB/fXUf3Y+baqQi3boh/S4l2PfpArPvbc/OR2EAH3XJa6pd13BzahVhp4+OZvjw6LOY5x6fZ5z3b6MgO9NjHBrR1XC+FxgeicswZvEuWKG3CTo53qKUvl3RYlTop+uuDYgRxd24BLmmwOLC7EUhHJIlCdgi+IQxwzKfcaeF0W+v/2U0FWwo8Q5H/Y7FTGBM0RMnjckvzQeWj6cdXyTYTe2gTi5QKRY5VlV7DTLhluz7LoFVZLqteqG+NDt29tBu0qH18KDDiKrlYxN5m/ZV9prIZ2hRhq/Qur3OL4l7rEMaybiA4hiXG3x9vMTbQyVyfg94OQTR++N+bwF2EHrs6KWeK5nWy6kpdl/BBTkwihi3WSQwn2LPqKY8IBoTQyyPbURZes0OSOJYiSsgiZlEHHQbl2sllCIFp9en6dMia40AqmaLcXtnDKA+icIapaZdNXoORF/qXbKvRaeu/1OiHgLCvLppnpTrsp/goloMtD07pfx2WG0sm2DuDoFaRkjo64yYdy4NasBe5n3AEvLCaj67qaueuLrWt0gphKVApd77kI9nVXsl1CLLHYYd2wCoQJk1Z07Tk7OASn5JVKjbyvksZlm9NDXpy07hvMwTEu0pEnIWSowhZhbhWL5RzUFvoKFegBGNM/RA3EUWkRijQswGObw3Z6miVq9EFy8Xz3SAsG+tU0ayRQYJxn9W9mSAVOHFkuZTYmr41ksitQbJ/06tWCuSWnNfmB0ArK+iFDIqI3HOoz5Wswrbq0F1l82OqFKb4a8UfE4JjJioS8v0MX3Cz7OvGOS13bVYvjIv+xLbPtJvhPH2gD4sgivV/kq4Pq5bJI+SKtVbDThGZEg2B+tTResxmydNO2JjGROrvLlRiPbQcaj5GQEmXbKqjrXsIPdZN5jceFeXvT3vW9duzrXKagkYq421JAyxC8D/moVCAV2jrG4uPQCSHEdkUIL0uCGItzivtTclb1AJMtA4ByY7AO9VLcmshnshWlRMH8LQEzirM4lII47ke5ngG1M2O+IEMeBVBQUkpgT8iYQa41RBXXA22FRLfhsl+Pp785cRo+Z7SwMszqjxolAvcRLOt9lQxgWB/igkqv0JQip2Nm2WhLxsTZTnaqEaI0UhY9dfXgiZQdTpFeKSRp8I2jXqcaJrGQy0lgl3pvkNfa5yIS7NfMfnzZ2gKx3kytOfzZCvt3I6iGiMI/97xTMtAeNwdP5JZ8E6lhMQIdos3qzW0STfYFDQMP7V+2TZppSY6QVVOOhnF8zPRk4cuxG6u93MPNhkGNj5W68UHkxNPa6PxCgbu/RwYK81lj8kns6f+a1re+ndeI2d6W1zDf1Ib/T3faDmxrYCD2d9lpPQkPj5cl2OHHm52G68JjkSMPF33miWR908Ojq+Pkj8uAUcxCr377VnQjGT70cvbD0A6IVAonGK6w1sh20D9EogVswROU/ZKHWRnBYByorFTM4f59TnEdF1jwo4WXRSvLFsOXrGZ0SBNMMp4OOp/hQgpwzwtEzxVpyBvdQ/HXLjgWTk0MJhELYqF4uyenpJcMfA2UonCkv3VSRK6FYEVqWZGT7nFDQOOcrMnWeB+b7CzbpuXW8crESw9gzF+XGRvOGIQ6tJpSlqx3TozMXCeHjZ23JUd5PHPGT4xotB6nXBz8EdPSOb0jdMN801gsx9npj/GG8qMeWFzYfjwYeAgAGwfkvxHnz8BTiUNMptL8MkktdSPR86e+/MuTQLq3e5U03jusFX4aU/wr6pzv62v+lP3isqw1sc4HlZODaqBR8Hz3TgBgszDbMxePyLjyRPZqSXPV5YMT0zG0Crk9NsxiR1PO2WAxTW0DlLsCUpPLvcGzu8aAga15uTqf5LoJ7OFX/tZSQVRe6h6sUBOi49P4gVB+6AV1EEgwEofczAUwpjVGSjXiTjz1jSVeSpA1DDyDR9iVH+cffRzLBh2AsWx4snh5Vu8NxP/bZ+vzcC2mCWiV+1feckhwmgHRm5FicZAcgSjDeYM9M97L71wpH9+aNxAV8EMq/uVbZF9Y0NQz3E4sY30E26nf4txXd/msMrffYFSmNedfdpxAds5SH6Y3h/vvxxk3Uqm693WgXZH+OAXBYJN2r6fLMyDPfMmXwWn7nOmugqENWq/RTfW9AVl1GrZKITivhuDRjfzv2ugV1Z6mBq0RQMYcEvilY9LV0DCGaZniqkLWHj9ihscvlKe3919opSTUmitonKBVfODbAanmgMjuG8cOuO5fYHvbnZgCMX7uik5/s/+mmThBcidL48BEHVHSFVnBoosvhdbK+fCqjPhK50bSvRdpIaS2tleK4ULDADguAgBAaW3xeaO+rVualAh6iQcFKcRxErkAwKrm3hCQDqW9pxvKdHvWb5bXq4+ZOO38l+XrsBLdTZfGRQAF1j0f45IYeSdVxsQh83K4SxxcE5iuG7XPc5BO4V9cBUccurCkpzYUS0hSuMb9+XidbsQbw68jRsFSTRFFs1CtXz44+GvV2mCFOTgUUN++oD/r++3FthnxbNJHI85O/630wA+F9uoElHhC9oZhM43Wf21NUtS7ylgx04/TMyTucKmdY8jJU/yj2Cu4rmJNAS5+QmLUWy7c91Rx7ywYhneYa4Fix2/RAIrkw5QndivLeRhjjgnyHHeGjV3BYCRovOrb1UXuOOaK8K8jdL5bfjO+9eo6+4z0NWrCWjMo9UE+yS5qgxFNR2sR9BQ3E/Fpy0Eq+twa3Ak4+Q3F4Mxseima8xe2sLd1a1dbOrzhuz7R0MP0h5YeV6Ty7C7hSLMtm83kFiu0aaLotCaruvaR7/voYhyhd2KOvm5z3da948QcnCjxft1qC9M6Dv/jAm9luYOGuNxsDUgnQQHNkfveHL4QAXZAf7BpepSrnziUCGiXTNiWyeJygrLNrNyyZBmz8ZLJr2tazNhxtzvl0Dd+ST/6P19QTiE7Yd6J/DFy0UqU4zpdQAxAQ7+dDS5/CG19xibAKPrcSeHJNEsKXWCA1LJkgpuFu45Ni77gNZCeaf3/VErN8ZzlwKnQ8ntKWvFYfS0m/Zus+HE1XmTue3JAzBzsEN0RUPogjSu2hXMJI9gybyjAbTUnNqrRmJkPXhy/FgCv+e1VfUDEMjkyOsk9QPk6m28A7bUFV7sPF78xFHIWTCr/RafV+A3uwOmUFAT3zn72bv214k11XNQLkzejwYwk9f+PhSl0/q+VRc+XPQl8dZT8nqYrth6z97JPPSJUY3i7fwJxe2ZIyuXusAmIUAyXHY1LR4gK1S5IflPTzeSN6Hav/gXsquJbXY6AP/xGRp0CobEV1qDQGRKSkRg6lV487i1vxpJo+iYZIEwOznzuc9O5S5dqnKfsvqZveWeiBtiE1pT9Umz0AqCDPlgyF7k4f/kLO/gJbJCDD1Yss2opl4XAOcf89rycHv7NyIM65eEI+FVBRYjECZ7LPM250/KQ+z+pEHdSJejQNuyxv0brekK33SSOV/9CKk46QLGiPmB8yMBZPuqC24vPTWUMTvPLIWpFzD0LexEuImQYSA5KLfWf3xzUPXOhYC6+P+qtQDccRNFDCHHMMq5/3SeyMWBldakDhPQtpL8jhYhjpChdL0nJRY8TEe8+oYih73vUQLz0J8PbTxx9JDCUa+e3cQE95nz9pSwtTWFJfmAIjsnazcAppBEHPZ2Pl6XOPodMXbMafjBf/JBT9yf5jgvuAe+4mojiZfoTcw/zs6Mj6WVwQilat7MBQPFIMeNCNq8NHlH5urRW0NZ8wy7aqUEdE9nk9G3E1gpfP6QnVtk3TWstK42hHh5xWjIA/vLFz9yoTYgnhg1cjGOcfrexWhxw66j2Ys3C4vVmlDyiFlMnARzueNFk0AGFGVRnvKyVXj/3Q9kOs/On/jg2VSaKjxeX1RUDTQ/gp5mI/Yf3w3tthzFDN6BzeJKaEH+XbsxFpOEZ9nIUEdDlIbJtNjWVkTvKMS4D+kXGT7p7RSUFHFdXttsGzit7qiHwecy/R72H/DT+OVgKUfU8qhsD4N9V3Wc2c2Fb8sP8Ag0f2aiP/2bsZxOOKmElodQOXufDvXJd+ebjSX3OJqyB5zEl8kU/j5rglIl13urj8sqIBXtra3PtY1t4T15e5c76sgJOjf4juiUivCvFmsZSHhB0L3Dp5BKvrQFfiTcYIYaSUCmUkvan+UIi1KommTgXirbeH1TuvLhaz1Cfn5UO7MJln8/WBT07pNyV438lQ0RLADG+5+iSeocmWrWEaI3qGOfVZCsFtBhkix5ktifpEXJS3GOFQfsUGlEXV1nH84aqKUgNCy+mfBLRyuV8ZDxkAfUWo8P0EDexjVDATCTHO9/kvfSSLYAQr5PV/uLiLrEOwpi2uIcFDNCU1JHAzeKsEYG7m00H7ryCSuHhPRDavTiCGMpI/e7o8cpNLrFzDLsMV7j4azRWD4+fiixBqOfIgCozNeBdbivU2ltnNHfsfXcSv5PmviOyWvUSLEwb8WvtuC+zS/uL8kFZMQ1MOcNIUisrycBnZmQpqvNxu8iwK1PgBN2xyn1O3QWbvvckdOTRqB1qy1ce5VJ99AG/otzjfNBZtO2KsPw0c7TnoizHjdP77Ovsbsph8CuVipfWnlSGhlSxag6qAqMcKAp9wq1PiCj2CKyI1AK9aPDygiVCcvPpLzPJndWgQZ3IT6+LbwEjYGJYNqIITtW8MDEdAaflu8+jo66u9mjmG4VCayqTQGWaM+leak4PMbp7z5DqGZZlJXGLI5wHDnYS/ewaWIY3FVBR6xmDd7b/tX0JpQWUPjjR4tKPFygpLET4CazG5h4XKPl3paZW7uMcWmVxx4JiQp3iWn3YtedtUw6386iZ7mujb5f+bDMmkpch/e/5Pl8MGwrbAOKZwovJ/H41dpWUHIvuPWUCKkBXVWcEzWT0GXEyuF2JCI25oHo09+a2meCRy6Dsua3wuCfLEe4o6ol348+Q5JZYwO8S0GvXbKXAz6DLON27TvGNiZWVIOYO34xU2F2yn3JkcjKKUzmk4hViOw/GvyMd6jTP8CPxXjCv1XlKJ517sQZIYMLwwmOUuvLS66VTABxkOrzlnvMUzyxEOrWGjwNouSrcApa/d2EnFf32PsmrK4kbSWy39gXYrfX4kWXFrg5JZK2yYSH8Jz29bnWjH5RYAvVQiPkIkCzQ8bDEQ7ovRAqyf6Ot3h63zqOdX/ggkH4u3mqC8I8sNoKCyk+g4NAOMyVZje5DqfDK/ekItFZicNtNO2x63ftIO34G+cXCFD3NRSjGihIAWFcwXEUp7syEXT8OYwISki956Fcc6QnTvv3+bH/Qo+Fhr/cOLtaikTtpiGPGmvnK0PEsHPCtjy06RWnNGVLiYWxDT4MketE+VP3Go9Sr3d8sZ8Td76sQV2KHOTayb0bwvxO9w8keFQk4uBxFztZyeyXOUVlFvO9xUH0EOVIow31MQh9Uq/s4AGpytw/1nl87LPTuVS4s35lIZ4if5IVdIhFGFTi7XAMz/RUBlXTqNV5b80ZQLt36j38vc5SztEcrHEworlV1w8/UbQQxv7DZ7ZFOFIFZkIosKm+0kyXmohJE/0W0sr31n+d7AOUBp4FlEkDL6nXOjuunwfoePC4Sk4ze1HCDUwLkDVOxTtk0fafP48US1+V5resvlXaesJA+2rJRksohJ2bW7Q5TWCMYkgbUwm/5Vz/YRG2LdRK4s+d+uuEQw4SxHq+eX60v6S9lHqWOKEBGJzEI6WcUH8TMFhFDqwfeLMNS1sTP+W2qn4JobMQjeUkQOlQDdRjoGDrNc6xR5pnvy/WTUp42Xg2NqDtplHJwezq7PetTdKgVfNJoO0yGuXd66PEPkqNBe3c5jN0cf51gn8ze8JevC2Zjtzm8pKyZKZRYvxMDjQDgTrM0ZOEDBtswas6VQ7LaLduKbmSu8NaJWYj40+Hn4lHO2ZC8RX4o0Uz7vGn/P7mE6hhzvanSBFcdK5G+/H/F5u/1n8fnZtQy+WqeW/rbn8FwCgjXn0eIAK030szQOYZ2XThleIIeG7r3iipQrumbdMAn87oJMzfI6cuFL6TuMA2KkJX4lNA8/Ey4x8SY8RnG4tUM7SwY7r5s3yNmzDxr94X4kda6gURvSQCOQp/ylO/inrihgr+Ugj3ECoo22WFvAgUtT3Yufp6ZFh2zc7lt4fJ1EtPkTK/MdsZGWP8VwSG7fd/fjv6XImEkD42qdgCh84Ij2lSwjWxtsmQiljpLY27AF2FIB7utwf7NRm2hO5BCap3zJW15TjJc3HMJfp7SoPStsRSqrRDAEQdQmBo/x/Zr9Z2IdCNvGHTvPA+weG1TGT4/A7nK4NHR5DkDXBaru8mN4HtYLZVsbImRcv2LrhexEsIzErb7zazFtpzXPwqSBKvvtcWKo7hNR/fhojAzYaanNu/R8pqchDraCoFKb71uGjafeLcQHoevOQbehg2sZvlhycV+EC4xfO/IXBozOmpYpCAt4B6raRtBP+YeW2+wWgbBCOB/cmrAt2xeC2zAESEkEdzqKKNMYZxSR+hfjL/FJ6uWUucaBKPsM96fv9iq6A/tAL/6/7Z1NoPDVeN0BYupdWQLwIWlD3pwnApCekEGohfzZAU3Wv/IShehvjyASGdS9aB/ErhY4f/ux4JJ+SvY4lQNjdN8zTzUo1RUI3otRd8hzTZSnSOSJMqIrYakAqqLY/e8jofyjoiAAABDGJqp3ICUInwvlWHaDAAAAeOxDOPjK24GGhYM9Hg2ZFk5m6hOs5xWyopl9SCVMJn0CkEnesN/0KHbeOw7alDh2svCe1Oi/xl7+scd9ArjOK3gyIZIHnESiemJQ20mAyaET6RG4z+hB4NjmgcJni9LREb/hN4K+Y3GfPzIfoJ54BK34COJeNEH8jbTU6+apaMR2K6ZvMfDu+T8p8M7AoSLw4SARnEqm1+zxMAcEdgm4pprv3GgIz3COmAgyQRJ2k+hamtuo7zznfGpfZpUuvkzsrbusKzjNc11ZoAVmcFlfMOb9/BKGrozaq3lUrxwXK0FCK5DApldCxEjXpNOCQ5QYWQzdiVNyn+WFmIWj3fWhCXQOH8iqQzmq0N41vL6kRWKWck1QnvxVa5oSjAtJFDELUFFKKqwRY6jRDN1dfCGI+e53CeAS2qiHyn5A9ss95oKwbrKvpHG/oR9NY4PxqRcnsAxh41Icib6hUBJBD684JBVjGfZuKEwBMELkafD8rX2foB+ricFW+Z+H3QcQ2fx3WhYFbiSapKGUgoX2s1cEEYGQ9hsWgo4CXWWjmVcmBUPhqcv8zqtosYfLmTNddlhnti30jUQb72yOsFPKg7nBMy4c6rcbWtt1et3B2TGKFToNtRO3bp99kgn7kXXmKGo1ExOeald1qdUBqQBKh2YA6C8F3ozfFSQjbH38AAAA==" alt="Workboot Digital — We build it first. You decide after."></a>
     <a class="header-cta" href="#preview-form">Get a Free Preview</a>
+    <a class="header-access" href="https://workbootdigital.ca/preview/" target="_blank" rel="noopener">Preview Access</a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span aria-hidden="true"></span></button>
-    <nav class="main" id="primary-nav" aria-label="Main">
+    <nav class="main" id="primary-nav" aria-label="Site map">
+      <div class="sitemap-h">Site map</div>
+      <a href="#top">Home</a>
+      <a href="#loop-h">The five steps</a>
+      <a href="#be-seen">1 · Be seen</a>
+      <a href="#be-chosen">2 · Be chosen</a>
+      <a href="#be-booked">3 · Be booked</a>
+      <a href="#be-reviewed">4 · Be reviewed</a>
+      <a href="#be-hired-again">5 · Be hired again</a>
       <a href="#how">How it works</a>
       <a href="#services">Services &amp; prices</a>
+      <a href="#examples">Services &amp; examples</a>
       <a href="#compare">Why us</a>
       <a href="#faq">Questions</a>
+      <a href="#preview">Get my $0 preview + audit</a>
       <a href="tel:+14039091262" class="header-phone"><span class="tel-icon" aria-hidden="true">📞</span> 403-909-1262</a>
       <a href="/assets/workboot-customer-pricing.pdf" class="btn btn-outline" target="_blank" rel="noopener">Pricing</a>
       <a href="https://workbootdigital.ca/preview/" class="btn btn-access" target="_blank" rel="noopener">Preview Access</a>
@@ -261,26 +471,95 @@
       </div>
     </div>
   </div>
-  <section class="loop-sec" aria-labelledby="loop-h">
+  <section class="wb5-sec" aria-labelledby="loop-h">
     <div class="wrap">
-      <span class="stamp">Why it matters</span>
-      <h2 id="loop-h">Be seen. Be chosen. Be booked. Be reviewed. Be hired again.</h2>
-      <p class="sec-lede">This is the loop that keeps a local business growing. Each step feeds the next — and when the loop is turning, the phone keeps ringing.</p>
-      <div class="loop-steps">
-        <div class="loop-step"><div class="loop-tag">1 · Be seen</div><p>You show up on Google when nearby customers search for what you do — on the map, in the results, on their phone.</p><span class="loop-arrow" aria-hidden="true">→</span></div>
-        <div class="loop-step"><div class="loop-tag">2 · Be chosen</div><p>A fast, professional website and a strong Google profile make you the obvious pick over the business next to you.</p><span class="loop-arrow" aria-hidden="true">→</span></div>
-        <div class="loop-step"><div class="loop-tag">3 · Be booked</div><p>Clear ways to call, get a quote and book turn those searches into real jobs on your calendar.</p><span class="loop-arrow" aria-hidden="true">→</span></div>
-        <div class="loop-step"><div class="loop-tag">4 · Be reviewed</div><p>Happy customers leave reviews — and then you're seen again, higher up, by the next customer searching.</p><span class="loop-arrow" aria-hidden="true">→</span></div>
-        <div class="loop-step"><div class="loop-tag">5 · Be hired again</div><p>The customer who found you, booked you and reviewed you calls you first next time — and sends their neighbours your way. That's the step that takes the loop back to the start.</p></div>
+      <span class="wb5-tag">The Customer Loop — the five steps every successful local business runs on</span>
+      <h2 id="loop-h">Be seen<span style="color:#E85D0C">.</span> Be chosen<span style="color:#E85D0C">.</span> Be booked<span style="color:#E85D0C">.</span> Be reviewed<span style="color:#E85D0C">.</span> <span style="color:#0B6BCB">Be hired again<span style="color:#E85D0C">.</span></span></h2>
+      <p class="wb5-lede"><strong>Break one step, the phone slows down. Fix all five, it does the opposite.</strong><br>One good job helps win the next one — here’s the loop, and the numbers behind it.</p>
+      <div class="wb5-cards">
+      <article class="wb5-card" id="be-seen"><span class="wb5-kicker">Step 1</span><h3>Be seen.</h3><p class="wb5-punch">If Google can’t find you, neither can customers.</p><div class="wb5-facts"><div class="wb5-fact"><b>73%</b>of U.S. respondents started their most recent local business search on a phone</div><div class="wb5-why"><b>Why it matters</b>Make services, service areas, and contact details easy to find on mobile.</div></div><p class="wb5-source">BrightLocal, 2026</p><a class="wb5-deliver-link" href="/how-workboot-delivers/#deliver-be-seen" target="_blank" rel="noopener">How Workboot Digital delivers this step →</a></article>
+      <article class="wb5-card" id="be-chosen"><span class="wb5-kicker">Step 2</span><h3>Be chosen.</h3><p class="wb5-punch">Reviews open the door. Your website closes it.</p><div class="wb5-facts"><div class="wb5-fact"><b>72%</b>of U.S. local searchers looked at three businesses or fewer before deciding</div><div class="wb5-why"><b>Why it matters</b>Show what’s included, examples of your work, and recent reviews where customers compare options.</div></div><p class="wb5-source">BrightLocal, 2026</p><a class="wb5-deliver-link" href="/how-workboot-delivers/#deliver-be-chosen" target="_blank" rel="noopener">How Workboot Digital delivers this step →</a></article>
+      <article class="wb5-card" id="be-booked"><span class="wb5-kicker">Step 3</span><h3>Be booked.</h3><p class="wb5-punch">Long forms lose ready customers.</p><div class="wb5-facts"><div class="wb5-fact"><b>17%</b>of U.S. online shoppers surveyed had abandoned an order because checkout was too long or complicated</div><div class="wb5-why"><b>Why it matters</b>Keep checkout and booking forms short, and confirm what happens next.</div></div><p class="wb5-source">Baymard Institute</p><a class="wb5-deliver-link" href="/how-workboot-delivers/#deliver-be-booked" target="_blank" rel="noopener">How Workboot Digital delivers this step →</a></article>
+      <article class="wb5-card" id="be-reviewed"><span class="wb5-kicker">Step 4</span><h3>Be reviewed.</h3><p class="wb5-punch">Yesterday’s job sells tomorrow’s.</p><div class="wb5-facts"><div class="wb5-fact"><b>97%</b>of U.S. consumers surveyed read reviews for local businesses</div><div class="wb5-why"><b>Why it matters</b>Send a direct link after the job or delivery so customers can easily leave honest feedback.</div></div><p class="wb5-source">BrightLocal, 2026</p><a class="wb5-deliver-link" href="/how-workboot-delivers/#deliver-be-reviewed" target="_blank" rel="noopener">How Workboot Digital delivers this step →</a></article>
+      <article class="wb5-card" id="be-hired-again"><span class="wb5-kicker">Step 5</span><h3>Be hired again.</h3><p class="wb5-punch">One bad experience can end the loop.</p><div class="wb5-facts"><div class="wb5-fact"><b>52%</b>of consumers surveyed said they stopped using or buying from a brand after a bad product or service experience</div><div class="wb5-why"><b>Why it matters</b>Deliver what was promised, address problems promptly, and make it easy to book again.</div></div><p class="wb5-source">PwC, 2025</p><a class="wb5-deliver-link" href="/how-workboot-delivers/#deliver-be-hired-again" target="_blank" rel="noopener">How Workboot Digital delivers this step →</a></article>
       </div>
-      <p class="loop-cycle">And it feeds itself: <strong>more good reviews lift you higher on Google, which brings more bookings, which brings more reviews — and customers who hire you again.</strong> Break any one step and the whole loop slows down — that's why we build all five.</p>
-      <h3 class="loop-stats-h">The numbers behind getting found</h3>
-      <div class="stat-grid">
-        <div class="stat"><div class="big">76%</div><p>of people who search for something nearby visit a business within a day</p></div>
-        <div class="stat"><div class="big">70%+</div><p>of traffic to local service businesses is on a phone</p></div>
-        <div class="stat"><div class="big">53%</div><p>of mobile users leave a site that takes longer than 3 seconds to load</p></div>
-        <div class="stat"><div class="big">46%</div><p>of all Google searches have local intent</p></div>
+      <p class="wb5-loop">And it feeds itself: more reviews lift you higher, which brings more bookings, which brings more reviews. <em>Break one step, the loop slows down.</em></p>
+
+      <div class="wb5-map-panel">
+        <h3>The loop</h3>
+        <p class="sub">One good job feeds the next. Break one step, the loop slows down.</p>
+    <svg viewBox="0 0 760 560" role="img" aria-label="Five steps in a loop: Be seen, Be chosen, Be booked, Be reviewed, Be hired again">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path class="arrow" d="M0 0L10 5L0 10z"/>
+        </marker>
+      </defs>
+      <!-- connecting arcs (pentagon, centre 380,285, r 195) -->
+      <path class="arc" marker-end="url(#ah)" d="M470 118 A205 205 0 0 1 565 250"/>
+      <path class="arc" marker-end="url(#ah)" d="M565 330 A205 205 0 0 1 470 452"/>
+      <path class="arc" marker-end="url(#ah)" d="M400 482 A205 205 0 0 1 360 482"/>
+      <path class="arc" marker-end="url(#ah)" d="M290 452 A205 205 0 0 1 195 330"/>
+      <path class="arc" marker-end="url(#ah)" d="M195 250 A205 205 0 0 1 290 118"/>
+      <!-- centre -->
+      <text class="centre" x="380" y="272">The Customer</text>
+      <text class="centre" x="380" y="304">Loop</text>
+      <text class="centre-sub" x="380" y="330">every good job wins the next</text>
+      <!-- nodes -->
+      <g><circle class="node" cx="380" cy="90" r="64"/>
+        <text class="node-num" x="380" y="66">STEP 1</text>
+        <text class="node-name" x="380" y="94">Be seen</text>
+        <text class="node-sub" x="380" y="116">get found</text></g>
+      <g><circle class="node" cx="565" cy="225" r="64"/>
+        <text class="node-num" x="565" y="201">STEP 2</text>
+        <text class="node-name" x="565" y="229">Be chosen</text>
+        <text class="node-sub" x="565" y="251">win the shortlist</text></g>
+      <g><circle class="node" cx="495" cy="443" r="64"/>
+        <text class="node-num" x="495" y="419">STEP 3</text>
+        <text class="node-name" x="495" y="447">Be booked</text>
+        <text class="node-sub" x="495" y="469">easy yes</text></g>
+      <g><circle class="node" cx="265" cy="443" r="64"/>
+        <text class="node-num" x="265" y="419">STEP 4</text>
+        <text class="node-name" x="265" y="447">Be reviewed</text>
+        <text class="node-sub" x="265" y="469">proof it worked</text></g>
+      <g><circle class="node" cx="195" cy="225" r="64"/>
+        <text class="node-num" x="195" y="201">STEP 5</text>
+        <text class="node-name" x="195" y="229">Be hired</text>
+        <text class="node-name" x="195" y="254">again</text></g>
+    </svg>
+        <h3 style="margin-top:22px">The route map</h3>
+        <p class="sub">Follow each service across the loop. Every route lands on the steps it delivers.</p>
+    <div class="map" role="table" aria-label="Which steps each Workboot service delivers">
+      <div class="head" style="text-align:left">Service</div>
+      <div class="head">Seen</div><div class="head">Chosen</div><div class="head">Booked</div><div class="head">Reviewed</div><div class="head">Hired again</div>
+
+      <div class="svc">Free audit + $0 preview<small>finds the breaks</small></div>
+      <div class="route first"><span class="dot all"></span></div><div class="route"><span class="dot all"></span></div><div class="route"><span class="dot all"></span></div><div class="route"><span class="dot all"></span></div><div class="route last"><span class="dot all"></span></div>
+
+      <div class="svc">Google Profile<small>setup &amp; reboot</small></div>
+      <div class="route first"><span class="dot"></span></div><div class="route"><span class="dot"></span></div><div></div><div class="route first last"><span class="dot"></span></div><div></div>
+
+      <div class="svc">Website makeover / new site<small>mobile-first build</small></div>
+      <div class="route first"><span class="dot"></span></div><div class="route"><span class="dot"></span></div><div class="route last"><span class="dot"></span></div><div></div><div></div>
+
+      <div class="svc">Automations<small>texts, alerts, follow-ups</small></div>
+      <div></div><div></div><div class="route first"><span class="dot"></span></div><div class="route"><span class="dot"></span></div><div class="route last"><span class="dot"></span></div>
+
+      <div class="svc">Custom workflows<small>your repeat steps, automated</small></div>
+      <div></div><div></div><div class="route first"><span class="dot"></span></div><div class="route"><span class="dot"></span></div><div class="route last"><span class="dot"></span></div>
+
+      <div class="svc">Owner Dashboard<small>leads &amp; follow-ups in one place</small></div>
+      <div></div><div></div><div class="route first last"><span class="dot"></span></div><div></div><div class="route first last"><span class="dot"></span></div>
+
+      <div class="svc">Monthly Care<small>keeps it all current</small></div>
+      <div class="route first"><span class="dot all"></span></div><div class="route"><span class="dot all"></span></div><div class="route"><span class="dot all"></span></div><div class="route"><span class="dot all"></span></div><div class="route last"><span class="dot all"></span></div>
+    </div>
+    <div class="legend">
+      <span><span class="dot"></span>Delivers this step</span>
+      <span><span class="dot all"></span>Covers the whole loop</span>
+    </div>
+        <p class="wb5-note">Start anywhere &mdash; most businesses have one broken step. <em>The free audit finds it, the $0 preview shows the fix,</em> and every service after that keeps the loop turning.</p>
       </div>
+
     </div>
   </section>
   <section class="industries" aria-labelledby="ind-h">
@@ -327,7 +606,7 @@
     <div class="wrap">
       <span class="stamp">Services &amp; prices</span>
       <h2 id="svc-h">Straightforward pricing</h2>
-      <p class="sec-lede">One clear price. No half-upfront deposits, no surprises. Three rounds of changes included when you buy.</p>
+      <p class="sec-lede">One clear price. No half-upfront deposits, no surprises. Three rounds of changes included when you buy. Every service covers part of the loop — together they cover all five steps: be seen, be chosen, be booked, be reviewed, be hired again.</p>
       <p class="pricing-sheet"><a href="/assets/workboot-customer-pricing.pdf" target="_blank" rel="noopener">Download the full pricing sheet (PDF)</a></p>
       <div class="svc-layout">
         <div class="svc-list" role="tablist" aria-label="Services">
@@ -336,14 +615,181 @@
           <button class="svc-btn" role="tab" aria-selected="false" data-svc="2"><span class="sn">New Website</span><span class="sp">$799</span></button>
           <button class="svc-btn" role="tab" aria-selected="false" data-svc="3"><span class="sn">Google Business Profile</span><span class="sp">$99</span></button>
           <button class="svc-btn" role="tab" aria-selected="false" data-svc="4"><span class="sn">Automations</span><span class="sp">$99.99</span></button>
+          <button class="svc-btn" role="tab" aria-selected="false" data-svc="5"><span class="sn">Custom Workflows</span><span class="sp">$149.99</span></button>
+          <button class="svc-btn" role="tab" aria-selected="false" data-svc="6"><span class="sn">Owner Dashboard</span><span class="sp">Quoted</span></button>
+          <button class="svc-btn" role="tab" aria-selected="false" data-svc="7"><span class="sn">Monthly Care</span><span class="sp">$79.99/mo</span></button>
         </div>
         <div class="svc-panel" role="tabpanel">
           <h3 id="svc-name">$0 Website Preview</h3>
           <div class="svc-price" id="svc-price">$0 <small>to look — always</small></div>
+          <div class="svc-steps" id="svc-steps" aria-label="Loop steps this service covers"></div>
           <p class="desc" id="svc-desc">We build a preview of your new website first, for $0. You decide if it is worth paying for — nothing goes live without your approval.</p>
           <ul id="svc-list"><li>Real preview, not a mockup</li><li>Free online presence audit included</li><li>No obligation — walk away if it's not for you</li></ul>
           <div class="svc-actions"><a class="btn btn-orange" href="#preview">Get started</a><a class="btn btn-outline" href="tel:+14039091262">Call 403-909-1262</a></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ex-sec" id="examples" aria-labelledby="ex-h">
+    <div class="wrap">
+      <span class="ex-tag">Services &amp; examples</span>
+      <h2 id="ex-h">See the system working</h2>
+      <p class="ex-lede">Meet <strong>Peak &amp; Coat</strong> — a fictional Calgary plumbing &amp; heating company we built as a sample, so you can press the buttons and watch the loop run before you commit to anything. <span class="ex-badge">Sample business</span></p>
+
+      <h3 class="ex-h">Steps 1–2 · Be seen, then be chosen</h3>
+      <p class="ex-sub">A customer searches on their phone. Peak &amp; Coat shows up first with a complete profile — then the rating, reviews and clear services make them the obvious pick of the three businesses compared.</p>
+      <div class="ex-grid2">
+        <div class="ex-search" aria-label="Mock Google search results">
+          <div class="ex-searchbar">🔍 plumber near me — Calgary</div>
+          <div class="ex-result ex-top"><b>Peak &amp; Coat Plumbing &amp; Heating</b> <span class="ex-badge">Sample</span><br>
+            <span class="ex-stars">★★★★★</span> <b>4.9</b> (214 reviews) · Plumbing &amp; heating · Open 24 hours<br>
+            Water heaters · Drain clearing · Furnace tune-ups — book online in 60 seconds</div>
+          <div class="ex-result"><b>Competitor A</b><br><span class="ex-stars">★★★★☆</span> 4.1 (37 reviews) · Hours may vary</div>
+          <div class="ex-result"><b>Competitor B</b><br><span class="ex-stars">★★★☆☆</span> 3.6 (12 reviews) · No website listed</div>
+          <p style="color:#3D5A6E;font-weight:600;margin:0">Found first because the profile is complete: right categories, services, service area, hours and fresh photos. <em>Sample listing for illustration.</em></p>
+        </div>
+        <div class="ex-listing" aria-label="Mock highlighted listing">
+          <span class="ex-badge">Sample listing</span>
+          <h4>Peak &amp; Coat</h4>
+          <p><span class="ex-stars">★★★★★</span> 4.9 · 214 reviews <span class="ex-badge">Sample</span></p>
+          <p>Real photos of real work, what’s included, honest pricing signals and reviews up front — everything a customer comparing three businesses needs to choose you.</p>
+          <div class="ex-chips"><span>Water heaters</span><span>Drain clearing</span><span>Furnace tune-ups</span><span>Calgary &amp; area</span></div>
+          <p style="margin:0"><a class="ex-btn" href="#ex-booking">Book online →</a> <a class="ex-btn ex-ghost" href="tel:+14039091262">Call</a></p>
+        </div>
+      </div>
+
+      <h3 class="ex-h">Automation theatre · Press play</h3>
+      <p class="ex-sub">Five automations, played start to finish — what the customer sees on the left, what the owner sees on the right. All messages are mock examples. <span class="ex-badge">Mock</span></p>
+      <div id="ex-autos"></div>
+
+      <h3 class="ex-h" id="ex-booking">Step 3 · Be booked · Try it yourself</h3>
+      <p class="ex-sub">Book a mock job with Peak &amp; Coat. Short form, clear confirmation — and watch the owner alert land at the same moment. <span class="ex-badge">Mock — nothing is sent or stored</span></p>
+      <div class="ex-panel ex-book">
+        <div class="ex-grid2">
+          <div>
+            <label>Service
+              <select id="ex-bk-service">
+                <option>Water heater repair</option><option>Drain clearing</option>
+                <option>Furnace tune-up</option><option>Bathroom rough-in quote visit</option>
+              </select></label>
+            <label>Your name <input id="ex-bk-name" type="text" placeholder="e.g. Sarah M." autocomplete="off"></label>
+            <label>Mobile number <input id="ex-bk-phone" type="tel" placeholder="403-555-0100" autocomplete="off"></label>
+          </div>
+          <div>
+            <label>Pick a day</label>
+            <div class="ex-slots" id="ex-bk-days">
+              <button type="button" class="ex-slot" aria-pressed="true">Tue</button>
+              <button type="button" class="ex-slot" aria-pressed="false">Wed</button>
+              <button type="button" class="ex-slot" aria-pressed="false">Thu</button>
+              <button type="button" class="ex-slot" aria-pressed="false">Fri</button>
+            </div>
+            <label>Pick a time</label>
+            <div class="ex-slots" id="ex-bk-times">
+              <button type="button" class="ex-slot" aria-pressed="true">8:00 AM</button>
+              <button type="button" class="ex-slot" aria-pressed="false">10:30 AM</button>
+              <button type="button" class="ex-slot" aria-pressed="false">1:30 PM</button>
+              <button type="button" class="ex-slot" aria-pressed="false">3:00 PM</button>
+            </div>
+            <button type="button" class="ex-btn" id="ex-bk-submit">Book my mock job →</button>
+          </div>
+        </div>
+        <div class="ex-phones ex-result-panels" id="ex-bk-results" aria-live="polite">
+          <div class="ex-phone"><h5>Customer experience</h5><div id="ex-bk-customer"></div></div>
+          <div class="ex-phone ex-owner"><h5>Owner experience</h5><div id="ex-bk-owner"></div></div>
+        </div>
+      </div>
+
+      <h3 class="ex-h">Owner dashboard · Mock data</h3>
+      <p class="ex-sub"><strong>Your whole week, one screen.</strong> No spreadsheets, no sticky notes on the dash. Jobs, leads, quotes waiting on follow-up, reviews and repeat customers due — the loop, made visible.</p>
+      <div class="ex-dash">
+        <div class="ex-dash-head">
+          <div><h4>Peak &amp; Coat — Owner Dashboard</h4><p>Tuesday · Sample data for illustration</p></div>
+          <span class="ex-badge">Mock</span>
+        </div>
+        <div class="ex-stats">
+          <div class="ex-stat"><b>6</b><span>Jobs today</span><small>▲ 2 booked online overnight</small></div>
+          <div class="ex-stat"><b>3</b><span>New leads</span><small>1 from missed-call text-back</small></div>
+          <div class="ex-stat"><b>4</b><span>Quotes awaiting reply</span><small>Follow-ups sending automatically</small></div>
+          <div class="ex-stat"><b>12</b><span>Repeat customers due</span><small>Reminders queued for spring</small></div>
+        </div>
+        <h4 style="font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:24px;text-transform:uppercase;color:#10222E;margin:0 0 4px">Today's jobs</h4>
+        <div class="ex-job"><div><b>8:00 AM</b> · Sarah M. — Water heater<br><small>Booked online · Reminder confirmed ✓</small></div><span class="ex-pill">Confirmed</span></div>
+        <div class="ex-job"><div><b>10:30 AM</b> · Devon K. — Drain clearing<br><small>Missed-call text-back lead</small></div><span class="ex-pill ex-hot">On the way</span></div>
+        <div class="ex-job"><div><b>1:30 PM</b> · Priya S. — Furnace tune-up<br><small>Repeat customer · Annual reminder</small></div><span class="ex-pill">Awaiting reply</span></div>
+        <div class="ex-job"><div><b>3:00 PM</b> · Quote visit — Bathroom rough-in<br><small>Quote follow-up scheduled Day 2 / Day 5</small></div><span class="ex-pill ex-hot">Quote</span></div>
+        <h4 style="font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:24px;text-transform:uppercase;color:#10222E;margin:20px 0 4px">Reviews this month <span class="ex-badge">Sample</span></h4>
+        <p style="color:#3D5A6E;font-weight:600;margin:0"><span class="ex-stars">★★★★★</span> <b style="color:#10222E">4.9 average · 18 new reviews</b><br>
+        Latest: “Booked at 7 AM, hot water by lunch.” — Sarah M.</p>
+        <div class="ex-bars" aria-hidden="true">
+          <div style="height:35%"></div><div style="height:50%"></div><div style="height:45%"></div><div style="height:70%"></div><div style="height:100%"></div>
+        </div>
+        <div class="ex-barlabels"><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span></div>
+        <p style="color:#3D5A6E;font-weight:600">Review requests went out automatically after every completed job.</p>
+      </div>
+
+      <h3 class="ex-h">The old way / The Workboot way</h3>
+      <div class="ex-compare">
+        <div class="ex-panel ex-old"><h4>The old way</h4><ul>
+          <li>Website nobody can read on a phone, last updated years ago</li>
+          <li>“Call for pricing” — so they call the next company instead</li>
+          <li>Missed call on a job = lead gone to a competitor</li>
+          <li>Quotes sent, then forgotten in an inbox</li>
+          <li>Great work, three reviews, invisible on Google</li>
+          <li>Repeat customers only if they remember your name</li>
+        </ul></div>
+        <div class="ex-panel ex-new"><h4>The Workboot way</h4><ul>
+          <li>Mobile-first site + complete Google Profile — found first</li>
+          <li>Clear services, honest pricing signals, book in 60 seconds</li>
+          <li>Missed calls text back instantly and become leads</li>
+          <li>Polite automatic follow-ups until the quote gets an answer</li>
+          <li>Timed review requests after every job, replies prompted</li>
+          <li>Service reminders bring customers back on schedule</li>
+        </ul></div>
+      </div>
+
+      <h3 class="ex-h">Which Workboot service powers which step</h3>
+      <div class="ex-svcs">
+        <div class="ex-svc"><h4>Free audit + $0 preview</h4><p>Finds the breaks before you spend</p><div class="ex-chips"><span class="ex-all">↻ All five steps</span></div></div>
+        <div class="ex-svc"><h4>Google Profile setup</h4><p>Seen, chosen, reviewed</p><div class="ex-chips"><span>Step 1 · Seen</span><span>Step 2 · Chosen</span><span>Step 4 · Reviewed</span></div></div>
+        <div class="ex-svc"><h4>Website / makeover</h4><p>Seen, chosen, booked</p><div class="ex-chips"><span>Step 1 · Seen</span><span>Step 2 · Chosen</span><span>Step 3 · Booked</span></div></div>
+        <div class="ex-svc"><h4>Automations</h4><p>Booking, text-back, reminders, reviews</p><div class="ex-chips"><span>Step 3 · Booked</span><span>Step 4 · Reviewed</span><span>Step 5 · Hired again</span></div></div>
+        <div class="ex-svc"><h4>Custom workflows &amp; automations</h4><p>Quote follow-up, rebooking, referrals</p><div class="ex-chips"><span>Step 3 · Booked</span><span>Step 4 · Reviewed</span><span>Step 5 · Hired again</span></div></div>
+        <div class="ex-svc"><h4>Owner dashboard</h4><p>Jobs, leads, quotes, repeat customers</p><div class="ex-chips"><span>Step 3 · Booked</span><span>Step 5 · Hired again</span></div></div>
+        <div class="ex-svc"><h4>Monthly Care</h4><p>Keeps all five turning</p><div class="ex-chips"><span class="ex-all">↻ All five steps</span></div></div>
+      </div>
+
+      <h3 class="ex-h">Straight answers</h3>
+      <p class="ex-sub"><strong>Questions owners ask</strong></p>
+      <div class="ex-faq">
+        <details><summary>Is this a real business?</summary>
+          <p>No — it's a fictional sample built by Workboot Digital so you can see the whole system working before you commit to anything. Your $0 preview is built around your real business, services, photos and reviews.</p></details>
+        <details><summary>Do I need to be “techy” to run this?</summary>
+          <p>No. The automations run themselves — texts, reminders and review requests go out on schedule. You get one simple dashboard and alerts on your phone, and we set everything up for you.</p></details>
+        <details><summary>What if I already have a website?</summary>
+          <p>That's what the Website Makeover is for — we rebuild what you have into a fast, mobile-first site with booking built in, keeping your content, photos and domain. Three rounds of changes are included when you buy.</p></details>
+        <details><summary>What does the $0 preview include?</summary>
+          <p>A real preview of your new site built around your trade, plus a free online-presence audit of your website, Google listing, socials and reviews across all five steps. No deposit, no obligation — nothing goes live without your approval.</p></details>
+        <details><summary>Which areas do you serve?</summary>
+          <p>Calgary, Airdrie, Cochrane, Chestermere, Okotoks, Strathmore, Red Deer, Brooks and surrounding areas. Call or text 403-909-1262, or email hello@workbootdigital.ca.</p></details>
+      </div>
+
+      <div class="ex-cta">
+        <p style="margin:0;font-weight:700;color:#FF8A1E">Workboot Digital · Growing your online footprint one step at a time</p>
+        <h3>See your business running this loop.</h3>
+        <p>Free online-presence audit + a $0 preview built around your trade — no obligation. Break one step, the phone slows down. Fix all five, it does the opposite.</p>
+        <div class="ex-grid2">
+          <div class="ex-path"><h4>1 · Try the sample trade</h4>
+            <p>Book a mock job with Peak &amp; Coat, play the automations, poke the dashboard. That's the experience your customers would get.</p>
+            <a class="ex-btn" href="#ex-booking">Book the sample job</a></div>
+          <div class="ex-path"><h4>2 · Get your $0 preview</h4>
+            <p>Call or text 403-909-1262 anytime, or email hello@workbootdigital.ca. Tell us your trade and town — we build the preview, you judge it.</p>
+            <a class="ex-btn" href="tel:+14039091262">Call / text 403-909-1262</a>
+            <a class="ex-btn ex-ghost" href="mailto:hello@workbootdigital.ca">Email Workboot</a></div>
+        </div>
+        <p class="ex-disclaimer">workbootdigital.ca · Calgary &amp; area<br>
+        Preview of a Preview — a fictional sample trade site by Workboot Digital. The business, reviews, ratings, prices, bookings and dashboard figures on this page are mock examples, not real results. Nothing here is live on workbootdigital.ca, and no form on this page sends or stores anything.<br>
+        Be seen. Be chosen. Be booked. Be reviewed. Be hired again. · 403-909-1262 · hello@workbootdigital.ca · workbootdigital.ca</p>
       </div>
     </div>
   </section>
@@ -418,7 +864,7 @@
       <div class="cta-band">
         <div>
           <h2>Get your $0 preview</h2>
-          <p>Tell us about your business and we'll build a real preview of your new site — free, no obligation. Nothing goes live without your approval. The button opens your email app, addressed to us, with your answers filled in.</p>
+          <p>Tell us about your business and we'll build a real preview of your new site — free, no obligation. Nothing goes live without your approval. Hit the button and your details save securely — we get them right away and start your free audit and $0 preview.</p>
           <p class="phone-line">Prefer to talk? <a href="tel:+14039091262">Call or text 403-909-1262</a></p>
           <div class="areas" aria-label="Areas served"><span>Calgary</span><span>Airdrie</span><span>Cochrane</span><span>Okotoks</span><span>Chestermere</span><span>Strathmore</span></div>
         </div>
@@ -427,9 +873,10 @@
           <label for="pf-business">Business name<span class="req-mark" aria-hidden="true">*</span><input id="pf-business" name="business" type="text" autocomplete="organization" required></label>
           <label for="pf-phone">Phone<span class="req-mark" aria-hidden="true">*</span><input id="pf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
           <label for="pf-email">Email<span class="req-mark" aria-hidden="true">*</span><input id="pf-email" name="email" type="email" inputmode="email" autocomplete="email" required></label>
-          <label for="pf-service">What do you need?<select id="pf-service" name="service"><option>$0 Website Preview</option><option>Website Makeover</option><option>New Website</option><option>Google Business Profile</option><option>Automations</option></select></label>
+          <label for="pf-service">What do you need?<select id="pf-service" name="service"><option>$0 Website Preview</option><option>Website Makeover</option><option>New Website</option><option>Google Business Profile</option><option>Automations</option><option>Custom Workflows</option><option>Owner Dashboard</option><option>Monthly Care</option></select></label>
           <label for="pf-notes">Anything else?<textarea id="pf-notes" name="notes" rows="3" placeholder="Services, service area, photos you have…"></textarea></label>
-          <button type="submit" class="btn btn-orange">Get my $0 preview →</button>
+          <label aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px">Company website<input id="pf-company-website" name="company_website" type="text" tabindex="-1" autocomplete="off"></label>
+          <button type="submit" class="btn btn-orange" id="pf-submit">Get my $0 preview →</button>
           <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -451,6 +898,7 @@
   </div>
   <div class="wrap"><p style="margin-top:20px">© 2026 Workboot Digital · Calgary, Alberta · <a href="https://workbootdigital.ca/">workbootdigital.ca</a></p></div>
 </footer>
+<a class="audit-pill" href="#preview"><span class="pill-dot" aria-hidden="true"></span><span>Get your $0 Preview and Audit Now</span></a>
 <a class="preview-pill" href="https://workbootdigital.ca/preview/" target="_blank" rel="noopener"><span class="pill-dot" aria-hidden="true"></span><span>Preview Access</span><span class="pill-sub">— Got a PIN? View your preview</span></a>
 <script>
 (function () {
@@ -462,6 +910,18 @@
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     });
+    document.addEventListener('click', function (e) {
+      if (nav.classList.contains('open') && !nav.contains(e.target) && !toggle.contains(e.target)) {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
     nav.addEventListener('click', function (e) {
       if (e.target.tagName === 'A' && nav.classList.contains('open')) {
         nav.classList.remove('open');
@@ -470,27 +930,34 @@
     });
   }
   var SERVICES = [
-    { name: '$0 Website Preview', price: '$0', note: 'to look — always', desc: 'We build a preview of your new website first, for $0. You decide if it is worth paying for — nothing goes live without your approval.', bullets: ['Real preview, not a mockup', 'Free online presence audit included', "No obligation — walk away if it's not for you"] },
-    { name: 'Website Makeover', price: '$399', note: 'one-time', desc: 'A fresh rebuild of your existing website, from $399. Same content, modern design that works on phones.', bullets: ['Rebuild of your current site', 'Mobile-first redesign', '3 rounds of changes included'] },
-    { name: 'New Website', price: '$799', note: 'one-time', desc: 'A brand-new website, from $799. Built from scratch around your services and service area.', bullets: ['New site from scratch', 'Copy + structure included', '3 rounds of changes included'] },
-    { name: 'Google Business Profile', price: '$99', note: 'one-time', desc: 'A better Google Business Profile, from $99. Get found when nearby customers search.', bullets: ['Profile setup + optimisation', 'Photos, hours, services', 'Review strategy'] },
-    { name: 'Automations', price: '$99.99', note: 'per automation', desc: 'Automations for your business, from $99.99. Miss fewer calls, follow up faster.', bullets: ['Missed-call text-back', 'Quote follow-up', 'Review requests'] }
+    { name: '$0 Website Preview', price: '$0', note: 'to look — always', steps: ['All five steps'], desc: 'We build a preview of your new website first, for $0, with a free online-presence audit that checks all five steps — seen, chosen, booked, reviewed, hired again — and shows you exactly where your loop is broken. You decide if it is worth paying for; nothing goes live without your approval.', bullets: ['Real preview, not a mockup', 'Free audit of all five steps included', "No obligation — walk away if it's not for you"] },
+    { name: 'Website Makeover', price: '$399', note: 'one-time', steps: ['Be seen','Be chosen','Be booked'], desc: 'A fresh rebuild of your existing website, from $399. Fast and mobile-first so phone searches find you (seen), real work photos and proof up front so you win the shortlist (chosen), and tap-to-call plus a short quote form so saying yes is easy (booked).', bullets: ['Rebuild of your current site, mobile-first', 'Services, service areas and reviews up front', 'Tap-to-call + short quote form on every page', '3 rounds of changes included'] },
+    { name: 'New Website', price: '$799', note: 'one-time', steps: ['Be seen','Be chosen','Be booked'], desc: 'A brand-new website, from $799, built from scratch around your services and service area — structured so Google matches you to the right searches (seen), laid out to beat the other two businesses customers compare (chosen), with booking built in from day one (booked).', bullets: ['New site from scratch, copy + structure included', 'Service and town pages that match real searches', 'Booking and quote tools built in', '3 rounds of changes included'] },
+    { name: 'Google Business Profile', price: '$99', note: 'one-time', steps: ['Be seen','Be chosen','Be reviewed'], desc: 'A better Google Business Profile, from $99. Correct categories, services, areas, hours and photos so you show up on the map and in results (seen), complete details and fresh photos where customers compare (chosen), and a review setup that keeps fresh proof coming in (reviewed).', bullets: ['Profile setup or reboot + optimisation', 'Photos, hours, services, service area', 'Review link and reply strategy'] },
+    { name: 'Automations', price: '$99.99', note: 'per automation', steps: ['Be booked','Be reviewed','Be hired again'], desc: 'Automations for your business, from $99.99. Missed-call text-backs and instant lead alerts so no enquiry sits unanswered (booked), review requests sent right after the job (reviewed), and reminders that bring past customers back (hired again).', bullets: ['Missed-call text-back + instant lead alerts', 'Quote follow-ups and booking reminders', 'Review requests after every job', 'Rebooking and seasonal reminders'] },
+    { name: 'Custom Workflows', price: '$149.99', note: 'from, one-time', steps: ['Be booked','Be reviewed','Be hired again'], desc: 'Custom workflows and automations, from $149.99 — the follow-up steps your business repeats, automated end to end: confirmations and reminders that lock in the booking (booked), feedback and review prompts after delivery (reviewed), and check-ins that turn one job into the next (hired again).', bullets: ['Automatic quote follow-ups', 'Booking confirmations and reminders', 'Review requests and feedback prompts', 'Past-customer check-ins and rebooking prompts'] },
+    { name: 'Owner Dashboard', price: 'Quoted', note: 'ask for a quote', steps: ['Be booked','Be hired again'], desc: 'Your leads, quotes and customers in one place, so every enquiry gets answered and followed up (booked) and no past customer is forgotten when the next job comes around (hired again). Problems get handled before they cost you the relationship.', bullets: ['Leads and quotes tracked in one place', 'Follow-up reminders — nothing falls through the cracks', 'Customer history at a glance'] },
+    { name: 'Monthly Care', price: '$79.99', note: 'per month, optional', steps: ['All five steps'], desc: 'Optional monthly care that keeps the whole loop turning: profile and site kept current so you stay found (seen) and chosen, forms and automations checked so bookings keep flowing (booked), reviews answered and kept fresh (reviewed), and past customers kept warm (hired again).', bullets: ['Google Profile and website updates handled', 'Reviews answered, photos kept fresh', 'Automations monitored and adjusted', 'Cancel anytime — no locked contracts'] }
   ];
   var btns = Array.prototype.slice.call(document.querySelectorAll('.svc-btn'));
   var elName = document.getElementById('svc-name');
   var elPrice = document.getElementById('svc-price');
   var elDesc = document.getElementById('svc-desc');
   var elList = document.getElementById('svc-list');
+  var elSteps = document.getElementById('svc-steps');
   function selectSvc(i) {
     var s = SERVICES[i];
     elName.textContent = s.name;
     elPrice.innerHTML = s.price + ' <small>' + s.note + '</small>';
     elDesc.textContent = s.desc;
+    elSteps.innerHTML = '';
+    (s.steps || []).forEach(function (st) { var c = document.createElement('span'); c.textContent = st; if (st === 'All five steps') c.className = 'all'; elSteps.appendChild(c); });
     elList.innerHTML = '';
     s.bullets.forEach(function (b) { var li = document.createElement('li'); li.textContent = b; elList.appendChild(li); });
     btns.forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
   }
   btns.forEach(function (b, i) { b.addEventListener('click', function () { selectSvc(i); }); });
+  selectSvc(0);
   var form = document.getElementById('preview-form');
   var msg = document.getElementById('form-msg');
   if (form) {
@@ -503,24 +970,160 @@
         return;
       }
       var d = new FormData(form);
-      var lines = [
-        'Name: ' + (d.get('name') || ''),
-        'Business: ' + (d.get('business') || ''),
-        'Phone: ' + (d.get('phone') || ''),
-        'Email: ' + (d.get('email') || ''),
-        'What I need: ' + (d.get('service') || ''),
-        '',
-        'Anything else:',
-        (d.get('notes') || '—')
-      ];
-      var subject = encodeURIComponent('$0 preview request — ' + (d.get('business') || ''));
-      var body = encodeURIComponent(lines.join('\n'));
-      msg.className = 'form-msg ok';
-      msg.textContent = 'Opening your email app — just hit send and we’ll build your $0 preview.';
-      window.location.href = 'mailto:hello@workbootdigital.ca?subject=' + subject + '&body=' + body;
+      var payload = {
+        name: d.get('name') || '',
+        business: d.get('business') || '',
+        phone: d.get('phone') || '',
+        email: d.get('email') || '',
+        service: d.get('service') || '',
+        notes: d.get('notes') || '',
+        company_website: d.get('company_website') || '',
+        page: window.location.href,
+        ts: new Date().toISOString()
+      };
+      // Safety net only: keep a local copy in this browser in case the
+      // save request fails. The Worker endpoint below is the real save.
+      try { window.localStorage.setItem('workboot-last-lead-backup', JSON.stringify(payload)); } catch (e) {}
+      var btn = document.getElementById('pf-submit');
+      if (btn) btn.disabled = true;
+      msg.className = 'form-msg';
+      msg.textContent = 'Saving…';
+      fetch('https://preview-log.workbootdigital.ca/lead', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          if (!res.ok || !data.ok) throw new Error(data.error || 'save failed');
+          msg.className = 'form-msg ok';
+          msg.textContent = 'Saved — we’ve got it. We’ll build your $0 preview and be in touch.';
+          form.reset();
+          if (btn) btn.disabled = false;
+        });
+      }).catch(function () {
+        if (btn) btn.disabled = false;
+        msg.className = 'form-msg err';
+        msg.textContent = 'Sorry — that didn’t save. Your entries are still here; try again, or call/text 403-909-1262 and we’ll take it from there.';
+      });
     });
   }
 })();
 </script>
+
+<script>
+(function () {
+  var AUTOS = [
+    { title: 'Missed-call text-back', steps: [
+      ['customer','On a job, the owner misses a call','📞 Calling Peak & Coat… no answer'],
+      ['customer','Text arrives 30 seconds later','Sorry we missed your call — this is Peak & Coat. What can we help with? Reply here and we’ll get you booked.'],
+      ['customer','Customer replies','Water heater is leaking. Can someone come today?'],
+      ['owner','Owner alert','💬 New lead from missed-call text-back: water heater leak, wants today. Reply in one tap.'],
+      ['owner','Result','Lead saved instead of lost to the next company on Google. ✓']
+    ]},
+    { title: 'Instant lead alert + quote follow-up', steps: [
+      ['customer','Quote request sent from the website','Bathroom rough-in — please send a quote.'],
+      ['owner','Instant alert, same minute','🔔 New quote request: bathroom rough-in. Name, number and job details attached.'],
+      ['customer','Quote sent, then Day 2 follow-up','Hi Devon, just checking you got the rough-in quote. Any questions? — Peak & Coat'],
+      ['customer','Day 5 follow-up','Still thinking it over? We can hold a spot next week if that helps.'],
+      ['owner','Result','Quote answered on Day 5 — no chasing, no forgotten inbox. ✓']
+    ]},
+    { title: 'Booking confirmation + reminder', steps: [
+      ['customer','Booked online in 60 seconds','✓ Booked: Furnace tune-up, Tuesday 1:30 PM. We’ll text a reminder before we come.'],
+      ['owner','Owner alert','📅 New online booking: Priya S., furnace tune-up, Tue 1:30 PM. Added to today’s jobs.'],
+      ['customer','Reminder the day before','Reminder: Peak & Coat tomorrow at 1:30 PM. Reply C to confirm or R to reschedule.'],
+      ['customer','Customer confirms','C'],
+      ['owner','Result','Confirmed ✓ — fewer no-shows, no phone tag.']
+    ]},
+    { title: 'Review request after the job', steps: [
+      ['owner','Job marked complete','✅ Water heater job complete — Sarah M.'],
+      ['customer','Text an hour later, while she’s happiest','Thanks Sarah! Hot water back on. If we earned it, a quick Google review helps neighbours find us: [review link]'],
+      ['customer','Review posted','★★★★★ “Booked at 7 AM, hot water by lunch.”'],
+      ['owner','Owner prompted to reply','⭐ New 5-star review from Sarah M. Suggested reply ready — tap to post.'],
+      ['owner','Result','Fresh proof on Google, lifting the next search. ✓']
+    ]},
+    { title: 'Rebooking / seasonal reminder', steps: [
+      ['owner','Reminder queued automatically','🌱 12 repeat customers due for spring tune-ups — reminders queued.'],
+      ['customer','Seasonal text goes out','Hi Priya, it’s Peak & Coat — your annual furnace tune-up is due. Book your usual spot here: [booking link]'],
+      ['customer','Customer rebooks','Booked for Tuesday 1:30 PM ✓'],
+      ['owner','Owner alert','📅 Repeat booking: Priya S., annual tune-up. No ad spend, no search — she came straight back.'],
+      ['owner','Result','Hired again — the loop closes and restarts. ✓']
+    ]}
+  ];
+  var wrap = document.getElementById('ex-autos');
+  if (!wrap) return;
+  AUTOS.forEach(function (auto, ai) {
+    var panel = document.createElement('div');
+    panel.className = 'ex-panel ex-auto';
+    panel.innerHTML =
+      '<div class="ex-auto-head"><h4>' + auto.title + ' <span class="ex-badge">Mock</span></h4>' +
+      '<button type="button" class="ex-btn ex-play">▶ <span class="ex-press">Press play</span></button></div>' +
+      '<div class="ex-phones">' +
+      '<div class="ex-phone"><h5>Customer experience</h5><div class="ex-feed-c"></div></div>' +
+      '<div class="ex-phone ex-owner"><h5>Owner experience</h5><div class="ex-feed-o"></div></div></div>' +
+      '<div class="ex-progress" aria-hidden="true"><i></i></div>';
+    wrap.appendChild(panel);
+    var btn = panel.querySelector('.ex-play');
+    var bar = panel.querySelector('.ex-progress i');
+    var feeds = { customer: panel.querySelector('.ex-feed-c'), owner: panel.querySelector('.ex-feed-o') };
+    var timers = [];
+    btn.addEventListener('click', function () {
+      timers.forEach(clearTimeout); timers = [];
+      feeds.customer.innerHTML = ''; feeds.owner.innerHTML = '';
+      bar.style.width = '0'; btn.textContent = '↻ Replay'; btn.disabled = true;
+      auto.steps.forEach(function (step, i) {
+        timers.push(setTimeout(function () {
+          var msg = document.createElement('div');
+          msg.className = 'ex-msg';
+          msg.innerHTML = '<small></small><span></span>';
+          msg.querySelector('small').textContent = step[1];
+          msg.querySelector('span').textContent = step[2];
+          feeds[step[0]].appendChild(msg);
+          requestAnimationFrame(function () { msg.classList.add('ex-in'); });
+          bar.style.width = Math.round(((i + 1) / auto.steps.length) * 100) + '%';
+          if (i === auto.steps.length - 1) btn.disabled = false;
+        }, 500 + i * 1100));
+      });
+    });
+  });
+
+  // Mock booking tool
+  function slotGroup(id) {
+    var box = document.getElementById(id);
+    if (!box) return function () { return ''; };
+    var btns = Array.prototype.slice.call(box.querySelectorAll('.ex-slot'));
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      });
+    });
+    return function () {
+      var sel = btns.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0];
+      return sel ? sel.textContent.trim() : '';
+    };
+  }
+  var getDay = slotGroup('ex-bk-days'), getTime = slotGroup('ex-bk-times');
+  var submit = document.getElementById('ex-bk-submit');
+  if (submit) submit.addEventListener('click', function () {
+    var service = document.getElementById('ex-bk-service').value;
+    var name = (document.getElementById('ex-bk-name').value || 'there').trim() || 'there';
+    var when = getDay() + ' at ' + getTime();
+    function msg(small, text) {
+      var d = document.createElement('div'); d.className = 'ex-msg ex-in';
+      d.innerHTML = '<small></small><span></span>';
+      d.querySelector('small').textContent = small;
+      d.querySelector('span').textContent = text;
+      return d;
+    }
+    var c = document.getElementById('ex-bk-customer'), o = document.getElementById('ex-bk-owner');
+    c.innerHTML = ''; o.innerHTML = '';
+    c.appendChild(msg('Text confirmation', '✓ Booked, ' + name + ': ' + service + ', ' + when + '. We’ll text a reminder before we come. (Mock — nothing was sent.)'));
+    c.appendChild(msg('What happens next', 'Reply C to confirm or R to reschedule. No deposit, no obligation.'));
+    o.appendChild(msg('Owner alert', '📅 New online booking: ' + name + ', ' + service + ', ' + when + '. Added to the dashboard.'));
+    o.appendChild(msg('Automations armed', 'Reminder, review request and follow-up are queued automatically. (Mock data only.)'));
+    document.getElementById('ex-bk-results').classList.add('ex-show');
+  });
+})();
+</script>
+<script>(function(){function fit(){var h=document.querySelector('header.site');if(h)document.body.style.paddingTop=h.offsetHeight+'px';}window.addEventListener('load',fit);window.addEventListener('resize',fit);fit();})();</script>
 </body>
 </html>
