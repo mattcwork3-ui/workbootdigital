@@ -181,11 +181,23 @@ body.show-fivesteps .hero,body.show-fivesteps main>section:not(.loop-info){displ
 .path-pill span{color:var(--o)}
 /* Booking tool (adapted from Matt's Booking Tool Template) */
 .booking{background:#fffdf8;border-top:1px solid var(--ll)}
-.bt-flow{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:26px;font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:.95rem}
-.bt-flow .st{background:var(--c);color:var(--cr);border-radius:999px;padding:9px 16px}
-.bt-flow .st:nth-child(5){background:var(--t)}
-.bt-flow .st:nth-child(9){background:var(--o);color:var(--c)}
-.bt-flow .arr{color:var(--od);font-weight:900}
+.bt-intro{max-width:54rem}
+.bt-kicker{display:inline-flex;align-items:center;gap:8px;font-family:Archivo,Inter,sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#ffe3d3;color:#a83c05;border-radius:999px;padding:7px 14px;margin-bottom:18px}
+.bt-kicker i{width:8px;height:8px;border-radius:50%;background:var(--o);flex:none}
+.bt-intro .sub{max-width:46rem;font-size:1.12rem;line-height:1.65}
+.bt-intro .sub strong{color:var(--c)}
+.bt-play{display:flex;gap:12px;align-items:flex-start;margin-top:20px;max-width:46rem;background:var(--cr);border:1.5px solid var(--cd);border-radius:14px;padding:15px 18px;font-size:1rem;line-height:1.55;color:var(--soft)}
+.bt-play svg{flex:none;margin-top:3px;color:var(--od)}
+.bt-play strong{color:var(--c)}
+.bt-flow{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.bt-flow li{position:relative;background:#fff;border:1.5px solid var(--ll);border-radius:16px;padding:18px 14px 15px;min-height:118px}
+.bt-flow .n{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--o);color:var(--c);font-family:Archivo,Inter,sans-serif;font-size:1rem;font-weight:900;line-height:1;margin-bottom:12px}
+.bt-flow li:nth-child(even) .n{background:var(--t);color:#fff}
+.bt-flow b{display:block;font-family:Archivo,Inter,sans-serif;font-size:.97rem;font-weight:800;line-height:1.25;color:var(--c)}
+.bt-flow small{display:block;margin-top:5px;font-size:.84rem;line-height:1.45;color:var(--soft)}
+@media(min-width:1025px){.bt-flow li:not(:last-child)::after{content:"\203A";position:absolute;top:22px;right:-13px;z-index:1;font-family:Archivo,Inter,sans-serif;font-size:1.35rem;font-weight:900;line-height:1;color:var(--od)}}
+@media(max-width:1024px){.bt-flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.bt-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px}.bt-flow li{min-height:112px;padding:16px 13px 13px}.bt-intro .sub{font-size:1.05rem}.bt-play{padding:14px 16px}}
 .bt-toolbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:34px}
 .bt-toolbar h3{font-size:1.3rem;font-weight:900}
 .bt-toolbar p{color:var(--soft);font-size:.97rem;margin-top:4px;max-width:34rem}
@@ -473,16 +485,20 @@ body.show-fivesteps .hero,body.show-fivesteps main>section:not(.loop-info){displ
 </div></div></section>
 
 <section id="booking-demo" class="booking" aria-labelledby="booking-heading"><div class="wrap">
-<h2 id="booking-heading">Try the booking tool <span class="a">your customers would use</span></h2>
-<p class="sub">No calendar where a stranger picks an exact 10:00 a.m. slot a crew can&rsquo;t honestly promise. The customer asks in about 30 seconds, the request is sorted by urgency, and you confirm a real arrival window by text. Play both sides below — be the customer on the phone, then walk the business side all the way to the review ask.</p>
-<div class="bt-flow" aria-label="How the booking flow works">
-<span class="st">Customer asks</span><span class="arr" aria-hidden="true">&rarr;</span>
-<span class="st">Sorted by urgency</span><span class="arr" aria-hidden="true">&rarr;</span>
-<span class="st">Instant alert</span><span class="arr" aria-hidden="true">&rarr;</span>
-<span class="st">Window confirmed</span><span class="arr" aria-hidden="true">&rarr;</span>
-<span class="st">Job done</span><span class="arr" aria-hidden="true">&rarr;</span>
-<span class="st">Review asked</span>
+<div class="bt-intro">
+<p class="bt-kicker"><i aria-hidden="true"></i> Booking tool demo</p>
+<h2 id="booking-heading">Try booking the way <span class="a">your customers would.</span></h2>
+<p class="sub"><strong>No fake 10:00 a.m. slot</strong> your crew can&rsquo;t honestly promise. Customers ask in about 30 seconds, requests are sorted by urgency, and you confirm a real arrival window by text.</p>
+<p class="bt-play"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg><span><strong>Play both sides below</strong> — be the customer on the phone, then walk the business side all the way to the review ask.</span></p>
 </div>
+<ol class="bt-flow" aria-label="How the booking flow works">
+<li><span class="n" aria-hidden="true">1</span><b>Customer asks</b><small>About 30 seconds, no account</small></li>
+<li><span class="n" aria-hidden="true">2</span><b>Sorted by urgency</b><small>Emergencies surface first</small></li>
+<li><span class="n" aria-hidden="true">3</span><b>Instant alert</b><small>Straight to the business</small></li>
+<li><span class="n" aria-hidden="true">4</span><b>Window confirmed</b><small>A real arrival window, by text</small></li>
+<li><span class="n" aria-hidden="true">5</span><b>Job done</b><small>Work finished, customer happy</small></li>
+<li><span class="n" aria-hidden="true">6</span><b>Review asked</b><small>While the experience is fresh</small></li>
+</ol>
 
 <div class="bt-toolbar">
 <div><h3>Play both sides</h3><p>Sample business, sample details. This demo sends nothing, saves nothing, and books nothing.</p></div>
