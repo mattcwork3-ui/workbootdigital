@@ -138,3 +138,12 @@ footer .bar{display:grid;gap:12px;padding:15px 0}
   .dock a { padding-inline: 6px; font-size: 13px; }
   .hero .button, #audit .button { gap: 6px; padding-inline: 6px; }
 }
+
+.offers{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:36px 0 24px}
+.operator{grid-column:1/-1}
+.offers .alt{font-weight:700;color:var(--ink);margin:0 0 18px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid var(--line);margin-top:20px;padding-top:22px}
+.plans h4{font:900 20px/1.1 Archivo,Arial,sans-serif;margin:0 0 6px}
+.plans b{color:var(--teal)}
+.plans p{margin:8px 0 0}
+@media(max-width:760px){.offers,.plans{grid-template-columns:minmax(0,1fr);gap:14px}.offers{margin-top:26px}.plans{gap:18px}}
