@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light"><link rel="icon" href="data:,">
+<title>Booking demo | Workboot Digital</title><meta name="description" content="Try requesting a repair and confirming a booking in this interactive Workboot Digital demo."><link rel="canonical" href="https://workbootdigital.ca/booking.html"><meta property="og:type" content="website"><meta property="og:title" content="Booking demo | Workboot Digital"><meta property="og:description" content="Try requesting a repair and confirming a booking in this interactive Workboot Digital demo."><meta property="og:url" content="https://workbootdigital.ca/booking.html"><meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--c:#161d24;--c2:#1e2831;--o:#ff6a1f;--od:#d64f0d;--cr:#faf3e8;--cd:#e8ddcb;--t:#177e89;--tb:#2aa3b0;--soft:#44515d;--ld:rgba(250,243,232,.16);--ll:rgba(22,29,36,.14);--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--cr);color:var(--c);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.wordmark,.num,.price{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}p{margin:0}a{color:inherit}:focus-visible{outline:3px solid var(--tb);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.site-header{position:sticky;top:0;z-index:200;background:rgba(22,29,36,.97);color:var(--cr);border-bottom:1px solid var(--ld);box-shadow:0 10px 30px rgba(22,29,36,.2)}
+.hero{background:var(--c);color:var(--cr);overflow:hidden}
+.hero-photo{position:relative;background-image:linear-gradient(90deg,rgba(22,29,36,.49) 0%,rgba(22,29,36,.47) 35%,rgba(22,29,36,.29) 58%,rgba(22,29,36,.13) 80%,rgba(22,29,36,.10) 100%),linear-gradient(180deg,rgba(22,29,36,0) 0,rgba(22,29,36,0) 470px,rgba(22,29,36,.44) 720px,var(--c) 870px),url(hero.jpg);background-size:100% 100%,100% 100%,auto 840px;background-position:center,center,right top;background-repeat:no-repeat;background-color:var(--c)}
+.hero-cap{text-align:right;font-size:.78rem;color:rgba(250,243,232,.78);padding:0 2px 12px;margin-top:-6px}
+.topbar{position:relative;display:flex;align-items:center;gap:14px 18px;flex-wrap:nowrap;padding:12px 0}
+@media(max-width:820px){.topbar .call:not(.navcta){display:none}.topbar .navcta{margin-left:auto}}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none;min-height:44px;flex:none}
+.topbar .call:not(.navcta){margin-left:auto}
+.topbar .call{white-space:nowrap;flex:none}
+.wordmark{font-size:1.28rem;font-weight:900}.wordmark small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.42em;color:var(--cd);margin-top:2px}
+.call{display:inline-flex;align-items:center;min-height:44px;padding:6px 2px;text-decoration:none;font-weight:600;font-size:.97rem}
+.call:hover{color:var(--o)}
+.navcta{background:var(--o);color:var(--c)!important;border-radius:10px;padding:10px 18px!important;font-family:Archivo,sans-serif;font-weight:800}
+.menu-wrap{position:relative;flex:none}
+.menu-btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:10px 16px;border:1.5px solid rgba(250,243,232,.45);border-radius:10px;background:transparent;color:var(--cr);font-family:Archivo,sans-serif;font-weight:800;font-size:.97rem;cursor:pointer}
+.menu-btn:hover{border-color:var(--cr);color:var(--o)}
+.menu-btn .chev{transition:transform .15s ease}
+.menu-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.drop{position:absolute;left:0;right:auto;top:calc(100% + 10px);z-index:50;width:min(300px,calc(100vw - 40px));max-height:calc(100dvh - 130px);overflow-y:auto;background:var(--cr);color:var(--c);border-radius:16px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.38);border:1px solid var(--ll)}
+.drop[hidden]{display:none}
+.drop a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:1rem}
+.drop a:hover,.drop a:focus-visible{background:#fff;color:var(--od)}
+.drop a span{font-size:.85rem;font-weight:600;color:var(--soft)}
+.drop .drop-cta{background:var(--o);color:var(--c);font-family:Archivo,sans-serif;font-weight:800;margin-bottom:6px}
+.drop .drop-cta:hover{background:#ff7d3a;color:var(--c)}
+.drop hr{border:0;border-top:1px solid var(--ll);margin:6px 4px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:46px;padding:14px 0 50px}
+.hero-copy{max-width:780px}
+.hero-line,.lede,.fine,.wordmark,.call{text-shadow:0 1px 14px rgba(22,29,36,.65),0 1px 3px rgba(22,29,36,.7)}
+h1{font-size:clamp(2.45rem,6.6vw,4.15rem);font-weight:900;letter-spacing:-.015em;line-height:1.04;text-shadow:0 2px 22px rgba(22,29,36,.65),0 1px 4px rgba(22,29,36,.7)}
+h1 .a{color:var(--o);display:block;margin-top:6px}
+.hero-line{margin-top:22px;display:flex;flex-wrap:wrap;gap:.12em .4em;width:fit-content;max-width:100%;font-family:Archivo,Inter,sans-serif;font-size:clamp(1.45rem,3.6vw,2.05rem);font-weight:900;line-height:1.12;color:var(--cr);text-transform:uppercase;letter-spacing:-.01em;text-shadow:0 2px 22px rgba(22,29,36,.9),0 1px 6px rgba(22,29,36,.95),0 0 2px rgba(22,29,36,.8)}
+.hero-line .found{color:#3ec6d4}
+.hero-line .a{color:#ff7a2f}
+.hero-line .cycle{position:relative;display:inline-block;white-space:nowrap;padding-bottom:6px;animation:heroLift 4.8s ease-in-out infinite}
+.hero-line .cycle::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:999px;background:var(--o);box-shadow:0 0 14px rgba(255,106,31,.65);transform:scaleX(0);transform-origin:left;animation:heroSweep 4.8s ease-in-out infinite}
+.hero-line .hired{animation-delay:2.4s}
+.hero-line .hired::after{background:var(--tb);box-shadow:0 0 14px rgba(42,163,176,.7);animation-delay:2.4s}
+@keyframes heroSweep{0%{transform:scaleX(0);transform-origin:left}16%,36%{transform:scaleX(1);transform-origin:left}37%{transform:scaleX(1);transform-origin:right}50%,100%{transform:scaleX(0);transform-origin:right}}
+@keyframes heroLift{0%,50%,100%{transform:translateY(0)}12%,36%{transform:translateY(-2px)}}
+.lede{margin-top:14px;font-size:1.14rem;line-height:1.65;color:var(--cd);max-width:33rem}.lede strong{color:var(--cr);font-weight:600}
+.cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px;max-width:34rem}.cta .p{grid-column:1/-1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:14px 28px;border-radius:12px;font-family:Archivo,sans-serif;font-weight:800;font-size:1.05rem;text-decoration:none;border:0;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}.btn svg{flex:none}
+.p{background:var(--o);color:var(--c)}.p:hover{background:#ff7d3a}.g{border:1.5px solid rgba(250,243,232,.4);color:var(--cr)}.g:hover{border-color:var(--cr)}
+.fine{margin-top:18px;font-size:.95rem;color:var(--cd)}.fine strong{color:var(--cr)}
+.loop-panels{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:20px;align-items:stretch;scroll-margin-top:24px}
+.loop-card{display:flex;flex-direction:column;background:radial-gradient(560px 400px at 50% 40%,rgba(23,126,137,.24),transparent 65%),repeating-radial-gradient(circle at 50% 44%,rgba(250,243,232,.05) 0 1.5px,transparent 1.5px 56px),rgba(22,29,36,.94);border:1px solid var(--ld);border-radius:22px;padding:26px 24px 22px;width:100%}
+.loop-title{font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:clamp(1.45rem,2.2vw,1.7rem);letter-spacing:-.02em;text-align:center;color:var(--cr)}
+.loop-title span{color:var(--o);font-style:italic}
+.loop-sub{margin-top:8px;text-align:center;color:var(--cd);font-size:.97rem}
+.loop-card>svg{display:block;width:100%;height:auto;max-width:472px;min-height:300px;margin:22px auto 0;flex:1 1 auto}
+.loop-cap{text-align:center;margin-top:8px;color:var(--cd);font-size:.98rem}.loop-cap strong{color:var(--cr)}
+.loop-cta{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:18px;padding-top:18px;border-top:1px solid var(--ld)}
+.loop-cta .p{grid-column:1/-1}
+.loop-cta .btn{min-height:52px;padding:12px 16px;font-size:.99rem}
+.steps-card{display:flex;flex-direction:column;background:rgba(22,29,36,.93);border:1px solid var(--ld);border-radius:22px;padding:28px 30px 22px;color:var(--cr)}
+.steps-card h2{font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:clamp(1.75rem,2.6vw,2.15rem);letter-spacing:-.02em}
+.steps-sub{margin-top:7px;color:var(--cd);font-size:.98rem}
+.steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;flex:1;grid-template-rows:repeat(5,minmax(0,1fr))}
+.steps li{display:flex;min-height:0}
+.steps .step-badge{flex:1}
+.step-badge{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;border:1.5px solid var(--ld);border-radius:16px;background:rgba(250,243,232,.05);text-decoration:none;color:var(--cr);transition:border-color .15s ease,background .15s ease,transform .15s ease}
+.step-badge:hover,.step-badge:focus-visible{border-color:var(--o);background:rgba(255,106,31,.1)}
+.step-badge.teal:hover,.step-badge.teal:focus-visible{border-color:var(--tb);background:rgba(23,126,137,.16)}
+.num{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--o);color:var(--c);font-family:Archivo,Inter,sans-serif;font-size:1.15rem;font-weight:900;line-height:1}
+.step-badge.teal .num{background:var(--t);color:#fff}
+.step-badge h3{font-size:1.02rem;font-weight:800}
+.step-badge p{font-size:.94rem;line-height:1.45;color:var(--cd);margin-top:3px}
+.step-badge .go{display:inline-flex;align-items:center;gap:5px;font-family:Archivo,Inter,sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--o);white-space:nowrap}
+.step-badge.teal .go{color:var(--tb)}
+.node{cursor:pointer}
+.node circle{transform-box:fill-box;transform-origin:center;animation:nodePulse 3.8s ease-in-out infinite}
+.node:nth-child(2) circle{animation-delay:.76s}
+.node:nth-child(3) circle{animation-delay:1.52s}
+.node:nth-child(4) circle{animation-delay:2.28s}
+.node:nth-child(5) circle{animation-delay:3.04s}
+@keyframes nodePulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,106,31,0))}50%{transform:scale(1.055);filter:drop-shadow(0 0 11px rgba(255,106,31,.55))}}
+.node:hover circle,.node:focus-visible circle{animation:none;transform:scale(1.09);stroke:var(--o);stroke-width:6}
+.center-node{cursor:pointer}
+.center-node .center-ring{fill:transparent;stroke:transparent;stroke-width:2.5;stroke-dasharray:3 7;transition:stroke .15s ease}
+.center-node:hover .center-ring,.center-node:focus-visible .center-ring{stroke:var(--o)}
+.center-node:hover text,.center-node:focus-visible text{fill:var(--o)}
+section{padding:78px 0}
+h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:900;letter-spacing:-.01em}h2 .a{color:var(--t)}
+.sub{margin-top:16px;font-size:1.08rem;color:var(--soft);max-width:42rem}
+.g1{color:#4285F4}.g2{color:#EA4335}.g3{color:#FBBC05}.g4{color:#4285F4}.g5{color:#34A853}.g6{color:#EA4335}
+.fd{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.stat{display:flex;flex-direction:column;background:#fffdf8;border:1.5px solid var(--ll);border-radius:18px;padding:20px 18px 16px;box-shadow:0 12px 28px rgba(22,29,36,.07)}
+.stat .tag{align-self:flex-start;font-family:Archivo,Inter,sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:5px 10px;line-height:1.2}
+.stat .tag-o{background:#ffe3d3;color:#a83c05}
+.stat .tag-t{background:#d9ecee;color:#0f5a63}
+.stat .tag-c{background:var(--c);color:var(--cr)}
+.stat b{font-family:Archivo,sans-serif;font-size:2.7rem;font-weight:900;color:var(--od);display:block;line-height:1;margin-top:14px;letter-spacing:-.02em}
+.stat.teal b{color:var(--t)}
+.stat p{font-size:.93rem;line-height:1.5;color:var(--soft);margin-top:9px}
+.stat .stat-src{margin-top:auto;padding-top:16px;font-size:.8rem;line-height:1.45}
+.stat .stat-src a{color:var(--t);font-weight:700;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.stat .stat-src a:hover{color:var(--od)}
+.src{font-size:.82rem;color:var(--soft);margin-top:18px}
+.mock{width:100%;border-radius:18px;display:block}
+.cap{font-size:.82rem;color:var(--soft);margin-top:10px;text-align:center}
+.dark{background:var(--c);color:var(--cr)}.dark .sub{color:var(--cd)}.dark h2 .a{color:var(--o)}
+.pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
+.pkg{background:var(--c2);border:1px solid var(--ld);border-radius:18px;padding:30px 28px;display:flex;flex-direction:column}
+.pkg.hot{border-color:var(--o);border-width:2px}
+.pkg h3{font-size:1.25rem;font-weight:800}.price{font-size:2rem;font-weight:900;margin:18px 0 4px;color:var(--o)}
+.price small{font-size:.9rem;color:var(--cd);font-family:Inter,sans-serif;font-weight:600}
+.pkg ul{margin:18px 0 26px;padding-left:19px;color:var(--cd)}.pkg li{margin:7px 0}
+.pkg .btn{margin-top:auto;min-height:52px}
+.offer-panel{background:radial-gradient(640px 420px at 100% 0%,rgba(23,126,137,.3),transparent 62%),radial-gradient(520px 360px at 0% 110%,rgba(255,106,31,.14),transparent 60%),var(--c);color:var(--cr);border-radius:28px;padding:52px}
+.offer-panel h2 .a{color:var(--o)}
+.offer-copy{margin-top:18px;font-size:1.08rem;color:var(--cd);max-width:36rem}
+.offer-list{list-style:none;margin:34px 0 0;padding:0}
+.offer-list li{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--ld);font-size:1.02rem;color:var(--cd)}
+.offer-list li:first-child{padding-top:0}.offer-list li:last-child{border-bottom:0;padding-bottom:0}
+.offer-list strong{color:var(--cr)}.offer-list svg{flex:none;margin-top:4px}
+.offer-contact{margin-top:30px;color:var(--cd);font-size:.98rem}.offer-contact strong{color:var(--cr)}
+.offer-contact a{color:var(--cr);font-weight:700;text-decoration-color:var(--o);text-decoration-thickness:2px;text-underline-offset:4px;overflow-wrap:anywhere}
+.formgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:52px;align-items:start}
+form{background:#fff;color:var(--c);border:1px solid var(--ll);border-radius:18px;padding:30px}
+label{display:block;font-weight:600;font-size:.94rem;margin:16px 0 6px}
+.form-note{background:#fdf0e4;border:1.5px solid var(--o);border-radius:10px;padding:12px 14px;font-size:.93rem;line-height:1.5;color:var(--c)}
+.form-note strong{font-family:Archivo,Inter,sans-serif}
+input,select,textarea{width:100%;min-height:48px;border:1.5px solid var(--ll);border-radius:10px;padding:11px 13px;font:inherit;background:var(--cr)}
+form .btn{width:100%;margin-top:22px}
+#msg{display:none;margin-top:16px;background:#e7f2f3;border-radius:10px;padding:14px;font-size:.95rem}
+footer{background:var(--c);color:var(--cd);padding:56px 0 40px}
+.frow{display:flex;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
+footer a{color:var(--cr);font-weight:600;display:inline-flex;min-height:36px;align-items:center}
+@media(max-width:980px){.fd,.formgrid{grid-template-columns:1fr;gap:40px}.hero-grid{gap:40px;padding:14px 0 56px}.offer-panel{padding:40px}.pkgs{grid-template-columns:1fr}}
+@media(max-width:980px){.hero-photo{background-image:linear-gradient(180deg,rgba(22,29,36,.4) 0,rgba(22,29,36,.42) 320px,rgba(22,29,36,.48) 540px,var(--c) 680px),url(hero.jpg);background-size:100% 100%,auto 600px;background-position:center,72% 0}.hero-grid{padding-top:14px}}
+@media(max-width:760px){.loop-panels{grid-template-columns:minmax(0,1fr);gap:16px}.loop-card{padding:22px 18px 18px}.loop-card>svg{max-width:400px;min-height:280px}.loop-cta .btn{font-size:.92rem;padding:11px 8px}.steps-card{padding:24px 22px 18px}}
+@media(max-width:560px){.hero-photo{background-size:100% 100%,auto 520px;background-position:center,66% 0}.hero-grid{padding-top:12px}.wrap{padding:0 20px}.topbar{padding:10px 0}.cta{grid-template-columns:1fr}.cta .btn{width:100%}.offer-panel{padding:32px 20px;border-radius:22px}form{padding:24px 20px}.stats{grid-template-columns:1fr}section{padding:58px 0}.call{display:none}.topbar{gap:12px}.menu-btn{padding:10px 14px}.step-badge{grid-template-columns:38px minmax(0,1fr);gap:12px;padding:12px}.num{width:38px;height:38px}.step-badge .go{display:none}}
+/* Booking tool (adapted from Matt's Booking Tool Template) */
+.booking{background:#fffdf8;border-top:1px solid var(--ll)}
+.bt-intro{max-width:54rem}
+.bt-kicker{display:inline-flex;align-items:center;gap:8px;font-family:Archivo,Inter,sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#ffe3d3;color:#a83c05;border-radius:999px;padding:7px 14px;margin-bottom:18px}
+.bt-kicker i{width:8px;height:8px;border-radius:50%;background:var(--o);flex:none}
+.bt-intro .sub{max-width:46rem;font-size:1.12rem;line-height:1.65}
+.bt-intro .sub strong{color:var(--c)}
+.bt-play{display:flex;gap:12px;align-items:flex-start;margin-top:20px;max-width:46rem;background:var(--cr);border:1.5px solid var(--cd);border-radius:14px;padding:15px 18px;font-size:1rem;line-height:1.55;color:var(--soft)}
+.bt-play svg{flex:none;margin-top:3px;color:var(--od)}
+.bt-play strong{color:var(--c)}
+.bt-flow{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.bt-flow li{position:relative;background:#fff;border:1.5px solid var(--ll);border-radius:16px;padding:18px 14px 15px;min-height:118px}
+.bt-flow .n{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--o);color:var(--c);font-family:Archivo,Inter,sans-serif;font-size:1rem;font-weight:900;line-height:1;margin-bottom:12px}
+.bt-flow li:nth-child(even) .n{background:var(--t);color:#fff}
+.bt-flow b{display:block;font-family:Archivo,Inter,sans-serif;font-size:.97rem;font-weight:800;line-height:1.25;color:var(--c)}
+.bt-flow small{display:block;margin-top:5px;font-size:.84rem;line-height:1.45;color:var(--soft)}
+@media(min-width:1025px){.bt-flow li:not(:last-child)::after{content:"\203A";position:absolute;top:22px;right:-13px;z-index:1;font-family:Archivo,Inter,sans-serif;font-size:1.35rem;font-weight:900;line-height:1;color:var(--od)}}
+@media(max-width:1024px){.bt-flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.bt-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px}.bt-flow li{min-height:112px;padding:16px 13px 13px}.bt-intro .sub{font-size:1.05rem}.bt-play{padding:14px 16px}}
+.bt-toolbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:34px}
+.bt-toolbar h3{font-size:1.3rem;font-weight:900}
+.bt-toolbar p{color:var(--soft);font-size:.97rem;margin-top:4px;max-width:34rem}
+.bt-source{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.95rem;margin:0}
+.bt-source select{width:auto;min-height:48px;background:#fff;font-weight:600}
+.bt-stage{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:36px;margin-top:26px;align-items:start}
+.bt-side-label{font-family:Archivo,Inter,sans-serif;font-weight:900;font-size:1rem;margin-bottom:14px}
+.bt-side-label span{font-family:Inter,sans-serif;font-weight:600;color:var(--soft);font-size:.92rem}
+.bt-phone{background:var(--c);border-radius:38px;padding:13px;box-shadow:0 28px 60px rgba(22,29,36,.22)}
+.bt-screen{background:var(--cr);border-radius:27px;overflow:hidden;display:flex;flex-direction:column;min-height:620px}
+.bt-head{background:var(--c2);color:var(--cr);padding:20px 20px 16px}
+.bt-head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.bt-biz{font-family:Archivo,Inter,sans-serif;font-weight:900;font-size:1.12rem;line-height:1.2}
+.bt-biz small{display:block;font-family:Inter,sans-serif;font-weight:600;font-size:.82rem;color:var(--cd);margin-top:4px;line-height:1.45}
+.bt-pill{flex:none;font-family:Archivo,Inter,sans-serif;font-size:.68rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;background:var(--o);color:var(--c);border-radius:999px;padding:6px 10px;line-height:1.25;text-align:center}
+.bt-progress{display:flex;gap:6px;margin-top:16px}
+.bt-progress i{flex:1;height:5px;border-radius:99px;background:rgba(250,243,232,.25)}
+.bt-progress i.on{background:var(--o)}
+.bt-body{padding:22px 20px 20px;flex:1}
+.bt-body h4{font-family:Archivo,Inter,sans-serif;font-size:1.32rem;font-weight:900;line-height:1.2;margin:0}
+.bt-sub{color:var(--soft);font-size:.94rem;margin:7px 0 16px;line-height:1.55}
+.bt-hidden{display:none!important}
+.bt-triage{display:grid;gap:10px}
+.bt-triage button{text-align:left;background:#fff;border:1.5px solid var(--ll);border-radius:14px;padding:14px 16px;font:inherit;font-size:1rem;color:var(--c);min-height:58px;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.bt-triage button:hover,.bt-triage button:focus-visible{border-color:var(--o);background:#fff7ef}
+.bt-triage b{display:block;font-family:Archivo,Inter,sans-serif;font-weight:800}
+.bt-triage span{font-size:.86rem;color:var(--soft);line-height:1.45}
+.bt-triage button.urgent{border-color:#e8a58a;background:#fdf0e9}
+.bt-emerg{background:#b42318;color:#fff;border-radius:14px;padding:18px;margin-bottom:16px}
+.bt-emerg b{font-family:Archivo,Inter,sans-serif;font-size:1.12rem;display:block;margin-bottom:6px}
+.bt-emerg p{font-size:.94rem;margin-bottom:14px;color:#fde3e0;line-height:1.55}
+.bt-call{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:#fff;color:#b42318;font-family:Archivo,Inter,sans-serif;font-weight:900;border:0;border-radius:10px;padding:14px;min-height:52px;font-size:1.02rem;cursor:pointer}
+.bt-callmsg{display:none;margin-top:14px;background:#e7f2f3;border-radius:10px;padding:13px 15px;font-size:.93rem;line-height:1.55;color:var(--c)}
+.bt-picked{background:#d9ecee;color:#0f5a63;border-radius:10px;padding:10px 14px;font-weight:700;font-size:.95rem;margin-bottom:8px}
+.bt-field label{margin-top:14px}
+.bt-field label .opt{font-weight:500;color:var(--soft)}
+.bt-field input[type=text],.bt-field input[type=tel]{background:#fff}
+.bt-field input[type=file]{background:#fff;font-size:.9rem}
+.bt-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bt-chips button{background:#fff;border:1.5px solid var(--ll);color:var(--c);border-radius:999px;padding:10px 15px;font:inherit;font-size:.94rem;font-weight:600;min-height:44px;cursor:pointer}
+.bt-chips button[aria-pressed=true]{background:var(--t);border-color:var(--t);color:#fff}
+.bt-cta{width:100%;background:var(--o);color:var(--c);border:0;border-radius:12px;padding:16px;font-family:Archivo,Inter,sans-serif;font-size:1.05rem;font-weight:900;min-height:56px;margin-top:20px;cursor:pointer}
+.bt-cta:hover{background:#ff7d3a}
+.bt-back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--t);font:inherit;font-weight:700;font-size:.95rem;padding:10px 4px;min-height:44px;cursor:pointer}
+.bt-back:hover{color:var(--od)}
+.bt-consent{font-size:.8rem;color:var(--soft);margin-top:12px;line-height:1.5}
+.bt-check{width:58px;height:58px;border-radius:50%;background:var(--t);color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.bt-sms{background:#e7edf1;color:var(--c);border-radius:18px 18px 18px 4px;padding:14px 16px;font-size:.95rem;line-height:1.55;margin:14px 0}
+.bt-sms .from{font-size:.78rem;font-weight:800;color:var(--soft);margin-bottom:5px}
+.bt-panel{background:#fff;border:1.5px solid var(--ll);border-radius:18px;padding:24px;box-shadow:0 18px 42px rgba(22,29,36,.09)}
+.bt-empty{border:2px dashed var(--cd);border-radius:14px;padding:34px 24px;text-align:center;color:var(--soft)}
+.bt-empty h4{font-family:Archivo,Inter,sans-serif;font-size:1.1rem;font-weight:900;color:var(--c);margin:0 0 6px}
+.bt-alert{border-radius:14px;padding:20px;border:1.5px solid var(--ll)}
+.bt-alert.red{background:#fdecea}.bt-alert.orange{background:#fdf0e4}.bt-alert.blue{background:#e5eff7}
+.bt-alert-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.bt-alert-title{font-family:Archivo,Inter,sans-serif;font-weight:900;font-size:1.08rem;display:flex;align-items:center;gap:10px}
+.bt-dot{width:15px;height:15px;border-radius:50%;flex:none}
+.bt-dot.red{background:#d92d20}.bt-dot.orange{background:var(--o)}.bt-dot.blue{background:#2e7fb8}
+.bt-elapsed{font-variant-numeric:tabular-nums;font-weight:800;font-size:.9rem;background:#fff;border:1px solid var(--ll);border-radius:999px;padding:5px 12px}
+.bt-alert dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 16px;margin:16px 0 4px;font-size:.97rem}
+.bt-alert dt{font-weight:700;color:var(--soft)}
+.bt-alert dd{margin:0;overflow-wrap:anywhere}
+.bt-small{font-size:.92rem;color:var(--soft);line-height:1.55}
+.bt-timers{margin-top:18px;background:var(--cr);border:1px solid var(--cd);border-radius:12px;padding:16px 18px;font-size:.95rem}
+.bt-timers h4{font-family:Archivo,Inter,sans-serif;font-size:1rem;font-weight:900;margin:0}
+.bt-timers ul{margin:8px 0 0;padding-left:20px}
+.bt-timers li{margin-bottom:4px;line-height:1.5}
+.bt-pipe{margin-top:22px}
+.bt-pipe h4{font-family:Archivo,Inter,sans-serif;font-size:1.05rem;font-weight:900;margin:0 0 4px}
+.bt-pipe-steps{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:14px 0 4px}
+.bt-pipe-steps .st{border:1.5px solid var(--ll);border-radius:999px;padding:7px 13px;font-size:.88rem;font-weight:700;color:var(--soft);background:#fff}
+.bt-pipe-steps .st.done{background:#d9ecee;border-color:var(--t);color:#0f5a63}
+.bt-pipe-steps .st.now{background:var(--c);border-color:var(--c);color:var(--cr)}
+.bt-pipe-steps .st.lost{background:#fdecea;border-color:#b42318;color:#b42318}
+.bt-pipe-steps .arr{color:var(--soft);font-size:.85rem}
+.bt-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.bt-actions .btn{min-height:50px;padding:12px 20px;font-size:.98rem}
+.bt-btn-teal{background:var(--t);color:#fff}.bt-btn-teal:hover{background:#126b75}
+.bt-btn-line{background:transparent;border:2px solid var(--ll);color:var(--c)}.bt-btn-line:hover{border-color:var(--od);color:var(--od)}
+.bt-would{margin-top:18px}
+.bt-would .tag{font-size:.82rem;font-weight:800;color:var(--soft);margin-bottom:6px}
+.bt-bubble{background:#d9ecee;color:var(--c);border-radius:16px 16px 4px 16px;padding:14px 16px;font-size:.96rem;line-height:1.55;max-width:56ch}
+.bt-reset-row{margin-top:20px}
+.bt-pitch{margin-top:56px;padding-top:44px;border-top:1px solid var(--ll)}
+.bt-pitch h3{font-size:clamp(1.5rem,3vw,2rem);font-weight:900}
+.bt-pitch h3 .a{color:var(--t)}
+.auto-list{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+.auto-list li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;padding:17px 0;border-bottom:1px solid var(--ll)}
+.auto-ic{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:13px;background:#ffe3d3;color:#a83c05}
+.auto-list li:nth-child(even) .auto-ic{background:#d9ecee;color:#0f5a63}
+.auto-list h4{font-family:Archivo,Inter,sans-serif;font-size:1.05rem;font-weight:800;margin:0}
+.auto-list p{color:var(--soft);font-size:.97rem;line-height:1.55;margin-top:3px}
+.booking-note{margin-top:26px;background:var(--cr);border:1.5px solid var(--cd);border-radius:14px;padding:16px 18px;font-size:.96rem;line-height:1.6;color:var(--soft)}
+.booking-note strong{color:var(--c)}
+.bt-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.bt-tabs button{background:#fff;border:1.5px solid var(--ll);color:var(--c);border-radius:999px;padding:11px 18px;font:inherit;font-weight:700;font-size:.95rem;min-height:46px;cursor:pointer}
+.bt-tabs button[aria-selected=true]{background:var(--c);border-color:var(--c);color:var(--cr)}
+.bt-tab-panel{margin-top:16px;background:#fff;border:1.5px solid var(--ll);border-radius:14px;padding:22px 24px}
+.bt-tab-panel>p{color:var(--soft);line-height:1.6;max-width:62rem}
+.bt-when{font-weight:800;font-size:.92rem;color:var(--t);margin-top:16px}
+.bt-script{background:#d9ecee;border-radius:16px 16px 4px 16px;padding:14px 16px;max-width:62ch;margin-top:8px;font-size:.97rem;line-height:1.55}
+@media(max-width:980px){.bt-stage{grid-template-columns:minmax(0,1fr);gap:34px}.bt-phone{max-width:440px;margin:0 auto;width:100%}.auto-list{grid-template-columns:1fr}}
+@media(max-width:560px){.bt-body{padding:20px 16px}.bt-screen{min-height:0}.bt-panel{padding:20px 16px}.bt-alert dl{grid-template-columns:1fr;gap:1px}.bt-alert dd{margin-bottom:8px}.bt-source{width:100%}.bt-source select{flex:1}}
+/* Phone mockup only — Ice theme (icy pale blue/white, frosted glass, cyan/indigo). Everything else, including the rest of the booking section, stays Theme A B4. */
+.bt-phone{background:linear-gradient(160deg,#eaf7ff 0%,#cfeaff 38%,#a8d8f5 72%,#d9efff 100%);border:1px solid rgba(255,255,255,.9);box-shadow:0 28px 60px rgba(14,90,140,.28),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(56,150,205,.35);color:#0b2b44;font-family:Inter,system-ui,sans-serif}
+.bt-phone :focus-visible{outline-color:#0891b2}
+.bt-phone .bt-screen{background:radial-gradient(420px 300px at 85% -5%,rgba(103,232,249,.55),transparent 62%),radial-gradient(380px 320px at -10% 55%,rgba(165,180,252,.45),transparent 60%),linear-gradient(180deg,#f4fbff 0%,#e6f4fd 55%,#dcedfb 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.75)}
+.bt-phone .bt-head{background:rgba(255,255,255,.58);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);color:#0b2b44;border-bottom:1px solid rgba(147,211,245,.65);box-shadow:0 8px 24px rgba(14,116,180,.10)}
+.bt-phone .bt-biz{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.01em}
+.bt-phone .bt-biz small{color:#3d6b8a}
+.bt-phone .bt-pill{background:linear-gradient(135deg,rgba(224,242,254,.95),rgba(199,210,254,.9));color:#3730a3;border:1px solid rgba(255,255,255,.9);box-shadow:0 4px 14px rgba(79,70,229,.16);font-family:Inter,system-ui,sans-serif;font-weight:800}
+.bt-phone .bt-progress i{background:rgba(125,190,232,.35)}
+.bt-phone .bt-progress i.on{background:linear-gradient(90deg,#38bdf8,#6366f1)}
+.bt-phone .bt-body h4{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;color:#082f49}
+.bt-phone .bt-sub{color:#38617e}
+.bt-phone .bt-triage button{background:rgba(255,255,255,.62);backdrop-filter:blur(10px) saturate(1.4);-webkit-backdrop-filter:blur(10px) saturate(1.4);border:1px solid rgba(255,255,255,.92);border-radius:16px;color:#0b2b44;box-shadow:0 8px 22px rgba(14,116,180,.12),inset 0 1px 0 #fff}
+.bt-phone .bt-triage button:hover,.bt-phone .bt-triage button:focus-visible{border-color:#67e8f9;background:rgba(236,254,255,.88)}
+.bt-phone .bt-triage b{font-family:Inter,system-ui,sans-serif;font-weight:700}
+.bt-phone .bt-triage span{color:#4a7492}
+.bt-phone .bt-triage button.urgent{border-color:rgba(252,165,165,.9);background:rgba(255,241,242,.78)}
+.bt-phone .bt-triage button.urgent:hover,.bt-phone .bt-triage button.urgent:focus-visible{border-color:#f87171;background:rgba(255,228,230,.92)}
+.bt-phone .bt-emerg{background:linear-gradient(150deg,#e11d48,#b91c1c);border-radius:16px;box-shadow:0 14px 28px rgba(190,18,60,.28)}
+.bt-phone .bt-emerg b,.bt-phone .bt-call{font-family:Inter,system-ui,sans-serif}
+.bt-phone .bt-call{color:#be123c;border-radius:12px}
+.bt-phone .bt-callmsg{background:rgba(224,242,254,.85);border:1px solid rgba(125,211,252,.6);color:#0c3a57}
+.bt-phone .bt-picked{background:rgba(224,242,254,.88);border:1px solid rgba(125,211,252,.65);color:#075985}
+.bt-phone form{background:rgba(255,255,255,.5);backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4);border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:6px 16px 16px;box-shadow:0 10px 26px rgba(14,116,180,.12),inset 0 1px 0 #fff;color:#0b2b44}
+.bt-phone label{color:#123c5a}
+.bt-phone .bt-field label .opt{color:#5b829e}
+.bt-phone input[type=text],.bt-phone input[type=tel],.bt-phone input[type=file]{background:rgba(255,255,255,.88);border:1px solid rgba(147,211,245,.85);border-radius:12px;color:#082f49}
+.bt-phone input:focus{border-color:#22d3ee;box-shadow:0 0 0 3px rgba(34,211,238,.25);outline:none}
+.bt-phone .bt-chips button{background:rgba(255,255,255,.72);border:1px solid rgba(147,211,245,.9);color:#164e6e;box-shadow:0 3px 10px rgba(14,116,180,.08)}
+.bt-phone .bt-chips button:hover{border-color:#22d3ee}
+.bt-phone .bt-chips button[aria-pressed=true]{background:linear-gradient(90deg,#0284c7,#4f46e5);border-color:transparent;color:#fff;box-shadow:0 8px 18px rgba(37,99,235,.32)}
+.bt-phone .bt-cta{background:linear-gradient(90deg,#06b6d4,#2563eb 58%,#4f46e5);color:#fff;border-radius:14px;font-family:Inter,system-ui,sans-serif;font-weight:800;box-shadow:0 12px 24px rgba(37,99,235,.34),inset 0 1px 0 rgba(255,255,255,.45)}
+.bt-phone .bt-cta:hover{background:linear-gradient(90deg,#0891b2,#1d4ed8 58%,#4338ca)}
+.bt-phone .bt-back{color:#0369a1}
+.bt-phone .bt-back:hover{color:#4338ca}
+.bt-phone .bt-consent{color:#4a7492}
+.bt-phone .bt-check{background:linear-gradient(135deg,#22d3ee,#4f46e5);box-shadow:0 12px 24px rgba(37,99,235,.32),inset 0 1px 0 rgba(255,255,255,.5)}
+.bt-phone .bt-sms{background:rgba(255,255,255,.72);border:1px solid rgba(147,211,245,.7);color:#0c3a57;box-shadow:0 8px 20px rgba(14,116,180,.10)}
+.bt-phone .bt-sms .from{color:#0284c7}
+/* Header: menu sits immediately right of the logo on one line. On mobile the
+   dropdown spans the header width so it is always fully on-screen. */
+@media(max-width:680px){.topbar .navcta{display:none}}
+@media(max-width:560px){.menu-wrap{position:static}.drop{left:0;right:0;width:auto;top:calc(100% + 8px);max-height:calc(100dvh - 150px)}}
+@media(max-width:420px){.topbar{gap:10px}.brand{gap:10px}.brand svg{width:38px;height:38px}.wordmark{font-size:1.06rem}.menu-btn{padding:9px 12px;gap:7px;font-size:.92rem;min-height:46px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.step-badge,.bt-triage button{transition:none}.hero-line .cycle,.hero-line .cycle::after{animation:none}.hero-line .cycle::after{transform:scaleX(1)}.node circle{animation:none}}
+[data-workboot]{cursor:pointer;background:transparent;color:inherit;font:inherit;font-weight:750;padding:10px 0;border:0;border-bottom:2px solid var(--o);margin-top:8px}
+</style></head><body><nav style="background:#141d21;color:white;padding:20px 6%"><a href="index.html#automation">← Back to Workboot Digital</a></nav><section id="booking-demo" class="booking" aria-labelledby="booking-heading"><div class="wrap">
+<div class="bt-intro">
+<p class="bt-kicker"><i aria-hidden="true"></i> Booking tool demo</p>
+<h2 id="booking-heading">Try booking the way <span class="a">your customers would.</span></h2>
+<p class="sub"><strong>No fake 10:00 a.m. slot</strong> your crew can&rsquo;t honestly promise. Customers ask in about 30 seconds, requests are sorted by urgency, and you confirm a real arrival window by text.</p>
+<p class="bt-play"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg><span><strong>Play both sides below</strong> — be the customer on the phone, then walk the business side all the way to the review ask.</span></p>
+</div>
+<ol class="bt-flow" aria-label="How the booking flow works">
+<li><span class="n" aria-hidden="true">1</span><b>Customer asks</b><small>About 30 seconds, no account</small></li>
+<li><span class="n" aria-hidden="true">2</span><b>Sorted by urgency</b><small>Emergencies surface first</small></li>
+<li><span class="n" aria-hidden="true">3</span><b>Instant alert</b><small>Straight to the business</small></li>
+<li><span class="n" aria-hidden="true">4</span><b>Window confirmed</b><small>A real arrival window, by text</small></li>
+<li><span class="n" aria-hidden="true">5</span><b>Job done</b><small>Work finished, customer happy</small></li>
+<li><span class="n" aria-hidden="true">6</span><b>Review asked</b><small>While the experience is fresh</small></li>
+</ol>
+
+<div class="bt-toolbar">
+<div><h3>Play both sides</h3><p>Sample business, sample details. This demo sends nothing, saves nothing, and books nothing.</p></div>
+<label class="bt-source" for="btSource">Request source
+<select id="btSource">
+<option>Google Profile</option>
+<option>Website</option>
+<option>Service card</option>
+<option>Text</option>
+<option>Facebook</option>
+<option>QR code</option>
+</select></label>
+</div>
+
+<div class="bt-stage">
+<div>
+<p class="bt-side-label">The customer <span>— three screens, mobile first</span></p>
+<div class="bt-phone"><div class="bt-screen">
+<div class="bt-head">
+<div class="bt-head-row">
+<p class="bt-biz">Northside Plumbing &amp; Heating<small>Sample business · Calgary · (403) 555-0142</small></p>
+<span class="bt-pill">Demo<br>sends nothing</span>
+</div>
+<div class="bt-progress" aria-hidden="true"><i id="btBar1" class="on"></i><i id="btBar2"></i><i id="btBar3"></i></div>
+</div>
+<div class="bt-body">
+
+<div id="btScreen1">
+<h4>What&rsquo;s going on?</h4>
+<p class="bt-sub">One tap. No account, no typing yet.</p>
+<div class="bt-triage" id="btTriage"></div>
+<p class="bt-consent">Your services go under each option — the six buckets stay the same for plumbers, electricians, cleaners, auto shops, and other local services.</p>
+</div>
+
+<div id="btScreenEmerg" class="bt-hidden">
+<div class="bt-emerg">
+<b>This sounds urgent.</b>
+<p>Call us now — in this sample, open 24 hours. The form never blocks an emergency: call first, callback second.</p>
+<button type="button" class="bt-call" id="btCallBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call (403) 555-0142</button>
+</div>
+<p class="bt-callmsg" id="btCallMsg" role="status">Demo only — no call was placed, and that&rsquo;s a sample number. On a live setup this button calls the business, and if nobody answers, missed-call text-back kicks in.</p>
+<p class="bt-sub">Can&rsquo;t talk right now? Send the 30-second form and we&rsquo;ll call you right back.</p>
+<button type="button" class="bt-cta" id="btEmergContinue">Send the 30-second form</button>
+<button type="button" class="bt-back" data-bt-back>&larr; Back</button>
+</div>
+
+<div id="btScreen2" class="bt-hidden">
+<h4>Where do we reach you?</h4>
+<p class="bt-sub">30 seconds. Sample details are filled in for the demo — change them if you like.</p>
+<div class="bt-picked" id="btPicked"></div>
+<form id="btDetails" novalidate>
+<div class="bt-field"><label for="btName">Name</label><input type="text" id="btName" value="Jordan S." autocomplete="name"></div>
+<div class="bt-field"><label for="btMobile">Mobile number</label><input type="tel" id="btMobile" value="(403) 555-0123" autocomplete="tel"></div>
+<div class="bt-field"><label for="btArea">Neighbourhood or postal code</label><input type="text" id="btArea" value="NW Calgary"></div>
+<div class="bt-field"><label id="btWhenLabel">Preferred window</label><div class="bt-chips" id="btChipsWhen" role="group" aria-labelledby="btWhenLabel"></div></div>
+<div class="bt-field"><label id="btTimeLabel">Time of day</label><div class="bt-chips" id="btChipsTime" role="group" aria-labelledby="btTimeLabel"></div></div>
+<div class="bt-field"><label id="btContactLabel">Preferred contact</label><div class="bt-chips" id="btChipsContact" role="group" aria-labelledby="btContactLabel"></div></div>
+<div class="bt-field"><label for="btNotes">Anything we should know? <span class="opt">(optional)</span></label><input type="text" id="btNotes" placeholder="One line is plenty"></div>
+<div class="bt-field"><label for="btPhoto">Photo of the problem <span class="opt">(optional, live version)</span></label><input type="file" id="btPhoto" accept="image/*"></div>
+<button type="submit" class="bt-cta">Send my request</button>
+<p class="bt-consent">By sending, you agree Northside Plumbing &amp; Heating can text or email you about this request. Reply STOP to opt out. No spam, no account. Demo only — nothing is sent or stored.</p>
+</form>
+<button type="button" class="bt-back" data-bt-back>&larr; Back</button>
+</div>
+
+<div id="btScreen3" class="bt-hidden">
+<span class="bt-check" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+<h4>Request received</h4>
+<p class="bt-sub" id="btConfirmPromise"></p>
+<div class="bt-sms"><div class="from">Text message · arrives within a minute</div><span id="btConfirmSms"></span></div>
+<p class="bt-consent">Same words on screen and by text, with a reference number the customer can quote. In this demo, no text is actually sent.</p>
+<button type="button" class="bt-back" id="btAgain">Start another request</button>
+</div>
+
+</div>
+</div></div>
+</div>
+
+<div>
+<p class="bt-side-label">The business <span>— what happens the second a request lands</span></p>
+<div class="bt-panel">
+<div class="bt-empty" id="btBizEmpty">
+<h4>No requests yet</h4>
+<p style="margin:0">Send one from the phone and the instant alert, escalation timers, and pipeline appear here.</p>
+</div>
+<div id="btBizLive" class="bt-hidden">
+<div class="bt-alert" id="btAlertCard">
+<div class="bt-alert-top">
+<div class="bt-alert-title"><span class="bt-dot" id="btAlertDot"></span><span id="btAlertTitle"></span></div>
+<span class="bt-elapsed" id="btElapsed">0:00 since request</span>
+</div>
+<dl id="btAlertFields"></dl>
+<p class="bt-small" style="margin:12px 0 0">Sent by text + email to the owner / dispatch phone, with tap-to-call, tap-to-text, and mark-contacted.</p>
+</div>
+<div class="bt-timers">
+<h4>Escalation timers — so a lead never dies in a pocket</h4>
+<ul id="btTimerList"></ul>
+</div>
+<div class="bt-pipe">
+<h4>Pipeline</h4>
+<p class="bt-small" style="margin:0">One simple board, no CRM bloat. Every request lives in exactly one stage; a &ldquo;New&rdquo; older than its timer is the only red thing anyone has to look at. Walk it through:</p>
+<div class="bt-pipe-steps" id="btPipeSteps"></div>
+<div class="bt-actions" id="btPipeActions"></div>
+<div class="bt-would bt-hidden" id="btWouldSend">
+<div class="tag">Text the customer would get (demo — not sent)</div>
+<div class="bt-bubble" id="btWouldSendText"></div>
+</div>
+</div>
+</div>
+<div class="bt-reset-row"><button type="button" class="btn bt-btn-line" id="btReset">Reset the demo</button></div>
+</div>
+<p class="booking-note"><strong>The response-time promise is set with you, not for you.</strong> A live flow only promises what you can keep — nights and weekends included. A safer default: &ldquo;We respond within one business hour. Emergencies: call anytime.&rdquo;</p>
+</div>
+</div>
+
+<div class="bt-pitch">
+<h3>The automations <span class="a">around the booking</span></h3>
+<p class="sub">Exact-slot booking works for haircuts. It breaks for crews: job lengths move, emergencies jump the queue, and a form can&rsquo;t know what&rsquo;s behind the wall. This flow promises only what your business can keep — and Workboot&rsquo;s system does the chasing around it.</p>
+<ul class="auto-list">
+<li><span class="auto-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span><h4>Missed-call text-back</h4><p>On a job and can&rsquo;t pick up? Within about a minute the caller gets a text — &ldquo;Sorry we missed you, what do you need?&rdquo; — instead of dialing the next name on Google. Replies land in the same pipeline as form requests.</p></span></li>
+<li><span class="auto-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span><span><h4>Confirmed windows &amp; reminders</h4><p>You tap a real arrival window, the customer replies YES in the same thread, and reminder and on-the-way texts follow automatically. Fewer no-shows, fewer &ldquo;are you still coming?&rdquo; calls.</p></span></li>
+<li><span class="auto-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span><h4>Quote follow-up</h4><p>Bigger quotes go quiet. Automatic check-ins on day 1, 3, and 7 — then it stops. Every cadence stops on reply and honours STOP instantly. Never a drip campaign.</p></span></li>
+<li><span class="auto-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.35l-5.8 3.05 1.1-6.47L2.6 9.35l6.5-.95z"/></svg></span><span><h4>Review ask after every job</h4><p>When the work is done, a short text with a direct link asks for an honest Google review — timed while the good experience is fresh. Never gated, never tied to a discount.</p></span></li>
+<li><span class="auto-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></span><span><h4>Rebooking &amp; repeat reminders</h4><p>Seasonal tune-ups, annual cleanings, maintenance due — past customers who opted in get a timely nudge and a one-tap way back in. Separate opt-in, never bundled into booking consent.</p></span></li>
+<li><span class="auto-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span><h4>Every door, tagged</h4><p>Google Profile, website, service cards, text, Facebook, QR code on the truck — each request is tagged with its source, so reporting can say &ldquo;Google sent 14 requests, 9 booked&rdquo; instead of guessing. Try the source picker above.</p></span></li>
+</ul>
+
+<div class="bt-tabs" role="tablist" aria-label="Sample message scripts" id="btScriptTabs"></div>
+<div id="btScriptPanels"></div>
+
+<p class="booking-note"><strong>Built around your business, not the other way round.</strong> Plumbers, HVAC, electricians, cleaners, movers, groomers, auto shops — your services, your service area, your hours, your wording. It sits behind your Google Profile and website, and enquiries land where you want them: your phone, your inbox, or both. Your customer list stays yours.</p>
+<p style="margin-top:24px"><a class="btn p" href="index.html#preview">Get this for my business <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
+</div>
+</div></section>
+
+<script>(function(){
+"use strict";
+/* Adapted from Matt's Booking Tool Template — demo only, sends nothing. */
+var CONFIG={
+  businessName:"Northside Plumbing & Heating",
+  shortName:"Northside",
+  phone:"(403) 555-0142",
+  promise:"We respond within one business hour. Emergencies: call anytime.",
+  triage:[
+    {id:"emergency",label:"Emergency",examples:"No heat, flooding, sewer backup",urgency:"red"},
+    {id:"repair",label:"Repair",examples:"Leak, no hot water, drain problem — needs fixing this week",urgency:"orange"},
+    {id:"quote",label:"Quote a big job",examples:"Repipe, furnace or tank replacement, larger project",urgency:"blue"},
+    {id:"maintenance",label:"Maintenance",examples:"Seasonal check, tune-up, tank age check",urgency:"orange"},
+    {id:"commercial",label:"Commercial",examples:"Business, property manager, or landlord",urgency:"orange"},
+    {id:"unsure",label:"Not sure",examples:"Something else — describe it and we\u2019ll sort it out",urgency:"orange"}
+  ]
+};
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var state={triage:null,when:"Today",time:"Morning",contact:"Text me",request:null,stage:0,lost:false,timer:null,startedAt:0,counter:0};
+var STAGES=["New","Contacted","Window confirmed","Quoted","Won","Job done","Review asked"];
+
+var triageBox=$("btTriage");
+CONFIG.triage.forEach(function(t){
+  var b=document.createElement("button");b.type="button";
+  if(t.id==="emergency")b.className="urgent";
+  b.innerHTML="<b>"+esc(t.label)+"</b><span>"+esc(t.examples)+"</span>";
+  b.addEventListener("click",function(){
+    state.triage=t;
+    if(t.id==="emergency"){$("btCallMsg").style.display="none";show("btScreenEmerg",1);}
+    else openDetails();
+  });
+  triageBox.appendChild(b);
+});
+function show(id,bar){
+  ["btScreen1","btScreenEmerg","btScreen2","btScreen3"].forEach(function(s){$(s).classList.toggle("bt-hidden",s!==id);});
+  [1,2,3].forEach(function(n){$("btBar"+n).classList.toggle("on",n<=bar);});
+}
+function openDetails(){
+  $("btPicked").textContent=state.triage.label;
+  if(state.triage.id==="emergency")setChips("when","ASAP");
+  show("btScreen2",2);
+}
+$("btEmergContinue").addEventListener("click",openDetails);
+$("btCallBtn").addEventListener("click",function(){$("btCallMsg").style.display="block";});
+document.querySelectorAll("[data-bt-back]").forEach(function(b){b.addEventListener("click",function(){show("btScreen1",1);});});
+$("btAgain").addEventListener("click",function(){show("btScreen1",1);});
+
+var chipGroups={
+  when:{el:$("btChipsWhen"),options:["ASAP","Today","Tomorrow","This week"]},
+  time:{el:$("btChipsTime"),options:["Morning","Afternoon","Evening"]},
+  contact:{el:$("btChipsContact"),options:["Text me","Call me"]}
+};
+Object.keys(chipGroups).forEach(function(key){
+  chipGroups[key].options.forEach(function(opt){
+    var b=document.createElement("button");b.type="button";b.textContent=opt;
+    b.setAttribute("aria-pressed",state[key]===opt?"true":"false");
+    b.addEventListener("click",function(){setChips(key,opt);});
+    chipGroups[key].el.appendChild(b);
+  });
+});
+function setChips(key,opt){
+  state[key]=opt;
+  Array.prototype.forEach.call(chipGroups[key].el.children,function(b){b.setAttribute("aria-pressed",b.textContent===opt?"true":"false");});
+}
+
+$("btDetails").addEventListener("submit",function(e){
+  e.preventDefault();
+  state.counter+=1;
+  var ref="REQ-"+String(1000+state.counter*7+(Date.now()%89));
+  state.request={
+    ref:ref,
+    service:state.triage?state.triage.label:"Not sure",
+    urgency:state.triage?state.triage.urgency:"orange",
+    name:$("btName").value.trim()||"Jordan S.",
+    mobile:$("btMobile").value.trim()||"(403) 555-0123",
+    area:$("btArea").value.trim()||"NW Calgary",
+    notes:$("btNotes").value.trim(),
+    when:state.when,time:state.time,contact:state.contact,
+    source:$("btSource").value
+  };
+  state.stage=0;state.lost=false;
+  var r=state.request;
+  var verb=r.contact==="Text me"?"text":"call";
+  $("btConfirmPromise").textContent=CONFIG.promise;
+  $("btConfirmSms").textContent="Thanks, "+r.name+" \u2014 "+CONFIG.businessName+" got your request #"+r.ref+": "+r.service+", "+r.when.toLowerCase()+" ("+r.time.toLowerCase()+"). We\u2019ll "+verb+" you to confirm your arrival window. Emergency in the meantime? Call "+CONFIG.phone+".";
+  show("btScreen3",3);
+  renderBusiness();
+});
+
+var TIMERS={
+  red:["Unacknowledged after 5 min \u2192 alert the second person","After 15 min \u2192 alert again + flag it","Customer already offered the call-first branch"],
+  orange:["Unacknowledged after 30 min (business hours) \u2192 reminder","After 2 hours \u2192 alert the second person","After hours: held politely until morning, customer already told so"],
+  blue:["Unacknowledged after 30 min (business hours) \u2192 reminder","After 2 hours \u2192 alert the second person","Quote sent \u2192 follow-up on day 1, 3, and 7, then stop"]
+};
+var URGENCY_WORD={red:"NEW EMERGENCY",orange:"NEW REQUEST",blue:"NEW QUOTE REQUEST"};
+
+function renderBusiness(){
+  var r=state.request;
+  $("btBizEmpty").classList.add("bt-hidden");
+  $("btBizLive").classList.remove("bt-hidden");
+  $("btAlertCard").className="bt-alert "+r.urgency;
+  $("btAlertDot").className="bt-dot "+r.urgency;
+  $("btAlertTitle").textContent=URGENCY_WORD[r.urgency]+" \u2014 "+r.service+"  (#"+r.ref+")";
+  var rows=[
+    ["Customer",r.name+" \u00B7 "+r.mobile],
+    ["Area",r.area],
+    ["Wants",r.when+", "+r.time.toLowerCase()+" \u00B7 prefers "+(r.contact==="Text me"?"text":"a call")],
+    ["Source",r.source]
+  ];
+  if(r.notes)rows.push(["Notes","\u201C"+r.notes+"\u201D"]);
+  $("btAlertFields").innerHTML=rows.map(function(x){return "<dt>"+esc(x[0])+"</dt><dd>"+esc(x[1])+"</dd>";}).join("");
+  $("btTimerList").innerHTML=TIMERS[r.urgency].map(function(t){return "<li>"+esc(t)+"</li>";}).join("");
+  state.startedAt=Date.now();
+  clearInterval(state.timer);tick();
+  state.timer=setInterval(tick,1000);
+  $("btWouldSend").classList.add("bt-hidden");
+  renderPipeline();
+}
+function tick(){
+  var s=Math.floor((Date.now()-state.startedAt)/1000);
+  $("btElapsed").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0")+" since request";
+}
+function stageMessage(stage){
+  var r=state.request,B=CONFIG.businessName;
+  switch(stage){
+    case 1:return "Hi "+r.name+", it\u2019s "+B+" \u2014 got your request #"+r.ref+". Quick question or two and we\u2019ll lock in a window. Reply here anytime.";
+    case 2:return "Hi "+r.name+", it\u2019s "+B+". We can be there "+(r.when==="ASAP"?"today":r.when.toLowerCase())+" between 9\u201311 a.m. Reply YES to confirm, or tell us a better time. What\u2019s the best address for the visit?";
+    case 3:return "Your quote from "+B+" is attached, "+r.name+". Questions? Reply here. (Follow-up is automatic on day 3 and day 7, then it stops.)";
+    case 4:return "You\u2019re booked, "+r.name+". We\u2019ll text a reminder the day before and again when we\u2019re on the way. Need to reschedule? Just reply to this thread.";
+    case 5:return "Thanks for having "+B+" out, "+r.name+". Anything not right with the job, reply here and we\u2019ll make it right.";
+    case 6:return "Thanks again, "+r.name+". If we earned it, a short Google review helps the next customer find us \u2014 direct link included. And if you\u2019d like a seasonal reminder, reply REMIND \u2014 separate opt-in, no other messages.";
+    default:return "";
+  }
+}
+function renderPipeline(){
+  var box=$("btPipeSteps");box.innerHTML="";
+  STAGES.forEach(function(label,i){
+    if(i>0){var a=document.createElement("span");a.className="arr";a.textContent="\u2192";box.appendChild(a);}
+    var s=document.createElement("span");s.className="st";var text=label;
+    if(state.lost&&i===4){s.className+=" lost";text="Lost";}
+    else if(i<state.stage)s.className+=" done";
+    else if(i===state.stage&&!state.lost)s.className+=" now";
+    s.textContent=text;box.appendChild(s);
+  });
+  var actions=$("btPipeActions");actions.innerHTML="";
+  function addBtn(label,cls,fn){
+    var b=document.createElement("button");b.type="button";b.className="btn "+cls;b.textContent=label;
+    b.addEventListener("click",fn);actions.appendChild(b);
+  }
+  function advance(to){
+    state.stage=to;
+    var msg=stageMessage(to);
+    if(msg){$("btWouldSendText").textContent=msg;$("btWouldSend").classList.remove("bt-hidden");}
+    renderPipeline();
+  }
+  if(state.lost){
+    var p=document.createElement("p");p.className="bt-small";p.style.margin="0";
+    p.textContent="Marked Lost. The thread stays open \u2014 if they reply in three months, it picks back up with the full history.";
+    actions.appendChild(p);return;
+  }
+  var next=["Mark contacted","Confirm a window","Send the quote","Mark won","Mark job done","Ask for the review"][state.stage];
+  if(next)addBtn(next,"bt-btn-teal",function(){advance(state.stage+1);});
+  if(state.stage===3)addBtn("Mark lost","bt-btn-line",function(){
+    state.lost=true;state.stage=4;
+    $("btWouldSendText").textContent="We\u2019ll close this out for now, "+state.request.name+". When you\u2019re ready, reply here and we\u2019ll pick it back up.";
+    $("btWouldSend").classList.remove("bt-hidden");
+    renderPipeline();
+  });
+  if(state.stage===6){
+    var done=document.createElement("p");done.className="bt-small";done.style.margin="0";
+    done.textContent="Loop closed: booked, reviewed, and a separate opt-in for next time. Reset to run another scenario.";
+    actions.appendChild(done);
+  }
+}
+$("btReset").addEventListener("click",function(){
+  clearInterval(state.timer);
+  state.triage=null;state.request=null;state.stage=0;state.lost=false;
+  $("btBizLive").classList.add("bt-hidden");
+  $("btBizEmpty").classList.remove("bt-hidden");
+  $("btWouldSend").classList.add("bt-hidden");
+  show("btScreen1",1);
+});
+
+/* Sample message scripts (wording set per business) */
+var B=CONFIG.shortName;
+var SCRIPTS=[
+  {tab:"Missed-call text-back",intro:"The money flow. A call goes unanswered and within about a minute the caller gets a text; replies land in the same pipeline as form requests.",
+   msgs:[["Within about a minute of a missed call","Hi, this is "+B+" \u2014 sorry we missed your call, we\u2019re likely on a job. What do you need help with? Reply here with a photo if you can, and we\u2019ll get right back to you. Emergency? Call us again."]]},
+  {tab:"After hours",intro:"Emergencies take the call path, exactly as on the first screen. Everything else is accepted honestly \u2014 a 2 a.m. auto-reply pretending someone is awake costs more trust than it buys.",
+   msgs:[["Non-emergency, after hours","Thanks, Jordan \u2014 "+B+" got your request. We\u2019ll confirm first thing in the morning. If it turns urgent overnight, call "+CONFIG.phone+"."],
+         ["Emergency, any hour","This sounds urgent. Call us now \u2014 "+CONFIG.phone+". Can\u2019t talk? Send the 30-second form and we\u2019ll call you right back."]]},
+  {tab:"Quote follow-up",intro:"Bigger quotes go quiet. Automatic, stop-on-reply, three touches \u2014 then stop. Never a drip campaign.",
+   msgs:[["Day 1","Your quote from "+B+" is attached. Questions? Reply here."],
+         ["Day 3","Still thinking it over, Jordan? Happy to walk through options \u2014 no pressure."],
+         ["Day 7","We\u2019ll close this out for now. When you\u2019re ready, reply here and we\u2019ll pick it back up."]]},
+  {tab:"No-response chase",intro:"When you can\u2019t reach the customer: immediate text, +2 hours, next morning, day 3 \u2014 then stop and mark Lost. Every message is about their request.",
+   msgs:[["Immediate","Hi Jordan, it\u2019s "+B+" about your request. What\u2019s the best time to reach you?"],
+         ["+2 hours","Still need a hand with that repair, Jordan? Reply here and we\u2019ll sort out a window."],
+         ["Next morning","Morning, Jordan \u2014 "+B+" here. Happy to book this week if you still need it."],
+         ["Day 3, then stop","We\u2019ll close this request for now. Reply anytime and we\u2019ll pick it back up."]]},
+  {tab:"Review + reminder",intro:"The loop closing. The review ask is honest, never gated, never tied to a discount. Seasonal reminders are a separate, explicit opt-in \u2014 never bundled into the booking consent.",
+   msgs:[["Day after the job is marked done","Thanks for having "+B+" out, Jordan. If we earned it, a short Google review helps the next customer in Calgary find us \u2014 direct link included."],
+         ["Separate reminder opt-in","Want a heads-up before your next seasonal check? Reply REMIND and we\u2019ll send one text when it\u2019s time. Nothing else, and STOP ends it anytime."]]}
+];
+var tabBox=$("btScriptTabs"),panelBox=$("btScriptPanels");
+SCRIPTS.forEach(function(s,i){
+  var b=document.createElement("button");b.type="button";b.textContent=s.tab;
+  b.setAttribute("role","tab");b.setAttribute("aria-selected",i===0?"true":"false");
+  b.addEventListener("click",function(){selectTab(i);});
+  tabBox.appendChild(b);
+  var panel=document.createElement("div");
+  panel.className="bt-tab-panel"+(i===0?"":" bt-hidden");
+  panel.setAttribute("role","tabpanel");
+  panel.innerHTML="<p>"+esc(s.intro)+"</p>"+s.msgs.map(function(m){
+    return '<div class="bt-when">'+esc(m[0])+'</div><div class="bt-script">'+esc(m[1])+"</div>";
+  }).join("");
+  panelBox.appendChild(panel);
+});
+function selectTab(i){
+  Array.prototype.forEach.call(tabBox.children,function(b,n){b.setAttribute("aria-selected",n===i?"true":"false");});
+  Array.prototype.forEach.call(panelBox.children,function(p,n){p.classList.toggle("bt-hidden",n!==i);});
+}
+})();
+
+</script></body></html>
