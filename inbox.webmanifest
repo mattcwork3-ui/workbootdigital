@@ -1,0 +1,14 @@
+{
+  "name": "Workboot Enquiries",
+  "short_name": "Workboot",
+  "id": "/inbox/",
+  "start_url": "/inbox/",
+  "scope": "/inbox/",
+  "display": "standalone",
+  "background_color": "#f2f6fb",
+  "theme_color": "#0b2243",
+  "icons": [
+    { "src": "/inbox-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/inbox-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Interactive trade demo — Workboot Digital Sample Trade Site</title>
+
+
+
+<style>
+:root{
+  --ice:#EEF4F8; --ice2:#DCEAF3; --blue:#0B6BCB; --blue-d:#084E96; --ember:#BD4500;
+  --slate:#10222E; --slate2:#33505F; --mut:#5A7282; --line:#C9DCE8; --card:#fff;
+  --green:#178A4C; --gold:#F2A900; --radius:18px;
+  --shadow:0 18px 44px rgba(16,34,46,.13); --shadow-s:0 6px 20px rgba(16,34,46,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Barlow",system-ui,sans-serif;color:var(--slate);background:var(--ice);line-height:1.55;
+  padding-bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:861px){body{padding-bottom:0}}
+img{max-width:100%;display:block}
+a{color:var(--blue-d)}
+button{font:inherit;cursor:pointer;min-height:44px}
+h1,h2,h3,.cond{font-family:"Barlow Condensed","Barlow",sans-serif;line-height:1.02;letter-spacing:.01em;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.eyebrow{font-weight:800;letter-spacing:.16em;font-size:.78rem;text-transform:uppercase;color:var(--ember)}
+.sec-title{font-size:clamp(2.1rem,5vw,3.4rem);font-weight:700;text-transform:uppercase;margin:.35rem 0 .6rem}
+.lede{font-size:1.12rem;color:var(--slate2);max-width:760px;margin:0}
+.sample-tag{display:inline-block;background:var(--slate);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.14em;
+  padding:.22rem .55rem;border-radius:999px;text-transform:uppercase;vertical-align:middle}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;border-radius:12px;
+  padding:.85rem 1.35rem;font-weight:800;font-size:1rem;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-ember{background:var(--ember);color:#fff;box-shadow:0 10px 24px rgba(232,93,12,.35)}
+.btn-ember:hover{background:#9C3900}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:var(--blue-d)}
+.btn-ghost{background:#fff;color:var(--slate);border:2px solid var(--line)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue-d)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+
+/* top banner + header */
+.topbar{background:var(--slate);color:#DCEAF3;font-size:.9rem;padding:.55rem 0}
+.topbar .wrap{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center}
+.topbar b{color:#fff}.topbar a{color:#FFB27A;font-weight:700}
+header.site{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:1rem;padding-top:.7rem;padding-bottom:.7rem}
+.logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--slate);min-width:0}
+.logo-mark{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:linear-gradient(140deg,var(--blue),var(--blue-d));
+  color:#fff;display:grid;place-items:center;font-family:"Barlow Condensed";font-weight:700;font-size:1.25rem;position:relative}
+.logo-mark::after{content:"";position:absolute;right:-3px;bottom:-3px;width:14px;height:14px;border-radius:50%;background:var(--ember);border:3px solid #fff}
+.logo-name{font-family:"Barlow Condensed";font-weight:700;font-size:1.35rem;line-height:1;text-transform:uppercase}
+.logo-sub{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+nav.main{margin-left:auto;display:flex;gap:1.1rem;align-items:center}
+nav.main a{color:var(--slate2);text-decoration:none;font-weight:700;padding:.5rem 0}
+nav.main a:hover{color:var(--blue)}
+@media(max-width:900px){nav.main a:not(.btn){display:none}}
+
+/* trade switcher */
+.switcher{background:#fff;border-bottom:1px solid var(--line);padding:14px 0}
+.switcher .wrap{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.switcher p{margin:0;font-weight:800}
+.switcher p span{display:block;font-weight:500;color:var(--mut);font-size:.88rem}
+.trade-pills{display:flex;gap:.5rem;flex-wrap:wrap;margin-left:auto}
+.trade-pill{border:2px solid var(--line);background:var(--ice);border-radius:999px;padding:.55rem 1rem;font-weight:800;color:var(--slate2)}
+.trade-pill[aria-pressed="true"]{background:var(--slate);border-color:var(--slate);color:#fff}
+@media(max-width:700px){.trade-pills{margin-left:0}}
+
+/* hero */
+.hero{padding:44px 0 0;background:linear-gradient(180deg,#fff 0%,var(--ice) 78%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center}
+.hero h1{font-size:clamp(2.9rem,7vw,5rem);font-weight:700;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero h1 .ember{color:var(--ember)}
+.hero-sub{font-size:1.18rem;color:var(--slate2);max-width:560px}
+.hero-ctas{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.3rem 0 1rem}
+.trust-row{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1.2rem;padding:0;list-style:none}
+.trust-row li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-weight:700;font-size:.9rem}
+.trust-row li::before{content:"✓ ";color:var(--green);font-weight:800}
+.hero-note{color:var(--mut);font-size:.92rem}
+.hero-visual{position:relative}
+.hero-img{border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow);width:100%;aspect-ratio:4/3;object-fit:cover;object-position:left center;background:#EAF2F7}
+.float-card{position:absolute;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:.8rem 1rem;border:1px solid var(--line)}
+.float-rating{left:-14px;bottom:26px;max-width:250px}
+.float-book{right:-10px;top:18px;max-width:240px}
+.stars{color:var(--gold);letter-spacing:.12em;font-size:1.05rem}
+.float-card b{display:block}
+.float-card small{color:var(--mut)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.float-rating{left:10px}.float-book{right:10px}}
+.hero-strip{margin-top:38px;background:var(--slate);color:#fff;border-radius:20px 20px 0 0;padding:1.1rem 1.4rem;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.hero-strip b{font-family:"Barlow Condensed";font-size:1.7rem;display:block;line-height:1}
+.hero-strip span{color:#B9D2E2;font-size:.88rem}
+@media(max-width:700px){.hero-strip{grid-template-columns:1fr 1fr}}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.8rem}
+@media(max-width:900px){.svc-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.svc-grid{grid-template-columns:1fr}}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;box-shadow:var(--shadow-s);
+  display:flex;flex-direction:column;gap:.45rem}
+.svc-icon{width:48px;height:48px;border-radius:13px;background:var(--ice2);color:var(--blue-d);display:grid;place-items:center;
+  font-family:"Barlow Condensed";font-weight:700;font-size:1.15rem}
+.svc h3{font-size:1.45rem;text-transform:uppercase}
+.svc p{margin:0;color:var(--slate2);flex:1}
+.svc-foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem;border-top:1px dashed var(--line);padding-top:.7rem}
+.price{font-weight:800}.price small{display:block;color:var(--mut);font-weight:600}
+.svc-book{border:0;background:var(--ice);color:var(--blue-d);font-weight:800;border-radius:10px;padding:.55rem .9rem}
+.svc-book:hover{background:var(--blue);color:#fff}
+
+/* google mock + reviews */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.gmock{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.gmock-search{padding:1rem 1.2rem;border-bottom:1px solid var(--line);display:flex;gap:.6rem;align-items:center}
+.search-box{flex:1;border:1px solid var(--line);border-radius:999px;padding:.6rem 1rem;color:var(--slate2);background:#FBFDFE}
+.gmap{height:150px;background:
+  linear-gradient(90deg,transparent 49%,rgba(255,255,255,.9) 49%,rgba(255,255,255,.9) 51%,transparent 51%),
+  linear-gradient(transparent 46%,rgba(255,255,255,.9) 46%,rgba(255,255,255,.9) 54%,transparent 54%),
+  linear-gradient(135deg,#DCEEDB,#CFE6F2 55%,#E7EFE0);position:relative}
+.gpin{position:absolute;left:52%;top:34%;transform:translate(-50%,-100%);background:var(--ember);color:#fff;font-weight:800;
+  padding:.3rem .7rem;border-radius:999px;box-shadow:var(--shadow-s);white-space:nowrap}
+.gpin::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--ember);border-bottom:0}
+.glist{padding:.4rem 1.2rem 1.1rem}
+.grow{display:flex;gap:.9rem;padding:.9rem 0;border-bottom:1px solid #E6EFF5}
+.grow:last-child{border-bottom:0}
+.grow.dim{filter:grayscale(1)}
+.grank{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:var(--ice2);display:grid;place-items:center;font-weight:800}
+.grow.top .grank{background:var(--ember);color:#fff}
+.grow b{display:block}.grow small{color:var(--mut)}
+.gactions{display:flex;gap:.5rem;margin-top:.45rem;flex-wrap:wrap}
+.gactions span{border:1.5px solid var(--blue);color:var(--blue-d);border-radius:999px;padding:.2rem .75rem;font-weight:700;font-size:.88rem}
+.review{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem 1.25rem;box-shadow:var(--shadow-s);margin-bottom:1rem}
+.review p{margin:.4rem 0;color:var(--slate2)}
+.review footer{display:flex;gap:.6rem;align-items:center;color:var(--mut);font-size:.92rem}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
+.checklist{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.55rem}
+.checklist li{padding-left:1.9rem;position:relative;color:var(--slate2)}
+.checklist li::before{content:"✓";position:absolute;left:0;top:0;width:1.35rem;height:1.35rem;border-radius:50%;
+  background:#E2F3E9;color:var(--green);display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.checklist b{color:var(--slate)}
+
+/* loop */
+.loop-sec{background:var(--slate);color:#fff}
+.loop-sec .lede{color:#B9D2E2}
+.loop-sec .eyebrow{color:#FFB27A}
+.loop-title{font-size:clamp(2.3rem,6vw,4.2rem);font-weight:700;text-transform:uppercase;max-width:900px}
+.loop-title span{display:block}
+.loop-title .hl{color:#6FB6F2}.loop-title .hl2{color:#FF8A3D}
+.tagline{font-size:1.25rem;font-weight:700;margin:1rem 0 0}
+.chain{display:grid;grid-template-columns:repeat(5,1fr);gap:.7rem;margin-top:2rem;position:relative}
+@media(max-width:900px){.chain{grid-template-columns:1fr}}
+.step-btn{text-align:left;background:#17303F;border:2px solid #2A4A5C;color:#fff;border-radius:16px;padding:1rem;position:relative;width:100%}
+.step-btn:hover{border-color:var(--blue)}
+.step-btn[aria-pressed="true"]{background:#fff;color:var(--slate);border-color:var(--ember)}
+.step-num{font-family:"Barlow Condensed";font-size:.95rem;font-weight:700;letter-spacing:.14em;color:#FF8A3D;text-transform:uppercase}
+.step-btn h3{font-size:1.6rem;text-transform:uppercase;margin:.15rem 0}
+.step-btn p{margin:0;font-size:.92rem;color:#B9D2E2}
+.step-btn[aria-pressed="true"] p{color:var(--slate2)}
+.step-arrow{position:absolute;right:-14px;top:50%;transform:translateY(-50%);z-index:2;width:26px;height:26px;border-radius:50%;
+  background:var(--ember);color:#fff;display:grid;place-items:center;font-weight:800}
+@media(max-width:900px){.step-arrow{right:50%;top:auto;bottom:-14px;transform:translateX(50%) rotate(90deg)}}
+.loop-detail{background:#fff;color:var(--slate);border-radius:20px;padding:1.6rem;margin-top:1.4rem;box-shadow:var(--shadow)}
+.loop-detail-grid{display:grid;grid-template-columns:auto 1fr 1fr;gap:1.6rem;align-items:start}
+@media(max-width:900px){.loop-detail-grid{grid-template-columns:1fr}}
+.stat-big{font-family:"Barlow Condensed";font-size:4.2rem;font-weight:700;color:var(--blue);line-height:.95}
+.stat-cap{color:var(--mut);max-width:220px;font-weight:600}
+.loop-detail h3{font-size:1.7rem;text-transform:uppercase;margin-bottom:.4rem}
+.loop-detail p{margin:0;color:var(--slate2)}
+.leads-box{background:var(--ice);border:1px dashed var(--blue);border-radius:14px;padding:1rem}
+.leads-box b{color:var(--blue-d)}
+.feeds-bar{margin-top:1.2rem;background:linear-gradient(90deg,var(--ember),#C24A00);border-radius:16px;padding:1.1rem 1.4rem;
+  display:flex;gap:1rem;align-items:center;flex-wrap:wrap;font-weight:700;font-size:1.08rem}
+.feeds-bar .loop-glyph{font-size:1.7rem;line-height:1}
+.journey{margin-top:2.2rem;background:#132A38;border:1px solid #2A4A5C;border-radius:20px;padding:1.6rem}
+.journey h3{font-size:1.8rem;text-transform:uppercase}
+.journey ol{margin:1rem 0 0;padding:0;list-style:none;display:grid;gap:0}
+.journey li{display:grid;grid-template-columns:110px 1fr;gap:1rem;padding:.8rem 0;border-bottom:1px solid #244252}
+.journey li:last-child{border-bottom:0}
+.journey time{font-weight:800;color:#FFB27A}
+.journey p{margin:0;color:#D7E6F0}.journey b{color:#fff}
+@media(max-width:560px){.journey li{grid-template-columns:1fr;gap:.15rem}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url("/barlow-condensed-latin-700-normal.woff2") format("woff2");font-display:swap}
+html{scroll-padding-top:90px}
+#recentJob{background:#dcf6ea;color:#123d30;padding:18px;overflow-wrap:anywhere}
+#workboot-cta{text-align:center}
+#workboot-cta .btn{margin-top:12px}
+.owner-result,.confirm-box{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span class="sample-tag">Sample site</span>
+  <span>Explore a fictional business by <b>Workboot Digital</b>. All bookings, reviews and figures are examples.</span>
+  <a href="/#sample-site">← Back to Workboot</a>
+</div></div>
+
+<header class="site"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Sample trade business home">
+    <span class="logo-mark" id="logoMark">SP</span>
+    <span><span class="logo-name" id="logoName">Summit</span><br><span class="logo-sub" id="logoSub">Plumbing &amp; Heating · Calgary</span></span>
+  </a>
+  <nav class="main" aria-label="Sample site">
+    <a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#loop">The 5 steps</a>
+    <a href="#automations">Automations</a><a href="#dashboard">Owner view</a>
+    <a class="btn btn-ember" href="#booking" style="padding:.6rem 1.1rem">Book online</a>
+  </nav>
+</div></header>
+
+<div class="switcher"><div class="wrap">
+  <p>Try it as your trade<span>Same Workboot system — swap the business on top.</span></p>
+  <div class="trade-pills" role="group" aria-label="Choose a sample trade">
+    <button class="trade-pill" data-trade="plumbing" aria-pressed="true">Plumbing</button>
+    <button class="trade-pill" data-trade="electrical" aria-pressed="false">Electrical</button>
+    <button class="trade-pill" data-trade="landscaping" aria-pressed="false">Landscaping</button>
+    <button class="trade-pill" data-trade="roofing" aria-pressed="false">Roofing / Painting</button>
+  </div>
+</div></div>
+
+<main id="top">
+<!-- HERO -->
+<div class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow" id="heroEyebrow">Calgary &amp; area · Same-day service</p>
+      <h1 id="heroHeadline">Hot water back <em>today.</em> No <span class="ember">phone tag.</span></h1>
+      <p class="hero-sub" id="heroSub">Leaking water heater at 7 a.m.? See real openings, pick a time, and get a confirmation text in under a minute — while we're already on a job.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-ember" href="#booking">Book online — 60 seconds</a>
+        <a class="btn btn-ghost" href="#booking" data-quote>Get a quote</a>
+      </div>
+      <ul class="trust-row" id="trustRow">
+        <li>Licensed &amp; insured</li><li>Upfront pricing</li><li>Text updates, start to finish</li>
+      </ul>
+      <p class="hero-note">Prefer to talk? <b id="heroPhone">(403) 555-0148</b> <span class="sample-tag">Sample number</span><br>
+      Serving Calgary, Airdrie, Cochrane, Chestermere, Okotoks, Strathmore, Red Deer, Brooks &amp; surrounding areas.</p>
+    </div>
+    <div class="hero-visual">
+      <img class="hero-img" id="heroImg" src="/sample-images/0.webp" fetchpriority="high"
+        alt="Tradesperson loading tools at the tailgate of a pickup truck on a tree-lined Calgary residential street">
+      <div class="float-card float-book"><small>Next opening · Sample</small><b id="floatBook">Today · 1:30–3:30 PM</b>
+        <small>Booked online, confirmed by text</small></div>
+      <div class="float-card float-rating"><span class="stars" aria-hidden="true">★★★★★</span>
+        <b>4.9 from 212 reviews</b><small>Sample rating — yours would show your real Google reviews</small></div>
+    </div>
+  </div>
+  <div class="hero-strip" aria-label="Sample business numbers">
+    <div><b>60 sec</b><span>to book online</span></div>
+    <div><b>24/7</b><span>booking &amp; text-back</span></div>
+    <div><b>SMS</b><span>missed-call follow-up</span></div>
+    <div><b>5 steps</b><span>one loop, below ↓</span></div>
+  </div>
+</div></div>
+
+<!-- CALGARY PHOTO BAND -->
+<section style="padding:44px 0 8px"><div class="wrap">
+  <div style="display:grid;grid-template-columns:1.25fr .75fr;gap:1rem" class="photo-band">
+    <figure style="margin:0;position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--shadow)">
+      <img src="/sample-images/1.jpeg" alt="Calgary downtown skyline rising behind suburban rooftops under a chinook arch" loading="lazy" style="width:100%;height:100%;min-height:260px;object-fit:cover">
+      <figcaption style="position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1.3rem 1.1rem;color:#fff;background:linear-gradient(transparent,rgba(16,34,46,.88))">
+        <b class="cond" style="font-size:1.7rem;text-transform:uppercase">Calgary &amp; area, covered</b><br>
+        <span>Calgary · Airdrie · Cochrane · Chestermere · Okotoks · Strathmore · Red Deer · Brooks &amp; surrounding areas</span>
+      </figcaption>
+    </figure>
+    <figure style="margin:0;position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--shadow)">
+      <img src="/sample-images/2.jpeg" alt="Pedestrian bridge over the Bow River with downtown Calgary towers behind" loading="lazy" style="width:100%;height:100%;min-height:260px;object-fit:cover">
+      <figcaption style="position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1.3rem 1.1rem;color:#fff;background:linear-gradient(transparent,rgba(16,34,46,.88))">
+        <b class="cond" style="font-size:1.7rem;text-transform:uppercase">Local, and found locally</b><br>
+        <span>Your Google Profile puts you on this map — in the neighbourhoods you actually work.</span>
+      </figcaption>
+    </figure>
+  </div>
+  <style>@media(max-width:800px){.photo-band{grid-template-columns:1fr!important}}</style>
+</div></section>
+
+<!-- SERVICES -->
+<section id="services"><div class="wrap">
+  <p class="eyebrow">Step 2 · Be chosen</p>
+  <h2 class="sec-title" id="svcTitle">Services, priced in the open</h2>
+  <p class="lede">Clear services and honest “from” prices are how you win the shortlist. No “call for pricing” dead ends — every service books straight into the calendar.</p>
+  <div class="svc-grid" id="svcGrid"></div>
+  <p style="color:var(--mut);margin-top:1rem">All prices shown are <b>sample “from” prices</b> for this fictional business. Your preview uses your real services and pricing signals.</p>
+</div></section>
+
+<!-- GOOGLE + REVIEWS -->
+<section id="reviews" style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
+  <p class="eyebrow">Steps 1–2 · Be seen, then be chosen</p>
+  <h2 class="sec-title">Show up. Get picked.</h2>
+  <p class="lede" style="margin-bottom:2rem">This is the moment that decides who gets the job: a phone, a map, and three businesses. Here's how this sample business shows up — and why it gets the tap.</p>
+  <div class="split">
+    <div>
+      <div class="gmock" aria-label="Mock Google search and maps result">
+        <div class="gmock-search"><span aria-hidden="true">🔍</span>
+          <span class="search-box" id="gSearch">plumber near me</span><span class="sample-tag">Mock</span></div>
+        <div class="gmap"><span class="gpin" id="gPin">Summit · 4.9 ★</span></div>
+        <div class="glist">
+          <div class="grow top"><span class="grank">1</span><div>
+            <b id="gName">Summit Plumbing &amp; Heating</b>
+            <small><span class="stars">★★★★★</span> 4.9 (212) · Sample · Open · Closes 8 PM</small><br>
+            <small id="gDesc">Same-day water heaters · Book online · Text updates</small>
+            <div class="gactions"><span>Call</span><span>Book online</span><span>Directions</span></div>
+          </div></div>
+          <div class="grow dim"><span class="grank">2</span><div><b>Another local company</b>
+            <small>★★★★☆ 4.2 (38) · No online booking</small></div></div>
+          <div class="grow dim"><span class="grank">3</span><div><b>Budget guys inc.</b>
+            <small>★★★☆☆ 3.6 (17) · Website from 2014</small></div></div>
+        </div>
+      </div>
+      <ul class="checklist">
+        <li><b>Complete Google Profile</b> — services, photos, hours, service areas, booking link.</li>
+        <li><b>Fresh reviews, answered</b> — every job feeds the next search result.</li>
+        <li><b>One-tap actions</b> — call, book, or get directions without hunting.</li>
+      </ul>
+    </div>
+    <div>
+      <div id="reviewList"></div>
+      <p style="color:var(--mut)"><span class="sample-tag">Sample reviews</span> Written for this fictional business to show placement and tone. Your site pulls in your real Google reviews — and the system below keeps new ones coming.</p>
+    </div>
+  </div>
+</div></section>
+<style>
+/* full-bleed photo hero */
+nav.main a.btn{color:#fff}
+.hero{position:relative;padding:0;background:var(--slate);overflow:hidden}
+.hero-visual{position:absolute;inset:0;z-index:0}
+.hero-visual::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(10,28,40,.92) 0%,rgba(10,28,40,.78) 46%,rgba(11,107,203,.28) 78%,rgba(16,34,46,.35) 100%),
+             linear-gradient(0deg,rgba(16,34,46,.75),transparent 45%)}
+.hero-img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center;border:0;border-radius:0;box-shadow:none}
+.hero-grid{position:static;display:block;padding:64px 0 30px;max-width:680px;color:#fff}
+.hero-grid>div:first-child{position:relative;z-index:2}
+.hero h1{color:#fff}.hero h1 em{color:#7FC1F5}.hero h1 .ember{color:#FF8A3D}
+.hero .eyebrow{color:#FFB27A}
+.hero-sub{color:#E3EFF7}
+.hero-note{color:#C7DCEA}
+.trust-row li{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(4px)}
+.trust-row li::before{color:#7BD88F}
+.float-card{z-index:3;color:var(--slate)}
+.float-book{right:22px;top:22px}
+.float-rating{left:auto;right:22px;bottom:118px}
+.hero-strip{position:relative;z-index:2;margin-top:26px;background:rgba(16,34,46,.88);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);border-bottom:0}
+@media(max-width:900px){
+  .hero-grid{padding:44px 0 20px}
+  .hero-visual::after{background:linear-gradient(180deg,rgba(10,28,40,.88),rgba(10,28,40,.72) 60%,rgba(16,34,46,.9))}
+  .float-book,.float-rating{display:none}
+}
+/* service photo cards */
+.svc{padding:0;overflow:hidden}
+.svc-photo{width:100%;height:150px;object-fit:cover}
+.svc-body{padding:1.1rem 1.25rem 1.25rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.svc-body p{flex:1}
+/* automation theatre */
+.auto-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.8rem 0 1rem}
+.auto-tab{border:2px solid var(--line);background:#fff;border-radius:999px;padding:.55rem 1rem;font-weight:800;color:var(--slate2)}
+.auto-tab[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.theatre{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.theatre-head{padding:1.4rem 1.6rem;border-bottom:1px solid var(--line);display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.theatre-head h3{font-size:2rem;text-transform:uppercase}
+.theatre-head p{margin:.2rem 0 0;color:var(--slate2);max-width:640px}
+.step-powers{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem}
+.step-powers span{background:var(--ice);border:1px solid var(--line);border-radius:999px;padding:.18rem .7rem;font-weight:800;font-size:.82rem;color:var(--blue-d)}
+.player-controls{margin-left:auto;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.progress-wrap{height:8px;background:var(--ice2)}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--ember));transition:width .5s ease}
+.theatre-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media(max-width:860px){.theatre-body{grid-template-columns:1fr}}
+.side{padding:1.4rem 1.6rem 1.6rem}
+.side-cust{background:linear-gradient(180deg,#F7FBFD,#EEF4F8);border-right:1px solid var(--line)}
+@media(max-width:860px){.side-cust{border-right:0;border-bottom:1px solid var(--line)}}
+.side-label{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;margin-bottom:1rem;display:flex;gap:.5rem;align-items:center}
+.side-cust .side-label{color:var(--blue-d)} .side-owner .side-label{color:var(--ember)}
+.phone{max-width:340px;margin:0 auto;background:var(--slate);border-radius:34px;padding:12px;box-shadow:var(--shadow)}
+.phone-screen{background:#F2F6F9;border-radius:24px;min-height:380px;padding:1rem .9rem;display:flex;flex-direction:column;gap:.6rem}
+.phone-head{text-align:center;font-weight:800;font-size:.9rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+.phone-head small{display:block;color:var(--mut);font-weight:600}
+.bubble{max-width:88%;padding:.65rem .85rem;border-radius:16px;font-size:.95rem;line-height:1.4;animation:pop .35s ease}
+.bubble small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:.15rem}
+.bubble.in{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.bubble.out{background:var(--blue);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.bubble.sys{background:#FFF3E8;border:1px solid #F6C89F;align-self:center;text-align:center;font-weight:700}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.owner-card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--ember);border-radius:14px;padding:.9rem 1rem;margin-bottom:.7rem;box-shadow:var(--shadow-s);animation:pop .35s ease}
+.owner-card small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ember)}
+.owner-card b{display:block;margin:.1rem 0}
+.owner-card p{margin:0;color:var(--slate2);font-size:.95rem}
+.owner-empty{border:1.5px dashed var(--line);border-radius:14px;padding:1.2rem;text-align:center;color:var(--mut)}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;padding:1.2rem 1.6rem;border-top:1px solid var(--line);background:#FBFDFE}
+@media(max-width:860px){.timeline{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.timeline{grid-template-columns:1fr}}
+.tl-step{text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:.8rem .9rem;color:var(--slate2)}
+.tl-step time{font-weight:800;color:var(--ember);font-size:.85rem}
+.tl-step b{display:block;color:var(--slate)}
+.tl-step.done{border-color:var(--blue)}
+.tl-step.now{border-color:var(--ember);background:#FFF7F0;box-shadow:var(--shadow-s)}
+.outcome{padding:1rem 1.6rem;background:var(--slate);color:#fff;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;font-size:1.05rem}
+.outcome b{color:#FFB27A}
+.outcome .btn{margin-left:auto;padding:.55rem 1rem}
+
+/* booking */
+.book-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:start}
+@media(max-width:900px){.book-grid{grid-template-columns:1fr}}
+.book-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:1.6rem}
+.book-steps{display:flex;gap:.4rem;margin-bottom:1.3rem}
+.book-steps span{flex:1;text-align:center;font-weight:800;font-size:.85rem;color:var(--mut);padding:.5rem .2rem;border-radius:10px;background:var(--ice)}
+.book-steps span.on{background:var(--blue);color:#fff}
+.book-steps span.done{background:#E2F3E9;color:var(--green)}
+.field-label{font-weight:800;margin:1.1rem 0 .5rem;display:block}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:#fff;border-radius:12px;padding:.6rem .95rem;font-weight:700;color:var(--slate2)}
+.chip[aria-pressed="true"]{background:var(--slate);border-color:var(--slate);color:#fff}
+.chip:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.book-card input,.book-card select{width:100%;padding:.75rem .9rem;border:2px solid var(--line);border-radius:12px;font:inherit;background:#FBFDFE}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}}
+.book-summary{background:var(--ice);border-radius:14px;padding:1rem;margin:1.2rem 0;color:var(--slate2)}
+.book-summary b{color:var(--slate)}
+.confirm-box{display:none;background:#EAF7EF;border:1.5px solid #9AD3B0;border-radius:16px;padding:1.2rem;margin-top:1.2rem}
+.confirm-box.show{display:block;animation:pop .4s ease}
+.confirm-box h3{font-size:1.6rem;text-transform:uppercase;color:var(--green)}
+.owner-result{display:none}
+.owner-result.show{display:block;animation:pop .4s ease}
+
+/* dashboard */
+.dash{background:var(--slate);border-radius:24px;box-shadow:var(--shadow);overflow:hidden;color:#fff}
+.dash-head{padding:1.2rem 1.5rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;border-bottom:1px solid #244252}
+.dash-head h3{font-size:1.7rem;text-transform:uppercase}
+.dash-head small{color:#9FBCCB}
+.dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:1.4rem 1.5rem}
+@media(max-width:900px){.dash-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.dash-grid{grid-template-columns:1fr}}
+.kpi{background:#17303F;border:1px solid #2A4A5C;border-radius:16px;padding:1.1rem}
+.kpi b{font-family:"Barlow Condensed";font-size:2.3rem;display:block;line-height:1}
+.kpi span{color:#B9D2E2;font-weight:600}
+.kpi em{display:block;font-style:normal;color:#7BD88F;font-weight:700;font-size:.9rem;margin-top:.3rem}
+.dash-cols{display:grid;grid-template-columns:1.2fr .8fr;gap:1rem;padding:0 1.5rem 1.5rem}
+@media(max-width:900px){.dash-cols{grid-template-columns:1fr}}
+.dash-panel{background:#fff;color:var(--slate);border-radius:16px;padding:1.2rem}
+.dash-panel h4{margin:0 0 .8rem;font-family:"Barlow Condensed";font-size:1.35rem;text-transform:uppercase}
+.job-row{display:flex;gap:.8rem;align-items:center;padding:.65rem 0;border-bottom:1px solid #E6EFF5}
+.job-row:last-child{border-bottom:0}
+.job-time{font-weight:800;color:var(--blue-d);white-space:nowrap}
+.job-row small{display:block;color:var(--mut)}
+.pill{margin-left:auto;font-size:.78rem;font-weight:800;border-radius:999px;padding:.2rem .65rem;white-space:nowrap}
+.pill.green{background:#E2F3E9;color:var(--green)} .pill.amber{background:#FFF3E0;color:#9A5B00}
+.pill.blue{background:var(--ice2);color:var(--blue-d)} .pill.ember{background:#FFE9DC;color:#B34A08}
+.bars{display:flex;align-items:flex-end;gap:.55rem;height:120px;margin-top:.6rem}
+.bar{flex:1;background:linear-gradient(180deg,var(--blue),var(--blue-d));border-radius:8px 8px 0 0;position:relative;min-height:14px}
+.bar.hot{background:linear-gradient(180deg,#F07B24,var(--ember))}
+.bar span{position:absolute;left:50%;transform:translateX(-50%);bottom:-1.5rem;font-size:.78rem;font-weight:700;color:var(--mut)}
+.bars-wrap{padding-bottom:1.7rem}
+
+/* contrast + route map */
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.8rem}
+@media(max-width:800px){.contrast{grid-template-columns:1fr}}
+.contrast-card{border-radius:20px;padding:1.5rem;border:1px solid var(--line)}
+.contrast-old{background:#F1F1EE;color:#555}
+.contrast-new{background:#fff;box-shadow:var(--shadow);border-color:var(--blue)}
+.contrast-card h3{font-size:1.6rem;text-transform:uppercase;margin-bottom:.7rem}
+.contrast-card ul{margin:0;padding-left:1.2rem;display:grid;gap:.45rem}
+.route{margin-top:1.8rem;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-s);overflow:hidden}
+.route-row{display:grid;grid-template-columns:240px 1fr;gap:1rem;padding:1rem 1.3rem;border-bottom:1px solid #E6EFF5;align-items:center}
+.route-row:last-child{border-bottom:0}
+@media(max-width:700px){.route-row{grid-template-columns:1fr;gap:.4rem}}
+.route-row b{font-size:1.05rem}
+.route-row small{display:block;color:var(--mut)}
+.route-steps{display:flex;gap:.4rem;flex-wrap:wrap}
+.route-steps span{background:var(--ice);border:1px solid var(--line);color:var(--blue-d);font-weight:800;font-size:.85rem;border-radius:999px;padding:.25rem .75rem}
+.route-steps span.all{background:var(--slate);color:#fff;border-color:var(--slate)}
+
+/* faq + cta + footer */
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.25rem;margin-bottom:.7rem}
+.faq summary{font-weight:800;cursor:pointer;padding:.35rem 0}
+.faq p{color:var(--slate2);margin:.5rem 0 .3rem}
+.final-cta{background:linear-gradient(140deg,var(--blue-d),var(--blue) 55%,#2B8FE0);color:#fff;border-radius:26px;padding:2.4rem;box-shadow:var(--shadow)}
+.final-cta h2{font-size:clamp(2.2rem,5.5vw,3.6rem);text-transform:uppercase;max-width:760px}
+.final-cta p{color:#D6EAF9;font-size:1.12rem;max-width:680px}
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.6rem}
+@media(max-width:800px){.cta-grid{grid-template-columns:1fr}}
+.cta-card{background:#fff;color:var(--slate);border-radius:18px;padding:1.4rem}
+.cta-card h3{font-size:1.6rem;text-transform:uppercase}
+.cta-card p{color:var(--slate2);font-size:1rem}
+footer.site{background:var(--slate);color:#B9D2E2;padding:2.4rem 0 3rem;font-size:.95rem}
+footer.site b{color:#fff}
+footer.site a{color:#FFB27A}
+.sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);
+  display:none;grid-template-columns:1fr 1.2fr 1.2fr;gap:.5rem;
+  padding:.55rem .7rem calc(.55rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.sticky-bar a{display:flex;align-items:center;justify-content:center;border-radius:12px;font-weight:800;text-decoration:none;padding:.7rem .3rem;text-align:center}
+.sb-call{border:2px solid var(--line);color:var(--slate)}
+.sb-book{background:var(--ember);color:#fff}
+.sb-preview{background:var(--slate);color:#fff}
+@media(max-width:860px){.sticky-bar{display:grid}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+
+<!-- THE LOOP -->
+<section class="loop-sec" id="loop"><div class="wrap">
+  <p class="eyebrow">The Customer Loop — five steps from the first search to the next job</p>
+  <h2 class="loop-title">
+    <span>Be seen. <span class="hl">Be chosen.</span></span>
+    <span>Be booked. <span class="hl2">Be reviewed.</span></span>
+    <span>Be hired again.</span>
+  </h2>
+  <p class="tagline">Break one step, the phone slows down. Fix all five, it does the opposite.</p>
+  <p class="lede" style="margin-top:.6rem">Tap each step. Watch how one hands the customer to the next — following one homeowner, Sarah, from a leaking water heater to a repeat booking.</p>
+
+  <div class="chain" id="chain" role="group" aria-label="The five steps"></div>
+  <div class="loop-detail" id="loopDetail" aria-live="polite"></div>
+  <div class="feeds-bar"><span class="loop-glyph" aria-hidden="true">↻</span>
+    <span>And it feeds itself: her review lifts the business in search, her repeat booking fills a quiet week, and her neighbour hears about it. <b>Every good job gives the next customer a reason to choose you.</b></span>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:1.6rem" class="step-photos">
+    <figure style="margin:0"><img src="/sample-images/0.webp" alt="Tradesperson at his truck on a Calgary residential street" loading="lazy" style="border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%"><figcaption style="padding:.5rem .2rem;color:#B9D2E2"><b style="color:#fff">1 · Be seen</b> — on her street, in her search results.</figcaption></figure>
+    <figure style="margin:0"><img src="/sample-images/3.webp" alt="Contractor with a tablet talking with a homeowner at her front steps" loading="lazy" style="border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%"><figcaption style="padding:.5rem .2rem;color:#B9D2E2"><b style="color:#fff">2–3 · Chosen &amp; booked</b> — quote, time and confirmation handled.</figcaption></figure>
+    <figure style="margin:0"><img src="/sample-images/4.webp" alt="Homeowner smiling at her phone beside the contractor in a finished backyard" loading="lazy" style="border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%"><figcaption style="padding:.5rem .2rem;color:#B9D2E2"><b style="color:#fff">4 · Be reviewed</b> — the review request lands while she's thrilled.</figcaption></figure>
+    <figure style="margin:0"><img src="/sample-images/5.webp" alt="Contractor shaking hands with a homeowner in a driveway, work truck behind" loading="lazy" style="border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%"><figcaption style="padding:.5rem .2rem;color:#B9D2E2"><b style="color:#fff">5 · Hired again</b> — the handshake that turns into next season's job. ↻</figcaption></figure>
+  </div>
+  <style>@media(max-width:900px){.step-photos{grid-template-columns:1fr 1fr!important}}@media(max-width:480px){.step-photos{grid-template-columns:1fr!important}}</style>
+
+  <div class="journey">
+    <h3>One customer, start to finish <span class="sample-tag">Sample story</span></h3>
+    <ol>
+      <li><time>Mon 7:04 AM</time><p><b>Be seen.</b> Sarah finds a puddle under the water heater. She searches “plumber near me” on her phone — Summit is first in the map results.</p></li>
+      <li><time>Mon 7:06 AM</time><p><b>Be chosen.</b> 4.9 stars, real photos, “water heater from $1,899” in the open. The other two listings don't show prices or booking. She taps Book.</p></li>
+      <li><time>Mon 7:07 AM</time><p><b>Be booked.</b> Service, time, three fields. Confirmation text lands before her coffee does. The owner gets the job card without touching the phone.</p></li>
+      <li><time>Tue 11:40 AM</time><p><b>Be reviewed.</b> Job done, hot water back. A timed text asks how it went, with a direct Google review link. Five stars, two sentences.</p></li>
+      <li><time>Next spring</time><p><b>Be hired again.</b> A service-due reminder for her annual flush. One tap rebooks. Her review has been selling the business to neighbours all year — back to <b>Be seen</b>. ↻</p></li>
+    </ol>
+  </div>
+</div></section>
+
+<!-- AUTOMATION THEATRE -->
+<section id="automations"><div class="wrap">
+  <p class="eyebrow">Automation theatre · Press play</p>
+  <h2 class="sec-title">Watch each automation run, both sides</h2>
+  <p class="lede">Six mock automations, each playing start to finish. Left: what the <b>customer</b> sees on their phone. Right: what the <b>owner</b> sees — usually while their hands are full. Nothing here sends a real message.</p>
+  <div class="auto-tabs" id="autoTabs" role="group" aria-label="Choose an automation"></div>
+
+  <div class="theatre">
+    <div class="theatre-head">
+      <div>
+        <h3 id="autoTitle"></h3>
+        <p id="autoDesc"></p>
+        <div class="step-powers" id="autoPowers"></div>
+      </div>
+      <div class="player-controls">
+        <button class="btn btn-ghost" id="btnPrev" aria-label="Previous step">← Step</button>
+        <button class="btn btn-ember" id="btnPlay">▶ Play example</button>
+        <button class="btn btn-ghost" id="btnNext" aria-label="Next step">Step →</button>
+      </div>
+    </div>
+    <div class="progress-wrap" role="progressbar" aria-label="Example progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressWrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="theatre-body">
+      <div class="side side-cust">
+        <p class="side-label">📱 Customer experience</p>
+        <div class="phone"><div class="phone-screen">
+          <div class="phone-head"><span id="phoneBiz">Summit Plumbing</span><small>Text message · Sample</small></div>
+          <div id="phoneThread" style="display:flex;flex-direction:column;gap:.6rem"></div>
+        </div></div>
+      </div>
+      <div class="side side-owner">
+        <p class="side-label">🧰 Owner experience</p>
+        <div id="ownerFeed"></div>
+      </div>
+    </div>
+    <div class="timeline" id="timeline"></div>
+    <div class="outcome"><span aria-hidden="true">🏁</span><span id="autoOutcome"></span>
+      <button class="btn btn-blue" id="btnReplay">↻ Replay</button></div>
+  </div>
+</div></section>
+
+<!-- BOOKING -->
+<section id="booking" style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
+  <p class="eyebrow">Step 3 · Be booked · Try it yourself</p>
+  <h2 class="sec-title">The 60-second booking widget</h2>
+  <p class="lede" style="margin-bottom:2rem">Click through it like a customer would. When you confirm, look right — that's what lands on the owner's side, instantly. It's a mock: nothing is sent or stored.</p>
+  <div class="book-grid">
+    <div class="book-card">
+      <div class="book-steps" id="bookSteps">
+        <span class="on">1 · Service</span><span>2 · Time</span><span>3 · Details</span><span>✓ Done</span>
+      </div>
+      <span class="field-label" id="svcLabel">What do you need?</span>
+      <div class="chips" id="bookServices" role="group" aria-labelledby="svcLabel"></div>
+      <span class="field-label">Pick a day</span>
+      <div class="chips" id="bookDays" role="group" aria-label="Pick a day"></div>
+      <span class="field-label">Pick a window</span>
+      <div class="chips" id="bookTimes" role="group" aria-label="Pick a time window"></div>
+      <span class="field-label">Your details — three fields, that's it</span>
+      <div class="form-grid">
+        <label>First name<input id="bkName" value="Sarah" autocomplete="off"></label>
+        <label>Mobile (for text updates)<input id="bkPhone" value="(403) 555-0119" autocomplete="off"></label>
+      </div>
+      <label style="display:block;margin-top:.8rem">Anything we should know? <span style="color:var(--mut);font-weight:500">(optional)</span>
+        <input id="bkNote" value="Water heater leaking at the base, garage access"></label>
+      <div class="book-summary" id="bookSummary" aria-live="polite"></div>
+      <button class="btn btn-ember" id="btnConfirm" style="width:100%">Confirm sample booking →</button>
+      <div class="confirm-box" id="confirmBox" aria-live="polite"></div>
+    </div>
+    <div>
+      <h3 class="cond" style="font-size:1.8rem;text-transform:uppercase;margin-bottom:.6rem">Owner side, same second</h3>
+      <div id="ownerWaiting" class="owner-empty">Waiting for a booking…<br><small>Confirm a sample booking to see what the owner receives.</small></div>
+      <div class="owner-result" id="ownerResult"></div>
+      <ul class="checklist">
+        <li><b>No phone tag.</b> The job books itself while you're under a sink.</li>
+        <li><b>Reminders included.</b> Day-before and on-the-way texts cut no-shows.</li>
+        <li><b>Every lead captured.</b> Missed call? It becomes a text thread, not a lost job.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- DASHBOARD -->
+<section id="dashboard"><div class="wrap">
+  <p class="eyebrow">Owner dashboard · Mock data</p>
+  <h2 class="sec-title">Your whole week, one screen</h2>
+  <p class="lede" style="margin-bottom:2rem">No spreadsheets, no sticky notes on the dash. Jobs, leads, quotes waiting on follow-up, reviews and repeat customers due — the loop, made visible.</p>
+  <div class="dash">
+    <div class="dash-head"><div><h3 id="dashName">Summit — Owner Dashboard</h3>
+      <small>Sample data for illustration</small></div>
+      <span class="sample-tag" style="margin-left:auto">Mock</span></div>
+    <div id="recentJob" hidden></div><div class="dash-grid">
+      <div class="kpi"><b>6</b><span>Jobs today</span><em>▲ 2 booked online overnight</em></div>
+      <div class="kpi"><b>3</b><span>New leads</span><em>1 from missed-call text-back</em></div>
+      <div class="kpi"><b>4</b><span>Quotes awaiting reply</span><em>Follow-ups sending automatically</em></div>
+      <div class="kpi"><b>12</b><span>Repeat customers due</span><em>Reminders queued for spring</em></div>
+    </div>
+    <div class="dash-cols">
+      <div class="dash-panel"><h4>Today's jobs</h4>
+        <div class="job-row"><span class="job-time">8:00 AM</span><div><b>Sarah M. — Water heater</b><small>Booked online · Reminder confirmed ✓</small></div><span class="pill green">Confirmed</span></div>
+        <div class="job-row"><span class="job-time">10:30 AM</span><div><b>Devon K. — Drain clearing</b><small>Missed-call text-back lead</small></div><span class="pill blue">On the way</span></div>
+        <div class="job-row"><span class="job-time">1:30 PM</span><div><b>Priya S. — Furnace tune-up</b><small>Repeat customer · Annual reminder</small></div><span class="pill amber">Awaiting reply</span></div>
+        <div class="job-row"><span class="job-time">3:00 PM</span><div><b>Quote visit — Bathroom rough-in</b><small>Quote follow-up scheduled Days 1, 3 and 7</small></div><span class="pill ember">Quote</span></div>
+      </div>
+      <div class="dash-panel"><h4>Reviews this month <span class="sample-tag">Sample</span></h4>
+        <p style="margin:0"><span class="stars">★★★★★</span> <b>4.9 average</b> · 18 new reviews<br>
+        <small style="color:var(--mut)">Latest: “Booked at 7 AM, hot water by lunch.” — Sarah M.</small></p>
+        <div class="bars-wrap"><div class="bars" aria-hidden="true">
+          <div class="bar" style="height:38%"><span>Jun</span></div>
+          <div class="bar" style="height:52%"><span>Jul</span></div>
+          <div class="bar" style="height:47%"><span>Aug</span></div>
+          <div class="bar" style="height:71%"><span>Sep</span></div>
+          <div class="bar hot" style="height:96%"><span>Oct</span></div>
+        </div></div>
+        <p style="margin:0;color:var(--mut);font-size:.92rem">Review requests went out automatically after every completed job.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="contrast">
+    <div class="contrast-card contrast-old">
+      <h3>The old way</h3>
+      <ul>
+        <li>Website nobody can read on a phone, last updated years ago</li>
+        <li>“Call for pricing” — so they call the next company instead</li>
+        <li>Missed call on a job = lead gone to a competitor</li>
+        <li>Quotes sent, then forgotten in an inbox</li>
+        <li>Great work, three reviews, invisible on Google</li>
+        <li>Repeat customers only if they remember your name</li>
+      </ul>
+    </div>
+    <div class="contrast-card contrast-new">
+      <h3>The Workboot way</h3>
+      <ul>
+        <li>Mobile-first site + complete Google Profile</li>
+        <li>Clear services, honest pricing signals, book in 60 seconds</li>
+        <li>Missed calls text back instantly and become leads</li>
+        <li>Polite automatic follow-ups until the quote gets an answer</li>
+        <li>Timed review requests after every job, replies prompted</li>
+        <li>Service reminders bring customers back on schedule</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="cond" style="font-size:2rem;text-transform:uppercase;margin-top:2.6rem">Which Workboot service powers which step</h3>
+  <div class="route" id="routeMap"></div>
+</div></section>
+
+<!-- FAQ -->
+<section class="faq" style="padding-top:0"><div class="wrap">
+  <p class="eyebrow">Straight answers</p>
+  <h2 class="sec-title">Questions owners ask</h2>
+  <div style="max-width:820px;margin-top:1.6rem">
+    <details open><summary>Is this a real business?</summary>
+      <p>No — it's a fictional sample built by Workboot Digital so you can see the whole system working before you commit to anything. </p></details>
+    <details><summary>Do I need to be “techy” to run this?</summary>
+      <p>No. Bookings, reminders, follow-ups and review requests run on their own. You get a simple dashboard and text/email alerts — if you can read a text, you can run it.</p></details>
+    <details><summary>What if I already have a website?</summary>
+      <p>That's what the free online presence audit is for. We check all five steps — Google Profile, site, booking, reviews, follow-up — and show you exactly where jobs are leaking before you spend a dollar.</p></details>
+    
+    <details><summary>Which areas do you serve?</summary>
+      <p>Calgary, Airdrie, Cochrane, Chestermere, Okotoks, Strathmore, Red Deer, Brooks and surrounding areas.</p></details>
+  </div>
+</div></section>
+
+<!-- FINAL CTA -->
+<section id="workboot-cta" class="wrap"><h2 class="sec-title">Where are your customers slipping away?</h2><a class="btn btn-ember" href="/#audit">Get my $0 preview →</a></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <p><b>Interactive trade demo</b> — a fictional sample trade site by <b>Workboot Digital</b>. The business, reviews, ratings, prices, bookings and dashboard figures on this page are mock examples, not real results. Nothing here is live on workbootdigital.ca, and no form on this page sends or stores anything.</p>
+  <p><a href="/#sample-site">← Back to Workboot Digital</a></p>
+  <p style="font-size:.85rem">Photo credits: Calgary skyline over suburbs by Michael from Calgary, AB, Canada (<a href="https://commons.wikimedia.org/wiki/File:Calgary_Downtown_Skyline_(13974748579).jpg" target="_blank" rel="noopener">CC BY 2.0</a>); Bow River bridge &amp; downtown Calgary by “Thank you for visiting my page” from Canada (<a href="https://commons.wikimedia.org/wiki/File:Calgary_A_Walk_Around_town_(29866605803).jpg" target="_blank" rel="noopener">CC BY 2.0</a>); trade photos via Pexels. Neighbourhood photos supplied by Workboot Digital.</p>
+</div></footer>
+
+<nav class="sticky-bar" aria-label="Quick actions">
+  <a class="sb-call" href="/#sample-site">Workboot</a>
+  <a class="sb-book" href="#booking">Book sample</a>
+  <a class="sb-preview" href="#dashboard">Owner view</a>
+</nav>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* ---------- TRADES ---------- */
+var TRADES={
+ plumbing:{mark:"SP",name:"Summit",sub:"Plumbing & Heating · Calgary",full:"Summit Plumbing & Heating",
+  eyebrow:"Calgary & area · Same-day service",headline:'Hot water back <em>today.</em> No <span class="ember">phone tag.</span>',
+  heroSub:"Leaking water heater at 7 a.m.? See real openings, pick a time, and get a confirmation text in under a minute — while we're already on a job.",
+  img:"/sample-images/0.webp",imgAlt:"Tradesperson loading tools at the tailgate of a pickup truck on a tree-lined Calgary residential street",
+  search:"plumber near me",gDesc:"Same-day water heaters · Book online · Text updates",floatBook:"Today · 1:30–3:30 PM",
+  trust:["Licensed & insured","Upfront pricing","Text updates, start to finish"],
+  services:[
+   ["WH","Water heater repair & replace","No hot water, leaking tank, or rumbling like a kettle? Same-day diagnosis and replacement options in writing.","from $1,899"],
+   ["DR","Drain clearing","Slow drains, backups and camera inspections — cleared and confirmed flowing before we leave.","from $179"],
+   ["FU","Furnace tune-up & repair","Alberta winters don't negotiate. Annual service, safety check and honest repair-vs-replace advice.","from $149"],
+   ["LK","Leak detection & repair","Find it, fix it, prove it's dry. Burst-pipe emergency response across Calgary & area.","from $249"],
+   ["BA","Bathroom & kitchen plumbing","Fixtures, rough-ins and renovations done clean, on schedule, and to code.","Free quote"],
+   ["MT","Annual home protection plan","Water heater flush, furnace service and priority booking — one reminder, zero remembering.","from $24/mo"]],
+  reviews:[
+   ["Sarah M.","Calgary NW","Booked at 7 AM from my phone, hot water by lunch. Got a text when the tech was on the way and the price matched the quote."],
+   ["Devon K.","Airdrie","Missed their call because I was at work — they texted me instead and we sorted the whole drain job by text. Brilliant."],
+   ["Priya S.","Cochrane","Third year on the protection plan. They remind me, I tap once, it's booked. Wish every trade worked like this."]]},
+ electrical:{mark:"BE",name:"Brightline",sub:"Electric Co. · Calgary",full:"Brightline Electric Co.",
+  eyebrow:"Calgary & area · Licensed electricians",headline:'Power fixed <em>safely.</em> Booked in <span class="ember">minutes.</span>',
+  heroSub:"Breaker tripping, panel humming, or a reno that needs wiring? See openings, pick a time, and get a confirmation text — no chasing callbacks.",
+  img:"/sample-images/6.jpeg",imgAlt:"Electrician working inside an open residential electrical panel with a power driver",
+  search:"electrician near me",gDesc:"Panel upgrades · EV chargers · Book online",floatBook:"Tomorrow · 8:00–10:00 AM",
+  trust:["Licensed & insured","Permits handled","Text updates, start to finish"],
+  services:[
+   ["PN","Panel upgrades","100A to 200A service upgrades, labelled and inspected — room for the hot tub and the EV.","from $2,499"],
+   ["EV","EV charger installation","Home charging installed, permitted and tested. Wake up to a full battery.","from $899"],
+   ["LT","Lighting & pot lights","Kitchens, basements and exteriors that finally look finished. Dimmer-perfect, no flicker.","from $189/light"],
+   ["TR","Troubleshooting & repair","Dead outlets, tripping breakers, mystery buzzing — found fast, fixed right, explained plainly.","from $149"],
+   ["GN","Generators & backup power","Whole-home standby or transfer switches, sized for Alberta outage season.","Free quote"],
+   ["SM","Smoke & CO alarms","Hardwired, interconnected alarms installed and tested in one visit.","from $249"]],
+  reviews:[
+   ["Marcus T.","Calgary SE","Panel upgrade booked online, permit handled, inspection passed first try. Texts at every step."],
+   ["Alina R.","Chestermere","EV charger quoted by text with photos, installed the same week. Zero phone tag."],
+   ["Jordan P.","Okotoks","Breaker kept tripping at midnight. Booked 7 AM, fixed by 10, price was the price."]]},
+ landscaping:{mark:"NY",name:"North Yard",sub:"Landscaping · Calgary",full:"North Yard Landscaping",
+  eyebrow:"Calgary & area · Design, build, maintain",headline:'A yard that looks <em>looked-after,</em> all <span class="ember">season.</span>',
+  heroSub:"Spring cleanup to full backyard build: book a walkthrough online, get a written quote, and let reminders keep your yard on schedule all year.",
+  img:"/sample-images/4.webp",imgAlt:"Homeowner and landscaper smiling over a phone in a finished stone-patio backyard",
+  search:"landscaper near me",gDesc:"Patios · Sod · Seasonal cleanups · Book online",floatBook:"Thu · 10:00 AM walkthrough",
+  trust:["Written quotes","Seasonal reminders","Text updates, start to finish"],
+  services:[
+   ["PT","Patios & walkways","Stone and paver work built for freeze-thaw — level, drained, and guaranteed.","from $24/sq ft"],
+   ["SD","Sod & lawn renewal","Tear-out, grading and fresh sod that actually takes. Watering reminders included.","from $1.89/sq ft"],
+   ["CL","Spring & fall cleanups","Power rake, aerate, fertilize, haul away. Book once, we remind you every season.","from $299"],
+   ["BD","Garden beds & planting","Low-maintenance beds designed for Calgary's short, glorious summer.","Free quote"],
+   ["FN","Fences & decks","Cedar fences and decks built straight, with gates that still swing in February.","from $95/linear ft"],
+   ["SN","Snow & ice management","Monthly winter contracts with text updates after every clearing.","from $189/mo"]],
+  reviews:[
+   ["Erin W.","Calgary SW","Walkthrough booked online, quote in my inbox next day, patio done in a week. Neighbours keep knocking."],
+   ["Samir H.","Strathmore","Cleanup reminders mean my yard is booked before the spring rush every year."],
+   ["Kate D.","Airdrie","Snow contract texts after every visit. Driveway clear before I leave for work, every time."]]},
+ roofing:{mark:"PC",name:"Peak & Coat",sub:"Roofing & Painting · Calgary",full:"Peak & Coat Roofing & Painting",
+  eyebrow:"Calgary & area · Roofing & exterior painting",headline:'Roof and paint, <em>booked</em> without the <span class="ember">chase.</span>',
+  heroSub:"Shingles in the yard after a hailstorm, or paint peeling off the south wall? Book an inspection online and get photos, a written quote, and follow-ups that don't nag.",
+  img:"/sample-images/7.jpeg",imgAlt:"Two roofers installing new roofing on a steep residential roof under a blue sky",
+  search:"roofer near me",gDesc:"Roof inspections · Hail repair · Book online",floatBook:"Fri · 9:00 AM inspection",
+  trust:["Free inspections","Photo reports","Text updates, start to finish"],
+  services:[
+   ["RF","Roof replacement","Architectural shingles, full tear-off, and a cleanup so thorough you'll check the lawn twice.","from $6,900"],
+   ["HL","Hail & storm repair","Inspection photos and documentation your insurer will actually accept.","Free inspection"],
+   ["RP","Roof repair & leaks","Find the leak, fix the cause, show you the photos. Emergency tarping available.","from $349"],
+   ["PT","Exterior painting","Prep-heavy painting that survives chinooks — siding, trim, stucco and doors.","from $3,499"],
+   ["IN","Interior painting","Clean lines, low-odour paints, rooms back in service fast.","from $449/room"],
+   ["GT","Eavestrough & soffit","Seamless trough, guards and soffit that keep meltwater where it belongs.","from $14/linear ft"]],
+  reviews:[
+   ["Greg L.","Calgary NE","Hail inspection booked online, photo report same day, insurance claim sailed through."],
+   ["Nadia F.","Red Deer","Quote follow-ups were polite, not pushy. Signed on day seven, roof done in two days."],
+   ["Tom B.","Brooks","Paint crew texted arrival times daily. House looks brand new, yard spotless."]]}
+};
+var SVC_PHOTOS={
+ plumbing:[["/sample-images/8.jpeg","Plumber's hands tightening brass pipe fittings under a sink"],
+  ["/sample-images/0.webp","Tradesperson loading tools at his truck on a Calgary residential street"],
+  ["/sample-images/3.webp","Contractor with a tablet talking with a homeowner at her front steps"],
+  ["/sample-images/5.webp","Contractor shaking hands with a homeowner in a driveway"],
+  ["/sample-images/4.webp","Homeowner and contractor looking at a phone in a finished backyard"],
+  ["/sample-images/1.jpeg","Calgary skyline behind suburban rooftops under a chinook arch"]],
+ electrical:[["/sample-images/6.jpeg","Electrician working inside an open residential electrical panel"],
+  ["/sample-images/3.webp","Contractor with a tablet talking with a homeowner at her front steps"],
+  ["/sample-images/0.webp","Tradesperson loading tools at his truck on a Calgary residential street"],
+  ["/sample-images/5.webp","Contractor shaking hands with a homeowner in a driveway"],
+  ["/sample-images/2.jpeg","Pedestrian bridge over the Bow River with downtown Calgary behind"],
+  ["/sample-images/1.jpeg","Calgary skyline behind suburban rooftops under a chinook arch"]],
+ landscaping:[["/sample-images/9.webp","Landscaper kneeling beside a lawn mower on a green Calgary-area lawn"],
+  ["/sample-images/4.webp","Homeowner and landscaper in a finished stone-patio backyard"],
+  ["/sample-images/3.webp","Contractor with a tablet talking with a homeowner at her front steps"],
+  ["/sample-images/0.webp","Tradesperson loading tools at his truck on a Calgary residential street"],
+  ["/sample-images/5.webp","Contractor shaking hands with a homeowner in a driveway"],
+  ["/sample-images/1.jpeg","Calgary skyline behind suburban rooftops under a chinook arch"]],
+ roofing:[["/sample-images/7.jpeg","Two roofers installing new roofing on a steep residential roof"],
+  ["/sample-images/1.jpeg","Suburban Calgary rooftops with the downtown skyline behind"],
+  ["/sample-images/0.webp","Tradesperson loading tools at his truck on a Calgary residential street"],
+  ["/sample-images/3.webp","Contractor with a tablet talking with a homeowner at her front steps"],
+  ["/sample-images/5.webp","Contractor shaking hands with a homeowner in a driveway"],
+  ["/sample-images/2.jpeg","Pedestrian bridge over the Bow River with downtown Calgary behind"]]
+};
+var currentTrade="plumbing";
+
+function renderTrade(key){
+  currentTrade=key; var t=TRADES[key];
+  $("recentJob").hidden=true;
+  $("ownerWaiting").style.display="";
+  $("ownerResult").className="owner-result";
+  $("confirmBox").className="confirm-box";
+  $("bkNote").value={plumbing:"Water heater leaking at the base, garage access",electrical:"Panel is in the basement",landscaping:"Access through the side gate",roofing:"Please check the south side of the house"}[key];
+  book.service=0;
+  document.querySelectorAll(".trade-pill").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.trade===key?"true":"false")});
+  $("logoMark").textContent=t.mark; $("logoName").textContent=t.name; $("logoSub").textContent=t.sub;
+  $("heroEyebrow").textContent=t.eyebrow; $("heroHeadline").innerHTML=t.headline; $("heroSub").textContent=t.heroSub;
+  var img=$("heroImg"); img.src=t.img; img.alt=t.imgAlt;
+  $("floatBook").textContent=t.floatBook;
+  $("trustRow").innerHTML=t.trust.map(function(x){return "<li>"+esc(x)+"</li>"}).join("");
+  $("gSearch").textContent=t.search; $("gName").textContent=t.full; $("gDesc").textContent=t.gDesc;
+  $("gPin").textContent=t.name+" · 4.9 ★"; $("phoneBiz").textContent=t.full; $("dashName").textContent=t.name+" — Owner Dashboard";
+  
+  $("svcGrid").innerHTML=t.services.map(function(s,i){
+    var ph=SVC_PHOTOS[key][i%SVC_PHOTOS[key].length];
+    return '<article class="svc"><img class="svc-photo" src="'+ph[0]+'" alt="'+esc(ph[1])+'" loading="lazy">'+
+    '<div class="svc-body"><h3>'+esc(s[1])+'</h3><p>'+esc(s[2])+'</p>'+
+    '<div class="svc-foot"><span class="price">'+esc(s[3])+'<small>Sample price</small></span>'+
+    '<button class="svc-book" data-book-service="'+i+'">Book this →</button></div></div></article>'}).join("");
+  $("reviewList").innerHTML=t.reviews.map(function(r){
+    return '<article class="review"><span class="stars" aria-hidden="true">★★★★★</span><p>“'+esc(r[2])+'”</p>'+
+    '<footer><span class="avatar" aria-hidden="true">'+esc(r[0][0])+'</span><span><b style="color:var(--slate)">'+esc(r[0])+'</b> · '+esc(r[1])+' · Sample review</span></footer></article>'}).join("");
+  renderBookServices();
+  if(typeof renderAuto==="function"&&document.getElementById("autoTabs"))renderAuto();
+  document.querySelectorAll("[data-book-service]").forEach(function(b){
+    b.addEventListener("click",function(){selectService(+b.dataset.bookService);
+      document.getElementById("booking").scrollIntoView({behavior:"smooth"});});
+  });
+}
+document.querySelectorAll(".trade-pill").forEach(function(b){
+  b.addEventListener("click",function(){renderTrade(b.dataset.trade)});
+});
+
+/* ---------- THE LOOP ---------- */
+var STEPS=[
+ {n:"Step 1",name:"Be seen",short:"Found in search & maps",stat:"73%",cap:"started their last local search on their phone (BrightLocal, U.S.)",
+  what:"Sarah's water heater is leaking at 7:04 AM. She searches “plumber near me” — and this business is first in the map results, with photos, hours, services and a Book button.",
+  build:"Complete Google Profile + a fast, mobile-first website built around the neighbourhoods you serve.",
+  leads:"Being seen puts her on a shortlist of three. Now the business has about ten seconds to be chosen →"},
+ {n:"Step 2",name:"Be chosen",short:"Win the shortlist of three",stat:"87%",cap:"put reviews in their top three reasons to hire (Debut Marketing, Canada, 2026)",
+  what:"She compares three listings. One shows 4.9 stars, real photos and “water heater from $1,899.” The others say “call for pricing.” She taps Book on the one that answered her questions.",
+  build:"Fresh reviews on display, clear services, honest pricing signals, and one-tap call/book actions everywhere.",
+  leads:"Chosen — but only if booking is easier than calling the next company. That hands her to step 3 →"},
+ {n:"Step 3",name:"Be booked",short:"60-second booking, confirmed",stat:"80%",cap:"say online booking factors into who they choose (Housecall Pro, U.S., 2025)",
+  what:"Service, time, three fields. Confirmation text lands in under a minute; the owner gets a job card and calendar entry without touching the phone. Reminders keep the appointment.",
+  build:"Short booking form, instant confirmation, day-before + on-the-way texts, missed-call text-back for everyone who phones instead.",
+  leads:"A booked job done well is a review waiting to happen — if someone asks at the right moment →"},
+ {n:"Step 4",name:"Be reviewed",short:"Timed ask, direct link",stat:"83%",cap:"of people asked for a review went on to leave one (BrightLocal, U.S., 2026)",
+  what:"Hot water's back by lunch. That evening a timed text asks how it went, with a direct Google review link. Five stars, two sentences — and the owner is prompted to reply.",
+  build:"Automatic review requests after every completed job, direct review link, reply prompts so no review sits unanswered.",
+  leads:"Her review now sells the business to the next Sarah — and she herself becomes the easiest customer to win again →"},
+ {n:"Step 5",name:"Be hired again",short:"Reminders & repeat work",stat:"68%",cap:"say they’d hire the same company again (Housecall Pro, U.S., 2025)",
+  what:"Next spring, a service-due reminder for her annual flush. One tap rebooks. She tells her neighbour, whose water heater is the same age…",
+  build:"Seasonal/service reminders, one-tap rebooking, and an owner dashboard showing who's due before the quiet weeks hit.",
+  leads:"Repeat customer + referral + fresh review feed straight back into Be seen. The loop closes — and it feeds itself ↻"}
+];
+var currentStep=0;
+function renderChain(){
+  $("chain").innerHTML=STEPS.map(function(s,i){
+    return '<button class="step-btn" data-step="'+i+'" aria-pressed="'+(i===currentStep)+'">'+
+    '<span class="step-num">'+s.n+'</span><h3>'+s.name+'</h3><p>'+s.short+'</p>'+
+    (i<4?'<span class="step-arrow" aria-hidden="true">→</span>':'<span class="step-arrow" aria-hidden="true">↻</span>')+'</button>'}).join("");
+  document.querySelectorAll(".step-btn").forEach(function(b){
+    b.addEventListener("click",function(){currentStep=+b.dataset.step;renderChain();renderStepDetail();});
+  });
+}
+function renderStepDetail(){
+  var s=STEPS[currentStep];
+  $("loopDetail").innerHTML='<div class="loop-detail-grid">'+
+   '<div><div class="stat-big">'+s.stat+'</div><p class="stat-cap">'+esc(s.cap)+'.</p></div>'+
+   '<div><h3>'+s.n+' · '+s.name+'</h3><p>'+esc(s.what)+'</p><p style="margin-top:.7rem"><b style="color:var(--slate)">What Workboot builds:</b> '+esc(s.build)+'</p></div>'+
+   '<div class="leads-box"><b>How it leads to the next step</b><p style="margin-top:.35rem">'+esc(s.leads)+'</p>'+
+   '<button class="btn btn-blue" id="nextStepBtn" style="margin-top:.9rem;padding:.55rem 1rem">'+
+   (currentStep<4?"Next: "+STEPS[currentStep+1].name+" →":"Back to Be seen ↻")+'</button></div></div>';
+  $("nextStepBtn").addEventListener("click",function(){
+    currentStep=(currentStep+1)%5;renderChain();renderStepDetail();
+  });
+}
+
+/* ---------- AUTOMATION THEATRE ---------- */
+var AUTOS=[
+ {tab:"1 · Online booking",title:"Online booking / quote request",powers:["Step 3 · Be booked"],
+  desc:"Sarah books a water-heater visit at 7:07 AM, before the shop even opens. Watch both phones.",
+  outcome:"<b>Outcome: job won</b> — booked, confirmed and in the calendar before a competitor's voicemail even beeps.",
+  frames:[
+   {t:"7:06 AM",h:"She picks a service & time",c:["sys","Booking page","Water heater repair · Today 1:30–3:30 PM · 3 fields: name, mobile, note"],o:["Owner dashboard","Quiet — for now","No ringing phone. The owner is still on coffee #1."]},
+   {t:"7:07 AM",h:"She taps Confirm",c:["in","Text · Summit","Hi Sarah, you're booked ✓ Today 1:30–3:30 PM for water heater repair. We'll text when your tech is on the way. Reply here anytime."],o:["New lead alert","🔔 New booking — Sarah M.","Water heater repair · Today 1:30 PM · Note: “leaking at the base, garage access.”"]},
+   {t:"7:07 AM",h:"Job card & calendar fill themselves",c:["sys","Confirmation screen","Booking #1042 confirmed. Add to calendar? [Yes]"],o:["Calendar + job card","1:30 PM — Sarah M. added","Address, job notes and history attached. Tech assigned automatically."]},
+   {t:"7:08 AM",h:"Done — nobody played phone tag",c:["out","Sarah replies","Perfect, see you this afternoon!"],o:["Owner dashboard","Reply received ✓","Thread saved to the job card. Total owner effort so far: zero."]}]},
+ {tab:"2 · Missed-call text-back",title:"Missed-call text-back",powers:["Step 3 · Be booked","Step 2 · Be chosen"],
+  desc:"The owner is under a sink. Devon calls, gets no answer — and instead of calling the next company, he gets a text.",
+  outcome:"<b>Outcome: lead saved</b> — a missed call became a booked job instead of a competitor's payday.",
+  frames:[
+   {t:"10:14 AM",h:"Call missed on a job",c:["sys","Devon's phone","Calling Summit… no answer."],o:["Owner's phone","📞 Missed call — (403) 555-0173","Hands are full. In the old world, this lead is already gone."]},
+   {t:"10:14 AM",h:"Instant automatic text-back",c:["in","Text · Summit","Hi, sorry we missed you — we're on a job. What can we help with? Reply here and we'll get you booked."],o:["Automation","Text-back sent ✓","Sent in under 10 seconds, in the business's voice."]},
+   {t:"10:16 AM",h:"Devon replies with the job",c:["out","Devon replies","Kitchen drain backing up. Airdrie. Any chance today?"],o:["New lead alert","🔔 Text lead — Devon K.","“Kitchen drain backing up, Airdrie, today?” — full thread on the job card."]},
+   {t:"10:31 AM",h:"Owner replies between jobs",c:["in","Text · Summit","We can do 3:30 today, from $179. Tap to confirm: [Book 3:30]"],o:["Owner dashboard","Booked ✓ 3:30 PM","One reply from the truck. Lead captured, job won."]}]},
+ {tab:"3 · Quote follow-up",title:"Quote follow-up",powers:["Step 2 · Be chosen","Step 3 · Be booked"],
+  desc:"A bathroom rough-in quote goes out. Then… silence. The system follows up politely so the owner doesn't have to chase.",
+  outcome:"<b>Outcome: quote accepted</b> — Day 7 follow-up turned a forgotten inbox quote into a booked reno.",
+  frames:[
+   {t:"Day 0",h:"Quote sent",c:["in","Email · Summit","Hi Mark, your bathroom rough-in quote is ready: $4,850, itemized. View & accept online anytime."],o:["Owner dashboard","Quote #218 sent — $4,850","Follow-ups scheduled automatically: Days 1, 3 and 7."]},
+   {t:"Day 3",h:"Gentle nudge, automatically",c:["in","Text · Summit","Hi Mark, just checking the quote landed okay. Any questions we can answer? — Summit"],o:["Automation","Day 3 follow-up sent ✓","Owner did nothing. Dashboard shows: awaiting reply."]},
+   {t:"Day 7",h:"One more, with a reason to act",c:["in","Text · Summit","Hi Mark, we have a crew opening next week if you'd like the rough-in done before drywall. Want us to hold it?"],o:["Automation","Day 7 follow-up sent ✓","Still no chasing, no awkward phone calls."]},
+   {t:"Day 7",h:"Accepted online",c:["sys","Quote page","✓ Accepted — $4,850. Pick your start date: [Tue] [Wed]"],o:["Owner alert","🎉 Quote #218 accepted!","Job created, deposit request sent, calendar hold placed."]}]},
+ {tab:"4 · Reminders + on-the-way",title:"Booking reminder + on-the-way",powers:["Step 3 · Be booked","Step 5 · Be hired again"],
+  desc:"Booked jobs only pay if both sides show up. Reminders and an on-the-way text keep Sarah's appointment — and her confidence.",
+  outcome:"<b>Outcome: no-show avoided</b> — confirmed the day before, tech tracked to the door, zero “are you still coming?” calls.",
+  frames:[
+   {t:"Day before",h:"Reminder with one-tap confirm",c:["in","Text · Summit","Reminder: we're coming tomorrow 1:30–3:30 PM for your water heater. Still good? [Confirm] [Reschedule]"],o:["Owner dashboard","Reminder sent — Sarah M.","Status: awaiting confirmation."]},
+   {t:"Day before",h:"She confirms in one tap",c:["sys","Sarah taps","✓ Confirmed"],o:["Owner dashboard","✓ Confirmed by customer","Tomorrow's route is locked. No confirmation call needed."]},
+   {t:"1:12 PM",h:"Tech on the way",c:["in","Text · Summit","Your tech Dan is on the way 🚐 ETA about 18 minutes. He'll text when he arrives."],o:["Owner dashboard","Dan en route — ETA 18 min","Customer notified automatically from the job card."]},
+   {t:"1:31 PM",h:"Arrived, job started",c:["in","Text · Summit","Dan has arrived. Job notes and pricing will be texted here when done."],o:["Owner dashboard","Job started ✓","Clock running, customer calm, phone quiet."]}]},
+ {tab:"5 · Review request",title:"Review request",powers:["Step 4 · Be reviewed","Step 1 · Be seen"],
+  desc:"The job's done and Sarah has hot water. The ask goes out while she's still thrilled — with a direct link, not homework.",
+  outcome:"<b>Outcome: review earned</b> — a fresh 5-star review now lifts the business in search and helps the next customer choose.",
+  frames:[
+   {t:"4:05 PM",h:"Job complete, invoice texted",c:["in","Text · Summit","All done, Sarah — new water heater in, old one hauled away. Invoice & warranty: [View]"],o:["Owner dashboard","Job #1042 complete ✓","Paid by card link. Review request scheduled for this evening."]},
+   {t:"7:30 PM",h:"Timed review request",c:["in","Text · Summit","Thanks for choosing Summit! If we earned it, a quick Google review helps neighbours find us: [Leave a review]"],o:["Automation","Review request sent ✓","Timed for the evening, not during dinner, not next week."]},
+   {t:"7:34 PM",h:"Five stars posted (sample)",c:["sys","Google review · Sample","★★★★★ “Booked at 7 AM, hot water by lunch. Texts at every step.” — Sarah M."],o:["Owner alert","⭐ New 5-star review","“Booked at 7 AM, hot water by lunch…” — reply prompt attached."]},
+   {t:"7:40 PM",h:"Owner replies, loop turns",c:["sys","Google · Owner reply","“Thanks Sarah! Glad we could get you sorted same-day. — Dan & the Summit team”"],o:["Owner dashboard","Review answered ✓","Rating feeds Be seen + Be chosen for tomorrow's searchers. ↻"]}]},
+ {tab:"6 · Rebooking reminder",title:"Rebooking / seasonal reminder",powers:["Step 5 · Be hired again","Step 1 · Be seen"],
+  desc:"Eleven months later, Sarah's annual flush is due. The system remembers so she doesn't have to — and the quiet week fills up.",
+  outcome:"<b>Outcome: repeat job booked</b> — existing customers are the cheapest jobs you'll ever win, and they refer neighbours.",
+  frames:[
+   {t:"Next spring",h:"Service-due reminder",c:["in","Text · Summit","Hi Sarah, your water heater's annual flush is due — it keeps the warranty valid. Book in one tap: [Pick a time]"],o:["Owner dashboard","12 repeat customers due","Reminders queued for the spring shoulder season."]},
+   {t:"Same day",h:"One-tap rebook",c:["sys","Booking page","Annual flush · Thu 9:00 AM · [Confirm] — details pre-filled from last visit."],o:["Owner alert","🔔 Repeat booking — Sarah M.","Thu 9:00 AM. History, address and equipment already on file."]},
+   {t:"Thu 9:40 AM",h:"Done — and a referral",c:["out","Sarah replies","Thanks! Gave your number to my neighbour, her tank is the same age 😅"],o:["Owner dashboard","Job complete + referral noted","Repeat work and word-of-mouth, from one automatic text."]},
+   {t:"That week",h:"The loop feeds itself",c:["sys","Neighbour's phone","Searching “plumber near me”… Summit ★4.9, first in the map."],o:["Owner dashboard","Quiet week: filled","Repeat jobs + a referral + fresh reviews → back to Be seen. ↻"]}]}
+];
+var autoIdx=0,frameIdx=0,playTimer=null;
+function renderAutoTabs(){
+  $("autoTabs").innerHTML=AUTOS.map(function(a,i){
+    return '<button class="auto-tab" data-auto="'+i+'" aria-pressed="'+(i===autoIdx)+'">'+esc(a.tab)+'</button>'}).join("");
+  document.querySelectorAll(".auto-tab").forEach(function(b){
+    b.addEventListener("click",function(){stopPlay();autoIdx=+b.dataset.auto;frameIdx=0;renderAuto();});
+  });
+}
+function renderAuto(){
+  var a=AUTOS[autoIdx];
+  renderAutoTabs();
+  $("autoTitle").textContent=a.title; $("autoDesc").textContent=a.desc;
+  $("autoPowers").innerHTML=a.powers.map(function(p){return "<span>Powers "+esc(p)+"</span>"}).join("");
+  $("autoOutcome").innerHTML=a.outcome;
+  var thread="",owner="";
+  for(var i=0;i<=frameIdx;i++){
+    var f=a.frames[i];
+    thread+='<div class="bubble '+f.c[0]+'"><small>'+esc(f.t)+' · '+esc(f.c[1])+'</small>'+esc(f.c[2])+'</div>';
+    owner+='<div class="owner-card"><small>'+esc(f.t)+' · '+esc(f.o[0])+'</small><b>'+esc(f.o[1])+'</b><p>'+esc(f.o[2])+'</p></div>';
+  }
+  var biz=TRADES[currentTrade].name;
+  $("phoneThread").innerHTML=thread.split("Summit").join(biz);
+  $("ownerFeed").innerHTML=owner.split("Summit").join(biz);
+  $("timeline").innerHTML=a.frames.map(function(f,i){
+    return '<button class="tl-step'+(i<frameIdx?" done":"")+(i===frameIdx?" now":"")+'" data-frame="'+i+'">'+
+    '<time>'+esc(f.t)+'</time><b>'+esc(f.h)+'</b><span>Step '+(i+1)+' of '+a.frames.length+'</span></button>'}).join("");
+  document.querySelectorAll(".tl-step").forEach(function(b){
+    b.addEventListener("click",function(){stopPlay();frameIdx=+b.dataset.frame;renderAuto();});
+  });
+  var pct=Math.round(((frameIdx+1)/a.frames.length)*100);
+  $("progressBar").style.width=pct+"%"; $("progressWrap").setAttribute("aria-valuenow",pct);
+  $("btnPlay").textContent=playTimer?"⏸ Pause":(frameIdx>=a.frames.length-1?"↻ Replay example":"▶ Play example");
+}
+function stopPlay(){if(playTimer){clearInterval(playTimer);playTimer=null;}}
+function playAuto(){
+  var a=AUTOS[autoIdx];
+  if(playTimer){stopPlay();renderAuto();return;}
+  if(frameIdx>=a.frames.length-1)frameIdx=0;
+  renderAuto();
+  playTimer=setInterval(function(){
+    if(frameIdx>=AUTOS[autoIdx].frames.length-1){stopPlay();renderAuto();return;}
+    frameIdx++;renderAuto();
+    if(frameIdx>=AUTOS[autoIdx].frames.length-1){stopPlay();renderAuto();}
+  },2100);
+  renderAuto();
+}
+$("btnPlay").addEventListener("click",playAuto);
+$("btnReplay").addEventListener("click",function(){stopPlay();frameIdx=0;renderAuto();playAuto();});
+$("btnPrev").addEventListener("click",function(){stopPlay();frameIdx=Math.max(0,frameIdx-1);renderAuto();});
+$("btnNext").addEventListener("click",function(){stopPlay();frameIdx=Math.min(AUTOS[autoIdx].frames.length-1,frameIdx+1);renderAuto();});
+
+/* ---------- BOOKING WIDGET ---------- */
+var book={service:0,day:0,time:1};
+var TIMES=["8:00–10:00 AM","10:30 AM–12:30 PM","1:30–3:30 PM","4:00–6:00 PM"];
+function dayLabels(){
+  var out=[],d=new Date(),names=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
+      months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  for(var i=0;i<4;i++){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);
+    out.push((i===0?"Today":i===1?"Tomorrow":names[x.getDay()])+" · "+months[x.getMonth()]+" "+x.getDate());}
+  return out;
+}
+var DAYS=dayLabels();
+function chipRow(el,items,sel,cb){
+  el.innerHTML=items.map(function(x,i){
+    return '<button class="chip" data-i="'+i+'" aria-pressed="'+(i===sel)+'">'+esc(x)+'</button>'}).join("");
+  el.querySelectorAll(".chip").forEach(function(b){b.addEventListener("click",function(){cb(+b.dataset.i)});});
+}
+function renderBookServices(){
+  var t=TRADES[currentTrade];
+  if(book.service>=t.services.length)book.service=0;
+  chipRow($("bookServices"),t.services.map(function(s){return s[1]}),book.service,selectService);
+  updateSummary();
+}
+function selectService(i){book.service=i;renderBookServices();markSteps(2);}
+function markSteps(done){
+  var spans=$("bookSteps").querySelectorAll("span");
+  spans.forEach(function(s,i){s.className=i<done-1?"done":(i===done-1?"on":"");});
+}
+function updateSummary(){
+  var t=TRADES[currentTrade],s=t.services[book.service];
+  $("bookSummary").innerHTML="<b>Your booking:</b> "+esc(s[1])+" ("+esc(s[3])+" sample) · "+esc(DAYS[book.day])+" · "+esc(TIMES[book.time])+
+   "<br><span>Confirmation + reminders by text. Mock booking — nothing is sent or stored.</span>";
+}
+function pickDay(i){book.day=i;chipRow($("bookDays"),DAYS,i,pickDay);updateSummary();markSteps(2);}
+function pickTime(i){book.time=i;chipRow($("bookTimes"),TIMES,i,pickTime);updateSummary();markSteps(3);}
+chipRow($("bookDays"),DAYS,book.day,pickDay);
+chipRow($("bookTimes"),TIMES,book.time,pickTime);
+$("btnConfirm").addEventListener("click",function(){
+  var t=TRADES[currentTrade],s=t.services[book.service];
+  var name=($("bkName").value||"there").trim()||"there";
+  var phone=($("bkPhone").value||"").trim();
+  var note=($("bkNote").value||"").trim();
+  markSteps(4);
+  var cb=$("confirmBox");cb.className="confirm-box show";
+  cb.innerHTML="<h3>✓ You're booked, "+esc(name)+" (mock)</h3>"+
+   "<p style='margin:.4rem 0'><b>"+esc(s[1])+"</b> · "+esc(DAYS[book.day])+" · "+esc(TIMES[book.time])+"</p>"+
+   "<p style='margin:.4rem 0;color:var(--slate2)'>📱 Confirmation text"+(phone?" to <b>"+esc(phone)+"</b>":"")+
+   ": “Hi "+esc(name)+", you're booked ✓ We'll text a reminder the day before and when your tech is on the way.”</p>"+
+   "<p style='margin:.4rem 0;color:var(--slate2)'>Next automations queued: day-before reminder → on-the-way text → review request → seasonal rebooking reminder. That's steps 3, 4 and 5, already scheduled.</p>";
+  $("ownerWaiting").style.display="none";
+  var orr=$("ownerResult");orr.className="owner-result show";
+  orr.innerHTML=
+   '<div class="owner-card"><small>Just now · New lead alert</small><b>🔔 New booking — '+esc(name)+'</b><p>'+esc(s[1])+' · '+esc(DAYS[book.day])+' · '+esc(TIMES[book.time])+(note?' · Note: “'+esc(note)+'”':'')+'</p></div>'+
+   '<div class="owner-card"><small>Calendar</small><b>'+esc(TIMES[book.time])+' — '+esc(name)+' added</b><p>Job card created with contact details and notes. No phone call taken.</p></div>'+
+   '<div class="owner-card"><small>Automations queued</small><b>Reminder · On-the-way · Review · Rebook</b><p>All four scheduled automatically. Owner effort: zero.</p></div>';
+  $("recentJob").textContent="Just booked · "+name+" · "+s[1]+" · "+DAYS[book.day]+" · "+TIMES[book.time];
+  $("recentJob").hidden=false;
+  cb.insertAdjacentHTML("beforeend",'<a class="btn btn-blue" href="#dashboard">See this job in the owner’s view →</a>');
+  cb.scrollIntoView({block:"center"});
+});
+
+/* ---------- ROUTE MAP ---------- */
+var ROUTE=[
+ ["Free online presence audit","Finds the breaks before you spend",["all","All five steps"]],
+ ["Google Profile setup","Seen, chosen, reviewed",["Step 1 · Seen","Step 2 · Chosen","Step 4 · Reviewed"]],
+ ["Website / makeover","Seen, chosen, booked",["Step 1 · Seen","Step 2 · Chosen","Step 3 · Booked"]],
+ ["Automations","Booking, text-back, reminders, reviews",["Step 3 · Booked","Step 4 · Reviewed","Step 5 · Hired again"]],
+ ["Custom workflows & automations","Quote follow-up, rebooking, referrals",["Step 3 · Booked","Step 4 · Reviewed","Step 5 · Hired again"]],
+ ["Owner dashboard","Jobs, leads, quotes, repeat customers",["Step 3 · Booked","Step 5 · Hired again"]],
+ ["Monthly plan","Keeps all five turning",["all","All five steps"]]
+];
+$("routeMap").innerHTML=ROUTE.map(function(r){
+  var pills=r[2].map(function(p){return p==="all"?"":'<span>'+esc(p)+'</span>'}).join("");
+  if(r[2][0]==="all")pills='<span class="all">↻ '+esc(r[2][1])+'</span>';
+  return '<div class="route-row"><div><b>'+esc(r[0])+'</b><small>'+esc(r[1])+'</small></div><div class="route-steps">'+pills+'</div></div>';
+}).join("");
+
+/* quote CTA scrolls to booking too */
+document.querySelectorAll("[data-quote]").forEach(function(a){
+  a.addEventListener("click",function(){markSteps(1);});
+});
+
+/* init */
+renderTrade("plumbing");
+renderChain();renderStepDetail();
+renderAuto();
+updateSummary();
+})();
+</script>
+</body>
+</html>
+

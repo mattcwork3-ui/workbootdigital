@@ -1,0 +1,33 @@
+1:"$Sreact.fragment"
+2:I[1133,[],""]
+3:I[4297,[],""]
+a:"static/chunks/d28dc9c7-a36a0571097c40ae.js"
+b:"static/chunks/652-06563642ab6c3a20.js"
+c:"static/chunks/8-8f29157e7ddc7927.js"
+d:"static/chunks/app/inquiry/page-2237f39462e4f808.js"
+e:I[9869,["339","$a","652","$b","8","$c","820","$d"],"default"]
+f:I[6150,["339","$a","652","$b","8","$c","820","$d"],"InquiryForm"]
+10:I[1872,[],"OutletBoundary"]
+11:"$Sreact.suspense"
+14:"ViewportBoundary"
+15:I[1872,[],"$14"]
+16:"MetadataBoundary"
+17:I[1872,[],"$16"]
+18:I[2569,[],"IconMark"]
+:HL["/_next/static/css/da4f6570c3193a8c.css","style"]
+:HL["/brand.svg","image"]
+:HL["/_next/static/css/c156c88a3fef368e.css","style"]
+5:X
+8:X
+8:C
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"variant blueLook pricePage","data-look":"glacier","children":[["$","header",null,{"children":["$","div",null,{"className":"wrap flex items-center justify-between","children":[["$","a",null,{"className":"brand","href":"/","aria-label":"Workboot Digital home","children":[["$","img",null,{"src":"/brand.svg","alt":""}],["$","span",null,{"children":["WORKBOOT",["$","small",null,{"children":"DIGITAL"}]]}]]}],["$","a",null,{"className":"btn main","href":"/#audit","children":["Get my $0 preview ",["$","$Le",null,{"icon":{"name":"arrow-right","size":24,"node":[["path",{"d":"M5 12h14","key":"1ays0h"}],["path",{"d":"m12 5 7 7-7 7","key":"xquz4c"}]]}}]]}]]}]}],["$","main",null,{"children":["$","$Lf",null,{}]}],["$","footer",null,{"className":"siteFooter","children":["$","div",null,{"className":"wrap row","children":[["$","a",null,{"href":"/","children":"← Back to the homepage"}],["$","span",null,{"children":["Call or text ",["$","a",null,{"href":"tel:+14039091262","children":"403-909-1262"}]]}],["$","nav",null,{"className":"shellLinks","aria-label":"More pages","children":[["$","a",null,{"href":"/fivesteps/","children":"The five steps"}],["$","a",null,{"href":"/how-workboot-delivers/","children":"How we deliver"}],["$","a",null,{"href":"/pricing/","children":"Prices"}],["$","a",null,{"href":"/inquiry/","children":"Enquiry form"}],["$","a",null,{"href":"/privacy/","children":"Privacy"}]]}]]}]}]]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/c156c88a3fef368e.css","precedence":"next"}]],["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]]}],"p":"$@13","v":null,"s":"$5"}}]]
+6:[["children",{"s":"inquiry","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}],"p":"$@7","v":"$8","s":"$5"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/da4f6570c3193a8c.css","precedence":"next"}]],["$","html",null,{"lang":"en-CA","children":["$","body",null,{"children":[["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[["$","main",null,{"className":"privacyPage","children":["$","div",null,{"className":"wrap","children":[["$","h1",null,{"children":"We can’t find that page."}],["$","p",null,{"children":["It may have moved. You can ",["$","a",null,{"href":"/","children":"go to the homepage"}],", or call or text ",["$","a",null,{"href":"tel:+14039091262","children":"403-909-1262"}],"."]}]]}]}],[]]}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"ProfessionalService\",\"name\":\"Workboot Digital\",\"url\":\"https://workbootdigital.ca/\",\"image\":\"https://workbootdigital.ca/hero-10.webp\",\"telephone\":\"+1-403-909-1262\",\"email\":\"hello@workbootdigital.ca\",\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"Calgary\",\"addressRegion\":\"AB\",\"addressCountry\":\"CA\"},\"areaServed\":[\"Calgary\",\"Airdrie\",\"Cochrane\",\"Chestermere\",\"Okotoks\",\"Strathmore\",\"Red Deer\",\"Brooks\"]}"}}]]}]}]]}],"p":"$@4","v":null,"s":"$5"},"c":"$Q6"},"h":{"r":["$","$1","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Tell us about your business | Workboot Digital"}],["$","meta","1",{"name":"description","content":"Tell Workboot Digital what you’d like done. Free audit and $0 preview for Calgary-area trades and service businesses."}],["$","link","2",{"rel":"canonical","href":"https://workbootdigital.ca/inquiry/"}],["$","meta","3",{"property":"og:title","content":"Workboot Digital | We build it first. You decide after."}],["$","meta","4",{"property":"og:description","content":"Tell Workboot Digital what you’d like done. Free audit and $0 preview for Calgary-area trades and service businesses."}],["$","meta","5",{"property":"og:url","content":"https://workbootdigital.ca/"}],["$","meta","6",{"property":"og:image","content":"https://workbootdigital.ca/hero-10.webp"}],["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","8",{"name":"twitter:title","content":"Workboot Digital | We build it first. You decide after."}],["$","meta","9",{"name":"twitter:description","content":"Tell Workboot Digital what you’d like done. Free audit and $0 preview for Calgary-area trades and service businesses."}],["$","meta","10",{"name":"twitter:image","content":"https://workbootdigital.ca/hero-10.webp"}],["$","link","11",{"rel":"icon","href":"/brand.svg"}],["$","$L18","12",{}]]}]}],null]}],null]}],"p":"$@19","v":null,"s":"$5"}},"u":"$@1a","b":"9hHu8fX15Dz-nwBiiZb_I"}
+12:null
+5:300
+1a:true
+5:C
+7:"$undefined"
+4:"$undefined"
+19:"$undefined"
+13:"$undefined"

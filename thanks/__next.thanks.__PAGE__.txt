@@ -1,0 +1,25 @@
+1:"$Sreact.fragment"
+2:I[1133,[],""]
+3:I[4297,[],""]
+a:I[1872,[],"OutletBoundary"]
+b:"$Sreact.suspense"
+e:"ViewportBoundary"
+f:I[1872,[],"$e"]
+10:"MetadataBoundary"
+11:I[1872,[],"$10"]
+12:I[2569,[],"IconMark"]
+:HL["/_next/static/css/da4f6570c3193a8c.css","style"]
+5:X
+8:X
+8:C
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"privacyPage","children":["$","div",null,{"className":"wrap","children":[["$","h1",null,{"children":"Thanks. We’ve got your details."}],["$","p",null,{"children":"We’ll look at your Google Business Profile and website, then get back to you about your free audit and preview."}],["$","p",null,{"children":["Need us sooner? Call or text ",["$","a",null,{"href":"tel:+14039091262","children":"403-909-1262"}],"."]}],["$","p",null,{"children":["$","a",null,{"href":"/","children":"← Back to Workboot Digital"}]}]]}]}],null,["$","$La",null,{"children":["$","$b",null,{"name":"Next.MetadataOutlet","children":"$@c"}]}]]}],"p":"$@d","v":null,"s":"$5"}}]]
+6:[["children",{"s":"thanks","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}],"p":"$@7","v":"$8","s":"$5"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/da4f6570c3193a8c.css","precedence":"next"}]],["$","html",null,{"lang":"en-CA","children":["$","body",null,{"children":[["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[["$","main",null,{"className":"privacyPage","children":["$","div",null,{"className":"wrap","children":[["$","h1",null,{"children":"We can’t find that page."}],["$","p",null,{"children":["It may have moved. You can ",["$","a",null,{"href":"/","children":"go to the homepage"}],", or call or text ",["$","a",null,{"href":"tel:+14039091262","children":"403-909-1262"}],"."]}]]}]}],[]]}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"ProfessionalService\",\"name\":\"Workboot Digital\",\"url\":\"https://workbootdigital.ca/\",\"image\":\"https://workbootdigital.ca/hero-10.webp\",\"telephone\":\"+1-403-909-1262\",\"email\":\"hello@workbootdigital.ca\",\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"Calgary\",\"addressRegion\":\"AB\",\"addressCountry\":\"CA\"},\"areaServed\":[\"Calgary\",\"Airdrie\",\"Cochrane\",\"Chestermere\",\"Okotoks\",\"Strathmore\",\"Red Deer\",\"Brooks\"]}"}}]]}]}]]}],"p":"$@4","v":null,"s":"$5"},"c":"$Q6"},"h":{"r":["$","$1","h",{"children":[null,["$","$Lf",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L11",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Thanks | Workboot Digital"}],["$","meta","1",{"name":"description","content":"Your details were sent to Workboot Digital."}],["$","meta","2",{"name":"robots","content":"noindex, follow"}],["$","link","3",{"rel":"canonical","href":"https://workbootdigital.ca/thanks/"}],["$","meta","4",{"property":"og:title","content":"Workboot Digital | We build it first. You decide after."}],["$","meta","5",{"property":"og:description","content":"Your details were sent to Workboot Digital."}],["$","meta","6",{"property":"og:url","content":"https://workbootdigital.ca/"}],["$","meta","7",{"property":"og:image","content":"https://workbootdigital.ca/hero-10.webp"}],["$","meta","8",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","9",{"name":"twitter:title","content":"Workboot Digital | We build it first. You decide after."}],["$","meta","10",{"name":"twitter:description","content":"Your details were sent to Workboot Digital."}],["$","meta","11",{"name":"twitter:image","content":"https://workbootdigital.ca/hero-10.webp"}],["$","link","12",{"rel":"icon","href":"/brand.svg"}],["$","$L12","13",{}]]}]}],null]}],null]}],"p":"$@13","v":null,"s":"$5"}},"u":"$@14","b":"9hHu8fX15Dz-nwBiiZb_I"}
+c:null
+5:300
+14:true
+5:C
+7:"$undefined"
+4:"$undefined"
+13:"$undefined"
+d:"$undefined"
