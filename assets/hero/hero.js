@@ -8,8 +8,8 @@ const v=a.querySelector('video'),b=a.querySelector('#hp');v.muted=true;
 const s=()=>{b.textContent=v.paused?'▶':'❚❚';b.setAttribute('aria-label',v.paused?'Play animation':'Pause animation')};v.onplay=v.onpause=s;s();
 b.onclick=()=>v.paused?v.play().catch(()=>{}):v.pause();
 const pick=()=>{const k=phone.matches?'-phone':'';v.poster='/assets/hero/poster'+k+(still?'-all.jpg':'-auto.webp');v.src='/assets/hero/hero'+k+'-auto.mp4';if(!still)v.play().catch(()=>{})};
-// headline lines arrive with the alerts the first time, then stay; the highlight keeps following the route
-const L=[...a.querySelectorAll('h1 span')],beat=[0,2.6,5.1,7.4],t0=performance.now();let seen=-1;const lit=()=>{const t=v.currentTime%12;let n=-1;for(let i=0;i<4;i++)if(t>=beat[i])n=i;if(!v.currentTime&&performance.now()-t0>2500)n=3;seen=Math.max(seen,n);if(n<0&&seen>2)n=3;L.forEach((e,i)=>{const c=i>seen?'off':i==n?'on':'';if(e.className!==c)e.className=c});requestAnimationFrame(lit)};if(!still)lit();
+// every headline line always shows: light grey until the route reaches it, orange while it is there, then navy
+const L=[...a.querySelectorAll('h1 span')],beat=[0,2.6,5.1,7.4],t0=performance.now();const lit=()=>{const t=v.currentTime%12;let n=0;for(let i=0;i<4;i++)if(t>=beat[i])n=i;if(!v.currentTime&&performance.now()-t0>2500)n=3;L.forEach((e,i)=>{const c=i>n?'off':i==n?'on':'';if(e.className!==c)e.className=c});requestAnimationFrame(lit)};if(!still)lit();
 pick();phone.addEventListener('change',pick);a.resume=()=>{if(!still)v.play().catch(()=>{})};return a};
 const put=()=>{const home=document.getElementById('home'),old=home&&home.querySelector('.scene');if(!old||home.querySelector('.vhero'))return;
 const a=early||make(old);early=0;a.style.cssText='';const call=old.querySelector('.heroCall').outerHTML;
